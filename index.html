@@ -11,31 +11,51 @@
     :root {
       --primary: #0f5132;
       --primary-dark: #0a3622;
-      --bg-soft: #f4f7f5;
+      --bg-soft: #eef2ef;
     }
     body {
       background: var(--bg-soft);
       font-size: 16px;
       padding-bottom: 84px;
-      -webkit-tap-highlight-color: transparent;
+      color: #1f2937;
     }
     input, select, textarea, button {
       font-size: 16px !important;
     }
     .topbar {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: var(--primary-dark);
       color: #fff;
       padding: 12px 16px;
       position: sticky;
       top: 0;
       z-index: 1020;
-      box-shadow: 0 2px 8px rgba(0,0,0,.12);
     }
-    .card-soft {
-      border: 0;
-      border-radius: 14px;
-      box-shadow: 0 2px 10px rgba(15,81,50,.06);
+    .main-card {
       background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.05);
+    }
+    .pin-guide-box {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+    .btn-kirim {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .btn-kirim:hover, .btn-kirim:focus {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
     }
     .bottom-nav {
       position: fixed;
@@ -43,7 +63,7 @@
       left: 0;
       right: 0;
       background: #fff;
-      border-top: 1px solid #dee2e6;
+      border-top: 1px solid #d1d5db;
       display: flex;
       justify-content: space-around;
       padding: 6px 4px;
@@ -52,22 +72,22 @@
     .bottom-nav button {
       border: 0;
       background: transparent;
-      color: #6c757d;
+      color: #6b7280;
       font-size: 12px !important;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 4px 8px;
-      border-radius: 10px;
+      border-radius: 8px;
     }
     .bottom-nav button.active {
       color: var(--primary);
-      background: rgba(15,81,50,.08);
+      background: rgba(15,81,50,.1);
     }
     .toast-box {
       position: fixed;
-      top: 68px;
+      top: 66px;
       left: 12px;
       right: 12px;
       z-index: 2000;
@@ -75,11 +95,11 @@
     }
     .toast-msg {
       pointer-events: auto;
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 10px 14px;
       color: #fff;
       margin-bottom: 8px;
-      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      box-shadow: 0 4px 12px rgba(0,0,0,.18);
       font-size: 14px !important;
     }
     .toast-ok { background: #198754; }
@@ -87,9 +107,9 @@
     .toast-info { background: #0d6efd; }
     .brand-footer {
       text-align: center;
-      color: #6c757d;
+      color: #6b7280;
       font-size: 13px;
-      margin-top: 24px;
+      margin-top: 22px;
       margin-bottom: 12px;
     }
   </style>
@@ -98,11 +118,11 @@
   <div class="topbar d-flex align-items-center justify-content-between">
     <div>
       <div class="fw-bold" id="appTitle">GPM SMART RT</div>
-      <div style="font-size:12px;opacity:.85" id="appSubtitle">Memuat...</div>
+      <div style="font-size:12px;opacity:.85" id="appSubtitle">Sistem Informasi Warga RT</div>
     </div>
     <div class="d-flex align-items-center gap-2">
       <span class="badge bg-light text-dark" id="syncBadge">Siap</span>
-      <span class="badge bg-warning text-dark" id="versionBadge" style="cursor:pointer;user-select:none">v1.9.0</span>
+      <span class="badge bg-warning text-dark" id="versionBadge" style="cursor:pointer;user-select:none">v1.8.1</span>
     </div>
   </div>
 
@@ -120,10 +140,9 @@
 
   <div class="brand-footer">Powered by Ari GPM</div>
 
-  <!-- Modal Konfirmasi Kustom -->
   <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content rounded-4">
+      <div class="modal-content rounded-3">
         <div class="modal-header">
           <h6 class="modal-title fw-bold" id="confirmTitle">Konfirmasi</h6>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
@@ -140,7 +159,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const CONFIG = {
-      APP_VERSION: '1.9.0',
+      APP_VERSION: '1.8.1',
       API_URL: 'https://script.google.com/macros/s/AKfycbxPUV9K4txVxYNj4c9HEqXj82CtvPz9z_TFuMaHf_7B_aA7RHgd9vu7_xa4qTvm-eyJdg/exec',
       CACHE_KEY: 'gpm_bootstrap_cache_v1',
       SESSION_KEY: 'gpm_rt_session_v1',
@@ -154,17 +173,13 @@
         try { return JSON.parse(localStorage.getItem(CONFIG.CACHE_KEY) || 'null'); } catch (e) { return null; }
       })(),
       tab: sessionStorage.getItem('gpm_active_tab') || 'home',
-      authMode: 'login',
-      pendingRegs: [],
-      finance: null,
-      workReport: null,
-      selectedWorkEvent: ''
+      authMode: 'register',
+      finance: null
     };
 
     let adminTapCount = 0;
     let adminTapTimer = null;
     let idleTimer = null;
-    let confirmResolver = null;
 
     document.getElementById('versionBadge').textContent = 'v' + CONFIG.APP_VERSION;
     document.getElementById('versionBadge').addEventListener('click', () => {
@@ -182,7 +197,7 @@
             u.focus();
           }
         }, 50);
-        notify('Mode cepat login Admin RT aktif.', 'info');
+        notify('Mode masuk Admin RT dibuka.', 'info');
       }
     });
 
@@ -201,7 +216,6 @@
 
     function askConfirm(title, message) {
       return new Promise(resolve => {
-        confirmResolver = resolve;
         document.getElementById('confirmTitle').textContent = title;
         document.getElementById('confirmBody').textContent = message;
         const modalEl = document.getElementById('confirmModal');
@@ -214,10 +228,7 @@
         const onHidden = () => {
           okBtn.removeEventListener('click', onOk);
           modalEl.removeEventListener('hidden.bs.modal', onHidden);
-          if (confirmResolver) {
-            confirmResolver = false;
-            confirmResolver = null;
-          }
+          resolve(false);
         };
         okBtn.addEventListener('click', onOk);
         modalEl.addEventListener('hidden.bs.modal', onHidden);
@@ -260,6 +271,8 @@
     function saveSession(token, user) {
       state.token = token;
       state.user = user;
+      state.tab = 'home';
+      sessionStorage.setItem('gpm_active_tab', 'home');
       localStorage.setItem(CONFIG.SESSION_KEY, JSON.stringify({ token, user }));
       resetIdleTimer();
     }
@@ -271,6 +284,7 @@
       state.token = '';
       state.user = null;
       state.data = null;
+      state.authMode = 'register';
       localStorage.removeItem(CONFIG.SESSION_KEY);
       localStorage.removeItem(CONFIG.CACHE_KEY);
       if (!silent) notify('Anda telah keluar dari sesi.', 'info');
@@ -293,9 +307,6 @@
     function switchTab(tab) {
       state.tab = tab;
       sessionStorage.setItem('gpm_active_tab', tab);
-      document.querySelectorAll('#bottomNav button').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tab);
-      });
       render();
     }
 
@@ -320,7 +331,7 @@
           notify(err.message, 'err');
           logout(true);
         } else {
-          notify('Menampilkan data cache lokal (koneksi lambat/offline).', 'info');
+          notify('Menampilkan data cache lokal.', 'info');
         }
       }
     }
@@ -331,7 +342,7 @@
 
       if (!state.token || !state.user) {
         nav.classList.add('d-none');
-        document.getElementById('appSubtitle').textContent = 'Layanan Digital Warga & Pengurus RT';
+        document.getElementById('appSubtitle').textContent = state.authMode === 'login' ? 'Masuk Akun Pengguna' : 'Formulir Pendaftaran Warga';
         root.innerHTML = renderAuth();
         return;
       }
@@ -343,7 +354,7 @@
       });
 
       if (!state.data) {
-        root.innerHTML = `<div class="card card-soft p-4 text-center"><div class="spinner-border text-success mx-auto mb-2"></div><div>Memuat data RT...</div></div>`;
+        root.innerHTML = `<div class="main-card p-4 text-center"><div class="spinner-border text-success mx-auto mb-2"></div><div>Memuat data...</div></div>`;
         return;
       }
 
@@ -355,53 +366,76 @@
     }
 
     function renderAuth() {
-      if (state.authMode === 'register') {
+      if (state.authMode === 'login') {
         return `
-          <div class="card card-soft p-4">
-            <h5 class="fw-bold text-success mb-1">Pendaftaran Akun Warga</h5>
-            <p class="text-muted small mb-3">Isi data lengkap untuk diverifikasi pengurus RT.</p>
-            <form onsubmit="submitRegister(event)">
-              <div class="mb-2"><label class="form-label small">Nama lengkap</label><input id="regName" class="form-control" required /></div>
-              <div class="mb-2"><label class="form-label small">Nomor rumah</label><input id="regHouse" class="form-control" placeholder="Contoh: N-10" required /></div>
-              <div class="mb-2"><label class="form-label small">Alamat / Blok</label><input id="regAddress" class="form-control" placeholder="Contoh: GPM" required /></div>
-              <div class="mb-2"><label class="form-label small">Nomor HP aktif</label><input id="regPhone" class="form-control" placeholder="08..." required /></div>
-              <div class="mb-2">
-                <label class="form-label small">Username</label>
-                <input id="regUser" class="form-control" placeholder="huruf kecil, angka, ., _, -" required />
-                <div class="form-text">4-24 karakter: huruf kecil, angka, titik, garis bawah, atau strip.</div>
+          <div class="main-card p-3 p-sm-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Masuk Akun</h5>
+              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="state.authMode='register';render()">Daftar Warga</button>
+            </div>
+            <form onsubmit="submitLogin(event)">
+              <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input id="loginUsername" class="form-control" autocomplete="username" required />
               </div>
               <div class="mb-3">
-                <label class="form-label small">PIN (bisa huruf/angka, min. 4 karakter)</label>
+                <label class="form-label">PIN</label>
                 <div class="input-group">
-                  <input id="regPin" type="password" class="form-control" required />
-                  <button type="button" class="btn btn-outline-secondary" onclick="toggleSecret('regPin', this)">Lihat</button>
+                  <input id="loginPin" type="password" class="form-control" autocomplete="current-password" required />
+                  <button type="button" class="btn btn-outline-secondary" onclick="toggleSecret('loginPin', this)">Lihat</button>
                 </div>
               </div>
-              <button type="submit" class="btn btn-success w-100 fw-bold mb-2">Kirim pendaftaran</button>
-              <button type="button" class="btn btn-outline-secondary w-100" onclick="state.authMode='login';render()">Kembali ke Login</button>
+              <button type="submit" class="btn btn-kirim w-100">Masuk</button>
             </form>
           </div>
         `;
       }
 
       return `
-        <div class="card card-soft p-4">
-          <h5 class="fw-bold text-success mb-1">Masuk GPM SMART RT</h5>
-          <p class="text-muted small mb-3">Gunakan username dan PIN akun Anda.</p>
-          <form onsubmit="submitLogin(event)">
+        <div class="main-card p-3 p-sm-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Pendaftaran Warga</h5>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="state.authMode='login';render()">Sudah Punya Akun? Masuk</button>
+          </div>
+          <form onsubmit="submitRegister(event)">
             <div class="mb-3">
-              <label class="form-label small">Username</label>
-              <input id="loginUsername" class="form-control" autocomplete="username" required />
+              <label class="form-label">Nama lengkap</label>
+              <input id="regName" class="form-control" required />
             </div>
             <div class="mb-3">
-              <label class="form-label small">PIN</label>
+              <label class="form-label">Nomor rumah</label>
+              <input id="regHouse" class="form-control" placeholder="Contoh: N-10" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Alamat</label>
+              <input id="regAddress" class="form-control" placeholder="Contoh: GPM" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Nomor HP aktif</label>
+              <input id="regPhone" class="form-control" placeholder="08..." required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input id="regUser" class="form-control" placeholder="huruf kecil, angka, ., _, -" required />
+              <div class="form-text">4-24 karakter: huruf kecil, angka, titik, garis bawah, atau strip.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">PIN</label>
               <div class="input-group">
-                <input id="loginPin" type="password" class="form-control" autocomplete="current-password" required />
-                <button type="button" class="btn btn-outline-secondary" onclick="toggleSecret('loginPin', this)">Lihat</button>
+                <input id="regPin" type="password" class="form-control" required />
+                <button type="button" class="btn btn-outline-secondary" onclick="toggleSecret('regPin', this)">Lihat</button>
               </div>
             </div>
-            <button type="submit" class="btn btn-success w-100 fw-bold mb-2">Masuk</button>
-            <button type="button" class="btn btn-outline-success w-100" onclick="state.authMode='register';render()">Daftar Akun Warga Baru</button>
+
+            <div class="pin-guide-box mb-3">
+              <div class="fw-semibold mb-1">Petunjuk Keamanan PIN:</div>
+              <div>1. Gunakan PIN minimal 4 karakter (bisa kombinasi huruf dan angka).</div>
+              <div>2. Hindari angka yang mudah ditebak seperti 123456, 000000, atau tanggal lahir.</div>
+              <div>3. Tekan tombol Lihat di samping kolom PIN untuk memeriksa ketikan agar tidak salah saat masuk.</div>
+              <div>4. Jangan memakai PIN yang sama dengan ATM, m-Banking, atau dompet digital.</div>
+            </div>
+
+            <button type="submit" class="btn btn-kirim w-100">Kirim pendaftaran</button>
           </form>
         </div>
       `;
@@ -414,7 +448,7 @@
       try {
         const res = await api('login', { username, pin });
         saveSession(res.token, res.user);
-        notify('Selamat datang, ' + res.user.name, 'ok');
+        notify('Berhasil masuk sebagai ' + res.user.name, 'ok');
         await refresh();
       } catch (err) {
         notify(err.message, 'err');
@@ -442,7 +476,7 @@
           username,
           pin
         });
-        notify(res.message || 'Pendaftaran terkirim.', 'ok');
+        notify(res.message || 'Pendaftaran berhasil dikirim.', 'ok');
         state.authMode = 'login';
         render();
       } catch (err) {
@@ -456,16 +490,16 @@
       const unread = (state.data && state.data.unreadNotifications) || 0;
 
       return `
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="main-card p-3 mb-3 d-flex justify-content-between align-items-center">
           <div>
-            <div class="fw-bold">Halo, ${state.user.name}</div>
+            <div class="fw-bold">${state.user.name}</div>
             <div class="text-muted small">Notifikasi belum dibaca: <strong>${unread}</strong></div>
           </div>
           <button class="btn btn-sm btn-outline-success" onclick="refresh()">Segarkan</button>
         </div>
 
-        <div class="card card-soft p-3 mb-3">
-          <div class="fw-bold text-success mb-2">📢 Pengumuman Terbaru</div>
+        <div class="main-card p-3 mb-3">
+          <div class="fw-bold mb-2">Pengumuman</div>
           ${anns.length ? anns.map(a => `
             <div class="border-bottom pb-2 mb-2">
               <div class="fw-semibold">${a.title}</div>
@@ -474,8 +508,8 @@
           `).join('') : '<div class="text-muted small">Belum ada pengumuman.</div>'}
         </div>
 
-        <div class="card card-soft p-3">
-          <div class="fw-bold text-success mb-2">🔔 Notifikasi Saya</div>
+        <div class="main-card p-3">
+          <div class="fw-bold mb-2">Notifikasi</div>
           ${notifs.length ? notifs.slice(0, 8).map(n => `
             <div class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
               <div>
@@ -503,10 +537,10 @@
       const pendingQris = (state.data && state.data.pendingQris) || [];
 
       return `
-        <div class="card card-soft p-3 mb-3">
-          <div class="fw-bold text-success mb-2">💰 Setor Jimpitan</div>
+        <div class="main-card p-3 mb-3">
+          <div class="fw-bold mb-2">Setor Jimpitan</div>
           <form onsubmit="submitJimpitan(event)">
-            <div class="mb-2"><label class="form-label small">ID Keluarga</label><input id="jmpFam" class="form-control" placeholder="Contoh: FAM-N-10" required /></div>
+            <div class="mb-2"><label class="form-label small">ID Keluarga</label><input id="jmpFam" class="form-control" required /></div>
             <div class="mb-2"><label class="form-label small">Nominal (Rp)</label><input id="jmpAmt" type="number" min="100" class="form-control" required /></div>
             <div class="mb-2">
               <label class="form-label small">Metode</label>
@@ -517,15 +551,15 @@
             </div>
             <div class="mb-2 d-none" id="qrisRefWrap"><label class="form-label small">Referensi QRIS</label><input id="jmpRef" class="form-control" /></div>
             <div class="mb-3"><label class="form-label small">Catatan</label><input id="jmpNote" class="form-control" /></div>
-            <button type="submit" class="btn btn-success w-100 fw-bold">Kirim Setoran</button>
+            <button type="submit" class="btn btn-kirim w-100">Kirim Setoran</button>
           </form>
         </div>
 
         ${isStaff() ? `
-          <div class="card card-soft p-3 mb-3">
-            <div class="fw-bold text-success mb-2">⏳ Verifikasi QRIS Menunggu (${pendingQris.length})</div>
+          <div class="main-card p-3 mb-3">
+            <div class="fw-bold mb-2">Verifikasi QRIS (${pendingQris.length})</div>
             ${pendingQris.length ? pendingQris.map(q => `
-              <div class="border rounded-3 p-2 mb-2">
+              <div class="border rounded p-2 mb-2">
                 <div class="fw-semibold small">${q.family_id} • ${formatRp(q.amount)}</div>
                 <div class="small text-muted">Ref: ${q.payment_reference || '-'}</div>
                 <div class="d-flex gap-2 mt-2">
@@ -533,18 +567,18 @@
                   <button class="btn btn-sm btn-outline-danger" onclick="reviewQris('${q.transaction_id}','REJECT')">Tolak</button>
                 </div>
               </div>
-            `).join('') : '<div class="text-muted small">Tidak ada QRIS menunggu verifikasi.</div>'}
+            `).join('') : '<div class="text-muted small">Tidak ada antrean QRIS.</div>'}
           </div>
         ` : ''}
 
-        <div class="card card-soft p-3">
-          <div class="fw-bold text-success mb-2">Riwayat Jimpitan Terkait</div>
+        <div class="main-card p-3">
+          <div class="fw-bold mb-2">Riwayat Jimpitan</div>
           ${own.length ? own.map(j => `
             <div class="d-flex justify-content-between border-bottom py-2 small">
               <div><strong>${j.family_id}</strong> (${j.method})<div class="text-muted">${j.status}</div></div>
               <div class="fw-bold">${formatRp(j.amount)}</div>
             </div>
-          `).join('') : '<div class="text-muted small">Belum ada riwayat jimpitan.</div>'}
+          `).join('') : '<div class="text-muted small">Belum ada riwayat.</div>'}
         </div>
       `;
     }
@@ -564,7 +598,7 @@
           payment_reference: document.getElementById('jmpRef') ? document.getElementById('jmpRef').value.trim() : '',
           note: document.getElementById('jmpNote').value.trim()
         });
-        notify('Setoran jimpitan tercatat.', 'ok');
+        notify('Setoran jimpitan tersimpan.', 'ok');
         await refresh(true);
       } catch (err) {
         notify(err.message, 'err');
@@ -572,7 +606,7 @@
     }
 
     async function reviewQris(transaction_id, decision) {
-      const ok = await askConfirm('Verifikasi QRIS', `Yakin ingin ${decision === 'CONFIRM' ? 'mengonfirmasi' : 'menolak'} transaksi ${transaction_id}?`);
+      const ok = await askConfirm('Verifikasi QRIS', `Proses transaksi ${transaction_id} dengan status ${decision}?`);
       if (!ok) return;
       try {
         await api('confirmJimpitan', { transaction_id, decision });
@@ -587,8 +621,8 @@
       const ronda = (state.data && state.data.ronda) || [];
       const workEvents = (state.data && state.data.workEvents) || [];
       return `
-        <div class="card card-soft p-3 mb-3">
-          <div class="fw-bold text-success mb-2">🛡️ Jadwal Ronda / Siskamling</div>
+        <div class="main-card p-3 mb-3">
+          <div class="fw-bold mb-2">Jadwal Ronda</div>
           ${ronda.length ? ronda.map(r => `
             <div class="border-bottom py-2 small">
               <strong>${r.date}</strong> • ${r.start_time} - ${r.end_time} <span class="text-muted">(${r.team_id})</span>
@@ -596,8 +630,8 @@
           `).join('') : '<div class="text-muted small">Belum ada jadwal ronda.</div>'}
         </div>
 
-        <div class="card card-soft p-3">
-          <div class="fw-bold text-success mb-2">🧹 Kegiatan Kerja Bakti</div>
+        <div class="main-card p-3">
+          <div class="fw-bold mb-2">Kerja Bakti</div>
           ${workEvents.length ? workEvents.map(w => `
             <div class="border-bottom py-2 small">
               <div class="fw-semibold">${w.title} (${w.date})</div>
@@ -611,28 +645,28 @@
     function renderKas() {
       const fin = state.finance;
       return `
-        <div class="card card-soft p-3 mb-3">
+        <div class="main-card p-3 mb-3">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <div class="fw-bold text-success">📊 Laporan Kas RT</div>
+            <div class="fw-bold">Kas RT</div>
             ${isStaff() ? `<button class="btn btn-sm btn-success" onclick="loadFinance()">Muat Kas</button>` : `<button class="btn btn-sm btn-outline-success" onclick="loadSummaryReport()">Ringkasan</button>`}
           </div>
           ${fin ? `
-            <div class="row g-2 text-center mb-3">
+            <div class="row g-2 text-center">
               <div class="col-4"><div class="p-2 rounded bg-light small">Masuk<div class="fw-bold text-success">${formatRp(fin.summary.kas_masuk)}</div></div></div>
               <div class="col-4"><div class="p-2 rounded bg-light small">Keluar<div class="fw-bold text-danger">${formatRp(fin.summary.kas_keluar)}</div></div></div>
               <div class="col-4"><div class="p-2 rounded bg-light small">Saldo<div class="fw-bold">${formatRp(fin.summary.saldo !== undefined ? fin.summary.saldo : fin.summary.saldo_kas)}</div></div></div>
             </div>
-          ` : '<div class="text-muted small">Tekan tombol untuk memuat laporan kas terbaru.</div>'}
+          ` : '<div class="text-muted small">Tekan tombol untuk memuat laporan kas.</div>'}
         </div>
 
         ${isStaff() ? `
-          <div class="card card-soft p-3">
-            <div class="fw-bold text-success mb-2">➕ Catat Pengeluaran Kas</div>
+          <div class="main-card p-3">
+            <div class="fw-bold mb-2">Catat Pengeluaran</div>
             <form onsubmit="submitExpense(event)">
               <div class="mb-2"><label class="form-label small">Kategori</label><input id="expCat" class="form-control" value="OPERASIONAL" required /></div>
               <div class="mb-2"><label class="form-label small">Nominal (Rp)</label><input id="expAmt" type="number" min="100" class="form-control" required /></div>
               <div class="mb-3"><label class="form-label small">Uraian</label><input id="expDesc" class="form-control" required /></div>
-              <button type="submit" class="btn btn-success w-100 fw-bold">Simpan Pengeluaran</button>
+              <button type="submit" class="btn btn-kirim w-100">Simpan Pengeluaran</button>
             </form>
           </div>
         ` : ''}
@@ -665,7 +699,7 @@
           amount: Number(document.getElementById('expAmt').value),
           description: document.getElementById('expDesc').value.trim()
         });
-        notify('Pengeluaran berhasil dicatat.', 'ok');
+        notify('Pengeluaran tersimpan.', 'ok');
         await loadFinance();
       } catch (err) {
         notify(err.message, 'err');
@@ -674,8 +708,8 @@
 
     function renderAkun() {
       return `
-        <div class="card card-soft p-3 mb-3">
-          <div class="fw-bold text-success mb-2">👤 Profil & Keamanan Akun</div>
+        <div class="main-card p-3">
+          <div class="fw-bold mb-2">Akun Saya</div>
           <div class="small mb-3">Nama: <strong>${state.user.name}</strong><br/>Username: <strong>${state.user.username}</strong><br/>Peran: <strong>${state.user.role}</strong></div>
           <form onsubmit="submitChangePin(event)">
             <div class="mb-2">
@@ -692,7 +726,7 @@
                 <button type="button" class="btn btn-outline-secondary" onclick="toggleSecret('newPin', this)">Lihat</button>
               </div>
             </div>
-            <button type="submit" class="btn btn-success w-100 fw-bold mb-2">Ganti PIN</button>
+            <button type="submit" class="btn btn-kirim w-100 mb-2">Ganti PIN</button>
           </form>
           <button type="button" class="btn btn-outline-danger w-100" onclick="logout()">Keluar</button>
         </div>
