@@ -1,1 +1,581 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#153c55">
+<meta name="description" content="GPM SMART RT - Sistem Informasi dan Kegiatan Warga Terpadu">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon-192.png">
+<title>GPM SMART RT</title>
+<style>
+:root{--navy:#153c55;--blue:#2375ad;--green:#198754;--gold:#e4a83a;--bg:#f3f6fa;--ink:#17212b;--muted:#6b7785;--line:#e5eaf0;--white:#fff;--red:#c0392b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);overscroll-behavior-y:contain}body{padding-bottom:78px}.hidden{display:none!important}button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}.top{background:var(--navy);color:white;padding:18px 16px 22px;border-radius:0 0 22px 22px}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:.4px;font-size:19px}.sub{font-size:12px;color:#d8e7ef}.userline{margin-top:22px;font-size:14px}.wrap{padding:14px;max-width:760px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:white;border-radius:17px;padding:16px;text-align:left;box-shadow:0 3px 12px #153c5510;min-height:116px;border:1px solid #edf0f4}.tile .ico{font-size:27px}.tile b{display:block;margin-top:9px;font-size:15px}.tile small{color:var(--muted)}.card{background:white;border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #153c550b;border:1px solid #edf0f4}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}.sectionhead h3{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}.btn{background:var(--navy);color:white;border-radius:12px;padding:12px 15px;font-weight:700}.btn.green{background:var(--green)}.btn.light{background:#eaf2f8;color:var(--navy)}.btn.red{background:var(--red)}.btn.full{width:100%}.btn:disabled{opacity:.45}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#526170}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3ea;border-radius:11px;padding:12px;background:#fff;color:#18232d;outline:none;font-size:16px}.field textarea{min-height:80px;resize:vertical}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;background:#e9f5ee;color:#187344;font-weight:700}.pill.warn{background:#fff2dc;color:#925c00}.pill.info{background:#e8f2fc;color:#1769a6}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:10}.bottom button{background:none;color:#667482;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.bottom button span{font-size:19px}.bottom button.active{color:var(--blue);font-weight:800}.login{max-width:420px;margin:8vh auto;padding:18px}.login .hero{background:var(--navy);color:white;border-radius:22px;padding:25px;margin-bottom:15px}.metric{font-size:24px;font-weight:850;color:var(--navy)}.notice{background:#fff8e8;border:1px solid #f4dfae;padding:12px;border-radius:12px;font-size:12px;color:#74551b}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:100px}.qrbox{background:white;border:1px dashed #aab8c5;border-radius:14px;padding:18px;text-align:center}.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}.title{font-size:20px;font-weight:850;margin:5px 0}.back{background:none;color:var(--navy);font-weight:800;padding:8px 0}.small{font-size:11px;color:var(--muted)}.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.table th{color:#627181}.danger{color:var(--red)}.finebox{margin-top:8px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}.rosterlist{max-height:310px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px}.rosteritem{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);font-size:13px}.rosteritem:last-child{border:0}.rosteritem input{width:20px;height:20px;flex:none}.rosteritem span{min-width:0}@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}@media print{body{padding:0;background:#fff}.top,.bottom,.back,.no-print,button{display:none!important}.wrap{max-width:none;padding:0}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.table{font-size:10px}.title{margin:0 0 12px}.notice{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="bottom hidden" id="bottom">
+<button data-tab="home" class="active"><span>⌂</span>Beranda</button>
+<button data-tab="activity"><span>▦</span>Kegiatan</button>
+<button data-tab="scan"><span>▣</span>Scan</button>
+<button data-tab="account"><span>☻</span>Akun</button>
+</nav>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+const CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbxPUV9K4txVxYNj4c9HEqXj82CtvPz9z_TFuMaHf_7B_aA7RHgd9vu7_xa4qTvm-eyJdg/exec',APP_NAME:'GPM SMART RT',APP_VERSION:'1.8.1'};
+const state={token:localStorage.getItem('gpm_token')||'',user:JSON.parse(localStorage.getItem('gpm_user')||'null'),data:null,tab:'home',page:'',camera:null,scannedFamily:null,restoreBackup:null,selectedEvent:''};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 
+async function api(action,payload={}){
+ if(CONFIG.API_URL.includes('PASTE_')) throw new Error('URL backend belum dipasang pada CONFIG.API_URL di index.html.');
+ const r=await fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:state.token,...payload})});
+ const j=await r.json();if(!j.ok)throw new Error(j.error||'Permintaan gagal');return j;
+}
+
+function render(){
+ if(!state.token||!state.user){$('bottom').classList.add('hidden');renderLogin();return;}
+ $('bottom').classList.remove('hidden');
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.tab));
+ if(state.page)renderPage();
+ else if(state.tab==='home')renderHome();
+ else if(state.tab==='activity')renderActivity();
+ else if(state.tab==='scan')renderScan();
+ else renderAccount();
+}
+
+function renderLogin(){
+ $('app').innerHTML=`<div class="login"><div class="hero"><div class="brand">🛡️ ${esc(CONFIG.APP_NAME)}</div><p class="sub">Satu aplikasi untuk kegiatan dan pelayanan warga</p><h2>Selamat Datang</h2><small>Masuk dengan akun warga atau pengurus.</small></div><div class="card"><div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username"></div><div class="field"><label>PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="6-12 digit"></div><button class="btn full" onclick="login()">Masuk</button><button class="btn light full" style="margin-top:9px" onclick="pageRegister()">Daftar akun warga</button><p class="small">Pendaftaran baru harus diverifikasi pengurus RT sebelum akun dapat digunakan.</p></div><div class="small" style="text-align:center">${esc(CONFIG.APP_NAME)} · Powered By Ari GPM</div></div>`;
+}
+
+async function login(){
+ try{
+  const j=await api('login',{username:$('username').value,pin:$('pin').value});
+  state.token=j.token;state.user=j.user;
+  localStorage.setItem('gpm_token',state.token);
+  localStorage.setItem('gpm_user',JSON.stringify(state.user));
+  await refresh();
+ }catch(e){alert(e.message)}
+}
+
+function pageRegister(){
+ state.page='register';$('bottom').classList.add('hidden');
+ $('app').innerHTML=`<div class="login"><button class="back" onclick="state.page='';renderLogin()">‹ Kembali ke masuk</button><div class="hero"><div class="brand">🛡️ Pendaftaran Warga</div><p class="sub">Isi data sesuai identitas dan nomor rumah. Pengurus RT akan memeriksa pendaftaran.</p></div><div class="card"><div class="field"><label>Nama lengkap</label><input id="regname" autocomplete="name"></div><div class="field"><label>Nomor rumah</label><input id="reghouse" placeholder="Contoh: A-12"></div><div class="field"><label>Alamat</label><input id="regaddress"></div><div class="field"><label>Nomor HP aktif</label><input id="regphone" inputmode="tel"></div><div class="field"><label>Username (4-24 karakter)</label><input id="reguser" autocomplete="username"></div><div class="field"><label>Buat PIN (6-12 digit)</label><input id="regpin" type="password" inputmode="numeric" autocomplete="new-password"></div><button class="btn green full" onclick="submitRegistration()">Kirim pendaftaran</button><p class="small">Jangan gunakan PIN yang dipakai untuk rekening atau aplikasi keuangan.</p></div></div>`;
+}
+
+async function submitRegistration(){
+ try{
+  const j=await api('register',{name:$('regname').value,house_no:$('reghouse').value,address:$('regaddress').value,phone:$('regphone').value,username:$('reguser').value,pin:$('regpin').value});
+  alert(j.message);state.page='';renderLogin();
+ }catch(e){alert(e.message)}
+}
+
+async function refresh(){
+ try{state.data=await api('bootstrap');render();}
+ catch(e){alert(e.message);logout();}
+}
+
+async function logout(){
+ const token=state.token;
+ state.token='';state.user=null;state.data=null;state.page='';
+ localStorage.removeItem('gpm_token');localStorage.removeItem('gpm_user');
+ if(token && !CONFIG.API_URL.includes('PASTE_')){
+  try{await fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logout',token})});}catch(e){}
+ }
+ render();
+}
+
+function header(){
+ return `<header class="top"><div class="topline"><div><div class="brand">${esc(CONFIG.APP_NAME)}</div><div class="sub">Powered By Ari GPM · v${esc(CONFIG.APP_VERSION)}</div></div><span>🔒</span></div><div class="userline">Halo, <b>${esc(state.user.name)}</b><br><span class="sub">${esc(state.user.role)}</span></div></header>`;
+}
+
+function renderHome(){
+ const d=state.data||{};
+ $('app').innerHTML=header()+`<main class="wrap"><div class="sectionhead"><h3>Menu Utama</h3><span class="pill">Online</span></div><div class="grid">
+${['master_admin','ketua_rt','bendahara','pengurus_jimpitan'].includes(state.user.role)?'<button class="tile" onclick="go(\'jimpitan\')"><span class="ico">💰</span><b>Jimpitan</b><small>Catat setoran warga</small></button>':'<button class="tile" onclick="go(\'riwayatJimpitan\')"><span class="ico">💰</span><b>Riwayat Jimpitan</b><small>Lihat setoran keluarga</small></button>'}
+<button class="tile" onclick="go('ronda')"><span class="ico">🛡️</span><b>Siskamling</b><small>Regu, jadwal dan patroli</small></button>
+<button class="tile" onclick="go('kerja')"><span class="ico">🧹</span><b>Kerja Bakti</b><small>Agenda dan absensi</small></button>
+<button class="tile" onclick="go('warga')"><span class="ico">👨‍👩‍👧</span><b>Data Warga</b><small>Identitas dan QR</small></button>
+<button class="tile" onclick="go('laporan')"><span class="ico">📊</span><b>Laporan</b><small>Rekap dan transparansi</small></button>
+<button class="tile" onclick="go('pengumuman')"><span class="ico">📢</span><b>Pengumuman</b><small>Informasi lingkungan</small></button>
+<button class="tile" onclick="go('notifikasi')"><span class="ico">🔔</span><b>Notifikasi ${Number(d.unreadNotifications||0)?'('+Number(d.unreadNotifications||0)+')':''}</b><small>Pengumuman & pengingat pribadi</small></button>
+${isAdmin()?'<button class="tile" onclick="go(\'registrasi\')"><span class="ico">🪪</span><b>Verifikasi Akun</b><small>Persetujuan pendaftaran warga</small></button>':''}
+${['master_admin','ketua_rt'].includes(state.user.role)?'<button class="tile" onclick="go(\'kelolaUser\')"><span class="ico">👤</span><b>Akun Pengurus</b><small>Buat akun & role</small></button>':''}
+${['master_admin','ketua_rt','sekretaris'].includes(state.user.role)?'<button class="tile" onclick="go(\'audit\')"><span class="ico">🧾</span><b>Audit Aktivitas</b><small>Riwayat tindakan pengurus</small></button>':''}
+</div><div class="sectionhead"><h3>Pengumuman terbaru</h3></div><div class="card">${(d.announcements||[]).slice(0,4).map(a=>`<div class="listitem"><b>${esc(a.title)}</b><div class="small">${esc(a.body)}</div></div>`).join('')||'<div class="empty">Belum ada pengumuman.</div>'}</div><div class="notice">Keamanan: transaksi dan absensi hanya dianggap sah setelah server mengonfirmasi dan menyimpan catatan.</div></main>`;
+}
+
+function go(page){state.page=page;render()}
+function back(){state.page='';render()}
+function shell(title,body){$('app').innerHTML=header()+`<main class="wrap"><button class="back" onclick="back()">‹ Kembali</button><div class="title">${title}</div>${body}</main>`}
+function isAdmin(){return ['master_admin','ketua_rt','sekretaris'].includes(state.user.role)}
+
+function renderActivity(){
+ const d=state.data||{};
+ $('app').innerHTML=header()+`<main class="wrap"><div class="title">Kegiatan Warga</div><div class="card"><h3>Jadwal Siskamling</h3>${(d.ronda||[]).slice(0,8).map(x=>`<div class="listitem"><b>${esc(x.date)} · ${esc(x.start_time)}-${esc(x.end_time)}</b><div class="small">Regu: ${esc((d.teams||[]).find(t=>t.team_id===x.team_id)?.team_name||x.team_id)}</div><button class="btn light" onclick="go('absenRonda')">Absensi</button></div>`).join('')||'<div class="empty">Belum ada jadwal ronda.</div>'}</div><div class="card"><h3>Kerja Bakti</h3>${(d.workEvents||[]).slice(0,8).map(x=>`<div class="listitem"><b>${esc(x.title)}</b><div class="small">${esc(x.date)} · ${esc(x.start_time)} · ${esc(x.location)}</div><button class="btn light" onclick="selectWork('${esc(x.event_id)}')">Absensi / Detail</button></div>`).join('')||'<div class="empty">Belum ada agenda kerja bakti.</div>'}</div></main>`;
+}
+
+function renderScan(){
+ shell('Pusat Scan QR',`<div class="card"><p>Gunakan kamera untuk membaca QR rumah atau checkpoint yang telah didaftarkan.</p><div id="reader" style="width:100%"></div><div class="field"><label>Hasil QR (jika input manual)</label><input id="qrvalue" placeholder="Token QR"></div><button class="btn full" onclick="startScanner()">Buka Kamera</button></div><div class="notice">QR tidak boleh digunakan untuk menggantikan login pribadi atau verifikasi transaksi.</div>`);
+}
+
+function renderAccount(){
+ shell('Akun Saya',`<div class="card"><b>${esc(state.user.name)}</b><p class="small">${esc(state.user.username)} · ${esc(state.user.role)}</p><button class="btn light full" onclick="changePinForm()">Ganti PIN</button><br><br><button class="btn red full" onclick="logout()">Keluar</button></div><div class="card"><b>Data pribadi</b><p class="small">ID warga: ${esc(state.user.resident_id||'Belum terhubung')}</p></div>`);
+}
+
+function changePinForm(){
+ shell('Ganti PIN',`<div class="card"><div class="field"><label>PIN lama</label><input id="oldpin" type="password" inputmode="numeric"></div><div class="field"><label>PIN baru</label><input id="newpin" type="password" inputmode="numeric"></div><button class="btn full" onclick="changePin()">Simpan PIN baru</button></div>`);
+}
+
+async function changePin(){
+ try{await api('changePin',{old_pin:$('oldpin').value,new_pin:$('newpin').value});alert('PIN berhasil diperbarui.');back();}
+ catch(e){alert(e.message)}
+}
+
+function renderPage(){
+ const p=state.page;
+ if(p==='registrasi')return pageRegistrasi();
+ if(p==='kelolaUser')return pageKelolaUser();
+ if(p==='jimpitan')return pageJimpitan();
+ if(p==='riwayatJimpitan')return pageRiwayatJimpitan();
+ if(p==='warga')return pageWarga();
+ if(p==='ronda')return pageRonda();
+ if(p==='kerja')return pageKerja();
+ if(p==='laporan')return pageLaporan();
+ if(p==='audit')return pageAudit();
+ if(p==='pengumuman')return pagePengumuman();
+ if(p==='notifikasi')return pageNotifikasi();
+ if(p==='buatPengingat')return pageBuatPengingat();
+ if(p==='absenRonda')return pageAbsenRonda();
+ if(p==='absenKerja')return pageAbsenKerja();
+ if(p==='buatWarga')return pageBuatWarga();
+ if(p==='buatKerja')return pageBuatKerja();
+ if(p==='rekapKerja')return pageRekapKerja();
+ if(p==='verifikasiIzin')return pageVerifikasiIzin();
+ if(p==='buatRonda')return pageBuatRonda();
+ if(p==='buatCheckpoint')return pageBuatCheckpoint();
+ if(p==='buatRegu')return pageBuatRegu();
+ if(p==='buatPengumuman')return pageBuatPengumuman();
+ shell('Menu',`<div class="empty">Halaman belum tersedia.</div>`);
+}
+
+function pageKelolaUser(){
+ const residents=state.data?.residents||[];
+ shell('Buat Akun Pengurus / Warga',`<div class="card"><div class="field"><label>Nama lengkap</label><input id="uname" placeholder="Nama pengguna"></div><div class="field"><label>Username (huruf kecil/angka)</label><input id="uusername" autocomplete="off" placeholder="contoh: bendahara_rt"></div><div class="field"><label>PIN awal (minimal 6 digit)</label><input id="upin" type="password" inputmode="numeric" placeholder="6-12 digit"></div><div class="field"><label>Peran (Role)</label><select id="urole"><option value="warga">warga</option><option value="pengurus_jimpitan">pengurus_jimpitan</option><option value="koordinator_keamanan">koordinator_keamanan</option><option value="koordinator_kerjabakti">koordinator_kerjabakti</option><option value="bendahara">bendahara</option><option value="sekretaris">sekretaris</option><option value="ketua_rt">ketua_rt</option>${state.user.role==='master_admin'?'<option value="master_admin">master_admin</option>':''}</select></div><div class="field"><label>Hubungkan ke Data Warga (opsional)</label><select id="uresident"><option value="">Tidak terhubung warga</option>${residents.map(r=>`<option value="${esc(r.resident_id)}">${esc(r.name)} · Rumah ${esc(r.house_no)}</option>`).join('')}</select></div><button class="btn green full" onclick="saveNewUser()">Buat Akun</button></div>`);
+}
+
+async function saveNewUser(){
+ try{
+  const j=await api('createUser',{name:$('uname').value,username:$('uusername').value,pin:$('upin').value,role:$('urole').value,resident_id:$('uresident').value});
+  alert('Akun berhasil dibuat (ID: '+j.user_id+').');await refresh();back();
+ }catch(e){alert(e.message)}
+}
+
+function pageRegistrasi(){shell('Verifikasi Pendaftaran',`<div class="card"><button class="btn full" onclick="loadRegistrations()">Muat pendaftaran terbaru</button><div id="reglist" class="empty">Tekan tombol untuk memuat permintaan warga.</div></div>`)}
+
+async function loadRegistrations(){
+ try{
+  const j=await api('listRegistrations');const residents=state.data?.residents||[];
+  $('reglist').innerHTML=j.registrations.map(r=>`<div class="listitem"><b>${esc(r.name)}</b><div class="small">Rumah ${esc(r.house_no)} · ${esc(r.phone)} · Username: ${esc(r.username)}</div><div class="field"><label>Hubungkan ke data warga (opsional)</label><select id="match_${esc(r.registration_id)}"><option value="">Buat data warga baru</option>${residents.map(w=>`<option value="${esc(w.resident_id)}">${esc(w.name)} · Rumah ${esc(w.house_no)}</option>`).join('')}</select></div><div class="actions"><button class="btn green" onclick="reviewReg('${esc(r.registration_id)}','APPROVE')">Setujui</button><button class="btn red" onclick="reviewReg('${esc(r.registration_id)}','REJECT')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pendaftaran menunggu.</div>';
+ }catch(e){alert(e.message)}
+}
+
+async function reviewReg(id,decision){
+ try{
+  const select=$('match_'+id);
+  await api('reviewRegistration',{registration_id:id,decision:decision,resident_id:select?select.value:'',note:decision==='REJECT'?'Ditolak pengurus RT':'Disetujui pengurus RT'});
+  alert(decision==='APPROVE'?'Akun warga berhasil diaktifkan.':'Pendaftaran ditolak.');
+  await refresh();go('registrasi');loadRegistrations();
+ }catch(e){alert(e.message)}
+}
+
+function pageJimpitan(){
+ const d=state.data||{};
+ shell('Jimpitan Digital',`${(d.pendingQris||[]).length?`<div class="card"><h3>QRIS menunggu verifikasi</h3>${d.pendingQris.map(x=>`<div class="listitem"><b>${money(x.amount)} · ${esc(x.family_id)}</b><div class="small">${esc(x.created_at)} · ${esc(x.note)}</div><div class="actions"><button class="btn green" onclick="verifyQris('${esc(x.transaction_id)}','CONFIRM')">Konfirmasi</button><button class="btn red" onclick="verifyQris('${esc(x.transaction_id)}','REJECT')">Tolak</button></div></div>`).join('')}</div>`:''}<div class="card"><h3>Catat setoran</h3><div id="reader" style="width:100%"></div><button class="btn light full" onclick="startScanner()">Scan QR Rumah</button><div class="field"><label>ID Keluarga</label><input id="familyid" value="${esc(state.scannedFamily?.family_id||'')}" placeholder="Scan QR rumah / masukkan family ID"></div><div class="field"><label>ID Warga (opsional)</label><input id="residentid"></div><div class="row"><div class="field"><label>Nominal (Rp)</label><input id="amount" type="number" min="1" placeholder="Contoh 2000"></div><div class="field"><label>Metode</label><select id="method"><option>TUNAI</option><option>QRIS</option></select></div></div><div class="field"><label>Referensi pembayaran QRIS (wajib jika QRIS)</label><input id="paymentref" placeholder="ID transaksi dari penyedia"></div><div class="field"><label>Catatan</label><input id="jnote"></div><button class="btn green full" onclick="saveJimpitan()">Simpan transaksi</button></div><div class="notice">Transaksi tunai langsung tercatat. QRIS masuk status MENUNGGU VERIFIKASI pengurus; referensi pembayaran saja bukan bukti pembayaran otomatis.</div>`);
+}
+
+function pageRiwayatJimpitan(){
+ const items=state.data?.ownJimpitan||[];
+ shell('Riwayat Jimpitan Keluarga',`<div class="card">${items.map(x=>`<div class="listitem"><b>${money(x.amount)}</b><div class="small">${esc(x.created_at)} · ${esc(x.method)} · ${esc(x.status)}</div></div>`).join('')||'<div class="empty">Belum ada transaksi jimpitan untuk keluarga Anda.</div>'}</div>`);
+}
+
+async function saveJimpitan(){
+ try{
+  const j=await api('addJimpitan',{family_id:$('familyid').value,resident_id:$('residentid').value,amount:$('amount').value,method:$('method').value,payment_reference:$('paymentref').value,note:$('jnote').value});
+  alert(j.status==='PENDING_VERIFICATION'?'Transaksi QRIS tersimpan dan menunggu verifikasi pengurus.':'Transaksi tunai tercatat: '+j.transaction_id);
+  state.scannedFamily=null;await refresh();go('jimpitan');
+ }catch(e){alert(e.message)}
+}
+
+async function verifyQris(id,decision){
+ const reason=decision==='REJECT'?'Tidak terverifikasi oleh pengurus':'';
+ try{await api('confirmJimpitan',{transaction_id:id,decision:decision,reason:reason});alert(decision==='CONFIRM'?'QRIS dikonfirmasi. Kas bertambah.':'Transaksi QRIS ditolak.');await refresh();go('jimpitan');}
+ catch(e){alert(e.message)}
+}
+
+function pageWarga(){
+ const admin=isAdmin()||state.user.role==='sekretaris';const list=state.data?.residents||[];
+ shell('Data Warga',`${admin?'<button class="btn green full" onclick="go(\'buatWarga\')">+ Tambah warga</button>':''}<div class="card">${list.map(x=>`<div class="listitem"><b>${esc(x.name)}</b><div class="small">Rumah ${esc(x.house_no)} · ${esc(x.address)}</div><span class="pill">${esc(x.status)}</span></div>`).join('')||'<div class="empty">Data warga belum tersedia atau akses terbatas.</div>'}</div>`);
+}
+
+function pageBuatWarga(){shell('Tambah Warga',`<div class="card"><div class="field"><label>Nama lengkap</label><input id="wname"></div><div class="field"><label>Nomor rumah</label><input id="whouse"></div><div class="field"><label>Alamat</label><input id="waddress"></div><div class="field"><label>Nomor HP</label><input id="wphone"></div><div class="field"><label>NIK (opsional, disimpan tersamarkan)</label><input id="wnik"></div><button class="btn full" onclick="saveResident()">Simpan warga</button></div>`)}
+
+async function saveResident(){
+ try{await api('saveResident',{name:$('wname').value,house_no:$('whouse').value,address:$('waddress').value,phone:$('wphone').value,nik_masked:$('wnik').value});alert('Warga tersimpan.');await refresh();go('warga');}
+ catch(e){alert(e.message)}
+}
+
+function pageRonda(){
+ const canManage=['master_admin','ketua_rt','koordinator_keamanan'].includes(state.user.role);
+ shell('Siskamling Digital',`<div class="grid">${canManage?'<button class="tile" onclick="go(\'buatRegu\')"><span class="ico">👥</span><b>Buat Regu</b><small>Atur anggota</small></button><button class="tile" onclick="go(\'buatRonda\')"><span class="ico">🗓️</span><b>Buat Jadwal</b><small>Jadwal fleksibel</small></button><button class="tile" onclick="go(\'buatCheckpoint\')"><span class="ico">📍</span><b>Checkpoint QR</b><small>Titik patroli & GPS</small></button>':''}<button class="tile" onclick="go('absenRonda')"><span class="ico">🕒</span><b>Absensi</b><small>Mulai/selesai/patroli</small></button></div><div class="card"><h3>Jadwal terbaru</h3>${(state.data?.ronda||[]).map(x=>`<div class="listitem">${esc(x.date)} · ${esc(x.start_time)}-${esc(x.end_time)}<div class="small">${esc((state.data?.teams||[]).find(t=>t.team_id===x.team_id)?.team_name||x.team_id)}</div></div>`).join('')||'<div class="empty">Belum ada jadwal.</div>'}</div>`);
+}
+
+function pageBuatCheckpoint(){
+ shell('Tambah Checkpoint Patroli',`<div class="card"><div class="field"><label>Nama pos / titik patroli</label><input id="cpname" placeholder="Contoh: Pos Gardu Blok B"></div><div class="field"><label>Alamat / keterangan lokasi</label><input id="cpaddr" placeholder="Contoh: Perempatan jalan utama"></div><div class="row"><div class="field"><label>Latitude</label><input id="cplat" type="number" step="any" placeholder="-6.9666"></div><div class="field"><label>Longitude</label><input id="cplng" type="number" step="any" placeholder="110.4196"></div></div><button class="btn light full" style="margin-bottom:9px" onclick="fillCheckpointGps()">Ambil Koordinat GPS Saat Ini</button><button class="btn green full" onclick="saveCheckpoint()">Simpan Checkpoint & Buat Token QR</button><div id="cpresult" class="qrbox hidden" style="margin-top:12px"></div></div>`);
+}
+
+async function fillCheckpointGps(){
+ try{const pos=await getLocation();$('cplat').value=pos.lat;$('cplng').value=pos.lng;alert('Koordinat GPS terisi (akurasi ±'+Math.round(pos.accuracy)+'m).');}
+ catch(e){alert(e.message)}
+}
+
+async function saveCheckpoint(){
+ try{
+  const j=await api('createCheckpoint',{name:$('cpname').value,address:$('cpaddr').value,lat:$('cplat').value,lng:$('cplng').value});
+  const box=$('cpresult');box.classList.remove('hidden');
+  box.innerHTML=`<div class="small">Checkpoint tersimpan. Salin token QR di bawah untuk dicetak menjadi stiker/papan titik patroli:</div><div style="margin:8px 0;word-break:break-all"><b>${esc(j.qr_token)}</b></div><button class="btn light full" onclick="copyText('${esc(j.qr_token)}')">Salin Token QR</button>`;
+ }catch(e){alert(e.message)}
+}
+
+function copyText(txt){
+ if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>alert('Token QR disalin.')).catch(()=>alert('Token: '+txt));}
+ else alert('Token: '+txt);
+}
+
+function pageBuatRegu(){
+ const teams=state.data?.teams||[], residents=state.data?.residents||[];
+ shell('Pengaturan Anggota Regu',`<div class="card"><div class="field"><label>Regu yang akan dikelola</label><select id="teamedit" onchange="loadTeamEditor()"><option value="">+ Buat regu baru</option>${teams.map(t=>`<option value="${esc(t.team_id)}">${esc(t.team_name)}</option>`).join('')}</select></div><div class="field"><label>Nama regu</label><input id="teamname" placeholder="Contoh: Regu 1"></div><div class="field"><label>Anggota regu</label><div id="rosterlist" class="rosterlist">${residents.filter(r=>String(r.status||'ACTIVE').toUpperCase()==='ACTIVE').map(r=>`<label class="rosteritem"><input type="checkbox" class="membercheck" value="${esc(r.resident_id)}" onchange="syncLeaderOptions()"><span>${esc(r.name)} · Rumah ${esc(r.house_no)}</span></label>`).join('')||'<div class="empty">Belum ada data warga aktif. Tambahkan data warga terlebih dahulu.</div>'}</div><div class="small">Centang semua warga yang menjadi anggota regu. Daftar ini hanya terlihat oleh pengurus berwenang.</div></div><div class="field"><label>Ketua regu</label><select id="leader"><option value="">Pilih setelah anggota dipilih</option></select></div><button class="btn full" onclick="saveTeam()">Simpan anggota regu</button></div>`);
+ loadTeamEditor();
+}
+
+function loadTeamEditor(){
+ const id=$('teamedit')?.value||'', team=(state.data?.teams||[]).find(t=>t.team_id===id);
+ if($('teamname'))$('teamname').value=team?.team_name||'';
+ let members=[];try{members=JSON.parse(team?.member_ids||'[]')}catch(e){}
+ document.querySelectorAll('.membercheck').forEach(o=>o.checked=members.includes(o.value));
+ syncLeaderOptions(team?.leader_id||'');
+}
+
+function syncLeaderOptions(preferred=''){
+ const selected=Array.from(document.querySelectorAll('.membercheck:checked')), leader=$('leader');if(!leader)return;
+ const old=preferred||leader.value;
+ leader.innerHTML='<option value="">Belum ditentukan</option>'+selected.map(o=>`<option value="${esc(o.value)}">${esc(o.closest('label')?.innerText||o.value)}</option>`).join('');
+ if(selected.some(o=>o.value===old))leader.value=old;
+}
+
+async function saveTeam(){
+ try{
+  const id=$('teamedit').value, member_ids=Array.from(document.querySelectorAll('.membercheck:checked')).map(o=>o.value);
+  await api(id?'updateTeam':'createTeam',{team_id:id,team_name:$('teamname').value,leader_id:$('leader').value,member_ids});
+  alert(id?'Anggota regu diperbarui.':'Regu dan anggotanya berhasil dibuat.');await refresh();go('ronda');
+ }catch(e){alert(e.message)}
+}
+
+function pageBuatRonda(){
+ const teams=state.data?.teams||[];
+ shell('Buat Jadwal Ronda',`<div class="card"><div class="field"><label>Regu</label><select id="teamid">${teams.map(t=>`<option value="${esc(t.team_id)}">${esc(t.team_name)}</option>`).join('')}</select></div><div class="field"><label>Tanggal</label><input id="rdate" type="date"></div><div class="row"><div class="field"><label>Mulai</label><input id="rstart" type="time" value="20:00"></div><div class="field"><label>Selesai</label><input id="rend" type="time" value="04:00"></div></div><button class="btn full" onclick="saveRonda()">Simpan jadwal</button></div>`);
+}
+
+async function saveRonda(){
+ try{await api('createRonda',{team_id:$('teamid').value,date:$('rdate').value,start_time:$('rstart').value,end_time:$('rend').value});alert('Jadwal tersimpan.');await refresh();go('ronda');}
+ catch(e){alert(e.message)}
+}
+
+function pageAbsenRonda(){
+ const list=state.data?.ronda||[];
+ shell('Absensi Siskamling',`<div class="card"><div class="field"><label>Pilih jadwal</label><select id="rondasel">${list.map(x=>`<option value="${esc(x.schedule_id)}">${esc(x.date)} ${esc(x.start_time)}-${esc(x.end_time)}</option>`).join('')}</select></div><div class="field"><label>Jenis absensi</label><select id="rondatype"><option value="START">Mulai jaga</option><option value="END">Selesai jaga</option><option value="CHECKPOINT">Checkpoint patroli</option></select></div><div class="field"><label>Token QR checkpoint (untuk patroli)</label><input id="cptoken"></div><button class="btn green full" onclick="submitAttendance('ronda')">Ambil GPS & kirim absensi</button><p class="small">Selfie wajib sesuai kebijakan. Aktifkan kamera dan izinkan lokasi pada browser.</p></div>`);
+}
+
+function pageKerja(){
+ const events=state.data?.workEvents||[];
+ const canReview=['master_admin','ketua_rt','sekretaris','koordinator_kerjabakti'].includes(state.user.role);
+ shell('Kerja Bakti Digital',`${['master_admin','ketua_rt','koordinator_kerjabakti'].includes(state.user.role)?'<button class="btn green full" onclick="go(\'buatKerja\')">+ Buat jadwal kerja bakti</button>':''}<div class="card"><h3>Agenda kerja bakti</h3>${events.map(x=>`<div class="listitem"><b>${esc(x.title)}</b><div class="small">${esc(x.date)} · ${esc(x.start_time)} · ${esc(x.location)}</div><div class="actions"><button class="btn light" onclick="selectWork('${esc(x.event_id)}')">Absensi / izin</button>${canReview?`<button class="btn" onclick="openWorkReport('${esc(x.event_id)}')">Rekap warga</button>`:''}</div></div>`).join('')||'<div class="empty">Belum ada agenda.</div>'}</div>${canReview?'<button class="btn full" onclick="loadPendingPermitsPage()">Verifikasi izin / sakit</button>':''}<div class="notice">Kebijakan: wajib semua warga. Izin/sakit wajib disertai keterangan. Denda hanya setelah verifikasi dan keputusan RT.</div>`);
+}
+
+function selectWork(id){state.selectedEvent=id;go('absenKerja')}
+function openWorkReport(id){state.selectedEvent=id;go('rekapKerja')}
+
+function pageRekapKerja(){
+ const ev=(state.data?.workEvents||[]).find(x=>x.event_id===state.selectedEvent);
+ shell('Rekap Kehadiran Warga',`<div class="card"><b>${esc(ev?.title||'Kegiatan kerja bakti')}</b><div class="small">${esc(ev?.date||'')}</div><button class="btn green full" onclick="loadWorkReport()">Muat rekap terbaru</button><div id="workreport" class="empty">Tekan tombol untuk melihat kehadiran seluruh warga aktif.</div></div>`);
+ loadWorkReport();
+}
+
+async function loadWorkReport(){
+ try{
+  const j=await api('workAttendanceReport',{event_id:state.selectedEvent});
+  const s=j.summary;const ev=j.event||{};
+  const canFine=['master_admin','ketua_rt','bendahara'].includes(state.user.role);
+  const defaultFine=Number(ev.fine_amount||0);
+  const labels={total:'Total warga aktif',hadir:'Hadir',izin_disetujui:'Izin disetujui',menunggu_verifikasi:'Menunggu verifikasi',izin_ditolak:'Izin ditolak',belum_hadir:'Belum hadir'};
+  let html='<div class="grid">'+Object.entries(s).map(([k,v])=>`<div class="card"><div class="small">${labels[k]||k}</div><div class="metric">${esc(v)}</div></div>`).join('')+'</div>';
+  html+='<div class="small">Status BELUM HADIR bukan otomatis berarti melanggar. Periksa dan selesaikan verifikasi sebelum keputusan RT.</div>';
+  html+='<div class="rosterlist">'+j.roster.map((r,idx)=>{
+   const rid=esc(r.resident_id);
+   const rem=Number(r.remaining_fine||0);
+   const canCreateFine=canFine && r.status!=='HADIR' && r.status!=='IZIN DISETUJUI' && Number(r.fine_amount||0)<=0;
+   const canPayFine=canFine && rem>0 && r.fine_id;
+   return `<div class="listitem">
+    <b>${esc(r.name)}</b> <span class="pill ${r.status==='HADIR'?'':r.status==='BELUM HADIR'?'warn':'info'}">${esc(r.status)}</span>
+    <div class="small">Rumah ${esc(r.house_no)} · ${r.arrival?'Datang '+esc(r.arrival):'Belum ada waktu datang'}</div>
+    ${r.permit_reason?`<div class="small">Keterangan: ${esc(r.permit_reason)}</div>`:''}
+    ${r.fine_amount?`<div class="small">Denda tercatat: <b>${money(r.fine_amount)}</b> · Terbayar: ${money(r.paid_amount||0)} · Sisa: <b>${money(rem)}</b></div>`:''}
+    ${canCreateFine?`<div class="finebox"><div class="small"><b>Terbitkan Denda (Keputusan RT)</b></div><div class="row"><input id="fine_amt_${idx}" type="number" min="1" value="${defaultFine>0?defaultFine:''}" placeholder="Nominal Rp"><input id="fine_rsn_${idx}" placeholder="Alasan denda"></div><button class="btn red full" style="margin-top:8px" onclick="submitWorkFine('${rid}',${idx})">Simpan Denda</button></div>`:''}
+    ${canPayFine?`<div class="finebox"><div class="small"><b>Catat Pembayaran Denda</b></div><div class="row"><input id="pay_amt_${idx}" type="number" min="1" max="${rem}" placeholder="Nominal bayar"><select id="pay_mth_${idx}"><option value="TUNAI">TUNAI</option><option value="QRIS">QRIS</option></select></div><button class="btn green full" style="margin-top:8px" onclick="submitFinePayment('${esc(r.fine_id)}',${idx})">Catat Pembayaran</button></div>`:''}
+   </div>`;
+  }).join('')+'</div>';
+  $('workreport').innerHTML=html;
+ }catch(e){alert(e.message)}
+}
+
+async function submitWorkFine(residentId,idx){
+ try{
+  await api('approveFine',{event_id:state.selectedEvent,resident_id:residentId,amount:Number($('fine_amt_'+idx).value),reason:$('fine_rsn_'+idx).value||'Tidak hadir tanpa keterangan'});
+  alert('Denda berhasil diterbitkan.');await loadWorkReport();
+ }catch(e){alert(e.message)}
+}
+
+async function submitFinePayment(fineId,idx){
+ try{
+  await api('payFine',{fine_id:fineId,amount:Number($('pay_amt_'+idx).value),method:$('pay_mth_'+idx).value});
+  alert('Pembayaran denda tercatat ke Kas RT.');await loadWorkReport();
+ }catch(e){alert(e.message)}
+}
+
+function loadPendingPermitsPage(){go('verifikasiIzin')}
+function pageVerifikasiIzin(){shell('Verifikasi Izin & Sakit',`<div class="card"><button class="btn green full" onclick="loadPendingPermits()">Muat pengajuan terbaru</button><div id="permitlist" class="empty">Memuat daftar pengajuan...</div></div>`);loadPendingPermits()}
+
+async function loadPendingPermits(){
+ try{
+  const j=await api('listPendingPermits');
+  $('permitlist').innerHTML=j.permits.map(p=>`<div class="listitem"><b>${esc(p.resident_name)} · Rumah ${esc(p.house_no)}</b><div class="small">${esc(p.event_title)} · ${esc(p.event_date)}</div><p>${esc(p.reason)}</p>${p.evidence_file_id?`<div class="small">Bukti: ${esc(p.evidence_file_id)}</div>`:''}<div class="actions"><button class="btn green" onclick="reviewPermit('${esc(p.permit_id)}','APPROVED')">Setujui</button><button class="btn red" onclick="reviewPermit('${esc(p.permit_id)}','REJECTED')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pengajuan yang menunggu verifikasi.</div>';
+ }catch(e){alert(e.message)}
+}
+
+async function reviewPermit(id,status){
+ try{await api('reviewPermit',{permit_id:id,status});alert('Verifikasi tersimpan.');await refresh();go('verifikasiIzin');}
+ catch(e){alert(e.message)}
+}
+
+function pageBuatKerja(){
+ shell('Buat Kerja Bakti',`<div class="card"><div class="field"><label>Nama kegiatan</label><input id="ktitle" placeholder="Kerja bakti lingkungan"></div><div class="field"><label>Tanggal</label><input id="kdate" type="date"></div><div class="row"><div class="field"><label>Mulai</label><input id="kstart" type="time" value="07:00"></div><div class="field"><label>Selesai</label><input id="kend" type="time" value="10:00"></div></div><div class="field"><label>Lokasi</label><input id="klocation"></div><div class="field"><label>Deskripsi</label><textarea id="kdesc"></textarea></div><div class="field"><label>Usulan denda (Rp, keputusan RT tetap diperlukan)</label><input id="kfine" type="number" min="0"></div><button class="btn full" onclick="saveWork()">Buat kegiatan</button></div>`);
+}
+
+async function saveWork(){
+ try{await api('createWorkEvent',{title:$('ktitle').value,date:$('kdate').value,start_time:$('kstart').value,end_time:$('kend').value,location:$('klocation').value,description:$('kdesc').value,fine_amount:$('kfine').value});alert('Kegiatan dibuat.');await refresh();go('kerja');}
+ catch(e){alert(e.message)}
+}
+
+function pageAbsenKerja(){
+ const events=state.data?.workEvents||[];
+ shell('Absensi Kerja Bakti',`<div class="card"><div class="field"><label>Pilih kegiatan</label><select id="worksel">${events.map(x=>`<option value="${esc(x.event_id)}" ${x.event_id===state.selectedEvent?'selected':''}>${esc(x.title)} · ${esc(x.date)}</option>`).join('')}</select></div><div class="field"><label>Jenis absensi</label><select id="worktype"><option value="START">Datang</option><option value="END">Pulang</option></select></div><button class="btn green full" onclick="submitAttendance('work')">Ambil GPS & kirim absensi</button><hr><h3>Ajukan izin / sakit</h3><div class="field"><label>Keterangan</label><textarea id="permitreason" placeholder="Jelaskan alasan izin/sakit"></textarea></div><div class="field"><label>Link bukti dokumen (opsional)</label><input id="permitfile" placeholder="URL file bukti"></div><button class="btn light full" onclick="submitPermit()">Kirim pengajuan izin</button></div>`);
+}
+
+async function getLocation(){
+ return new Promise((resolve,reject)=>{
+  if(!navigator.geolocation)return reject(new Error('GPS tidak didukung browser.'));
+  navigator.geolocation.getCurrentPosition(p=>resolve({lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy}),e=>reject(new Error('Gagal mengambil GPS: '+e.message)),{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+ });
+}
+
+async function submitAttendance(kind){
+ try{
+  const pos=await getLocation();
+  const data=kind==='ronda'?{schedule_id:$('rondasel').value,type:$('rondatype').value,qr_token:$('cptoken').value}:{event_id:$('worksel').value,type:$('worktype').value};
+  const j=await api(kind==='ronda'?'attendanceRonda':'attendanceWork',{...data,...pos,resident_id:state.user.resident_id});
+  alert('Absensi tercatat pada '+j.server_time);await refresh();
+ }catch(e){alert(e.message)}
+}
+
+async function submitPermit(){
+ try{await api('submitPermit',{event_id:$('worksel').value,reason:$('permitreason').value,evidence_file_id:$('permitfile').value});alert('Pengajuan izin dikirim untuk verifikasi.');}
+ catch(e){alert(e.message)}
+}
+
+function pageLaporan(){
+ const canFinance=['master_admin','ketua_rt','bendahara','sekretaris'].includes(state.user.role);
+ const canExpense=['master_admin','ketua_rt','bendahara'].includes(state.user.role);
+ shell('Laporan & Transparansi',`<div class="card"><button class="btn full" onclick="loadReport()">Muat laporan kegiatan</button><div id="reportdata" class="empty">Tekan tombol untuk memuat rekap.</div></div>
+ ${canFinance?`<div class="card"><h3>Buku Kas RT</h3><div class="field"><label>Periode laporan</label><input id="cashmonth" type="month"></div><button class="btn full" onclick="loadFinance()">Tampilkan buku kas</button><div id="financedata" class="empty">Pilih periode atau kosongkan untuk seluruh riwayat.</div></div>`:''}
+ ${canExpense?`<div class="card no-print"><h3>Catat Pengeluaran</h3><div class="field"><label>Kategori</label><select id="excategory"><option>OPERASIONAL</option><option>KEBERSIHAN</option><option>KEAMANAN</option><option>PERBAIKAN</option><option>SOSIAL</option><option>KEGIATAN</option><option>LAINNYA</option></select></div><div class="field"><label>Nominal (Rp)</label><input id="examount" type="number" min="1" max="1000000000" inputmode="numeric" placeholder="Contoh 150000"></div><div class="field"><label>Uraian pengeluaran</label><textarea id="exdescription" maxlength="250" placeholder="Contoh: pembelian alat kebersihan"></textarea></div><button class="btn green full" onclick="saveExpense()">Simpan pengeluaran</button><p class="small">Setiap pengeluaran dicatat dengan akun petugas dan waktu server. Simpan bukti fisik/digital secara terpisah.</p></div>`:''}
+ <div class="notice">Warga tidak melihat rincian transaksi internal. Bendahara dan pengurus berwenang bertanggung jawab memeriksa buku kas serta bukti pengeluaran.</div>`);
+}
+
+async function loadReport(){
+ try{const j=await api('report');const s=j.summary;$('reportdata').innerHTML=`<table class="table">${Object.entries(s).map(([k,v])=>`<tr><td>${esc(k.replaceAll('_',' '))}</td><td><b>${typeof v==='number'&&(k.includes('kas')||k.includes('jimpitan'))?money(v):esc(v)}</b></td></tr>`).join('')}</table>`;}
+ catch(e){alert(e.message)}
+}
+
+async function loadFinance(){
+ try{
+  const month=$('cashmonth')?.value||'';
+  const j=await api('financeReport',{month});const s=j.summary;state.financeReport=j;
+  const rows=j.entries.map(x=>`<tr><td>${esc(x.created_at)}</td><td><span class="pill ${x.type==='OUT'?'warn':''}">${x.type==='IN'?'MASUK':'KELUAR'}</span><div class="small">${esc(x.category)}</div></td><td>${esc(x.description)}</td><td><b>${money(x.amount)}</b></td></tr>`).join('');
+  $('financedata').innerHTML=`<div class="actions no-print"><button class="btn light" onclick="printReport()">Cetak / Simpan PDF</button><button class="btn light" onclick="exportFinanceCsv()">Unduh CSV</button></div><div class="grid"><div class="card"><div class="small">Kas masuk</div><div class="metric">${money(s.kas_masuk)}</div></div><div class="card"><div class="small">Kas keluar</div><div class="metric">${money(s.kas_keluar)}</div></div><div class="card"><div class="small">Saldo periode</div><div class="metric">${money(s.saldo)}</div></div></div><div class="small">${s.jumlah_transaksi} transaksi · ${esc(j.month)}</div><div style="overflow-x:auto"><table class="table"><thead><tr><th>Waktu</th><th>Jenis</th><th>Uraian</th><th>Nominal</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Belum ada transaksi.</td></tr>'}</tbody></table></div>${j.limited?'<p class="small">Ditampilkan maksimal 300 transaksi terbaru untuk periode ini.</p>':''}`;
+ }catch(e){alert(e.message)}
+}
+
+async function saveExpense(){
+ try{
+  const amount=Number($('examount').value);
+  if(!amount||amount<=0)throw new Error('Masukkan nominal pengeluaran yang benar.');
+  const j=await api('addExpense',{amount,category:$('excategory').value,description:$('exdescription').value});
+  alert(j.message||'Pengeluaran tersimpan.');$('examount').value='';$('exdescription').value='';await loadFinance();
+ }catch(e){alert(e.message)}
+}
+
+function printReport(){
+ if(!state.financeReport){alert('Muat laporan kas terlebih dahulu.');return;}
+ document.title='Laporan-Kas-GPM-SMART-RT-'+(state.financeReport.month||'semua');window.print();
+}
+
+function exportFinanceCsv(){
+ const j=state.financeReport;if(!j){alert('Muat laporan kas terlebih dahulu.');return;}
+ const rows=[['Waktu','Jenis','Kategori','Uraian','Nominal','ID Terkait'],...j.entries.map(x=>[x.created_at,x.type,x.category,x.description,x.amount,x.related_id])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Buku-Kas-GPM-SMART-RT-'+(j.month||'semua')+'.csv';a.click();URL.revokeObjectURL(url);
+}
+
+async function downloadDatabaseBackup(){
+ const status=$('backupstatus');
+ try{
+  status.textContent='Menyiapkan backup dari database...';
+  const result=await api('createDatabaseBackup');const payload=result.backup;
+  if(!payload)throw new Error('Server tidak mengirim data backup.');
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='GPM-SMART-RT-BACKUP-'+String(payload.createdAt||'').replace(/[:T]/g,'-')+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  status.textContent='Backup berhasil dibuat. Simpan file di tempat privat dan aman.';
+ }catch(e){status.textContent='Backup gagal: '+e.message;}
+}
+
+async function previewDatabaseBackup(input){
+ state.restoreBackup=null;const preview=$('restorepreview'),button=$('restorebtn');button.disabled=true;
+ const file=input.files&&input.files[0];if(!file){preview.textContent='Belum ada file dipilih.';return;}
+ if(file.size>3500000){preview.textContent='File lebih dari 3,5 MB. Tidak dapat diproses oleh aplikasi.';return;}
+ try{
+  const raw=await file.text(),backup=JSON.parse(raw);
+  if(!backup||backup.format!=='GPM_SMART_RT_BACKUP'||!backup.sheets)throw new Error('File bukan backup GPM SMART RT yang dikenali.');
+  const names=Object.keys(backup.sheets);
+  const total=names.reduce((n,k)=>n+(Array.isArray(backup.sheets[k]?.rows)?backup.sheets[k].rows.length:0),0);
+  state.restoreBackup=backup;
+  preview.textContent='File valid secara awal · Versi aplikasi '+String(backup.appVersion||'?')+' · Dibuat '+String(backup.createdAt||'?')+' · '+names.length+' sheet · '+total+' baris. Struktur lengkap akan diverifikasi server.';
+  button.disabled=false;
+ }catch(e){preview.textContent='File tidak dapat dibaca: '+e.message;}
+}
+
+async function restoreDatabaseBackup(){
+ const status=$('restorestatus'),button=$('restorebtn');
+ if(!state.restoreBackup){status.textContent='Pilih file backup terlebih dahulu.';return;}
+ if(($('restoreconfirm').value||'').trim()!=='PULIHKAN DATABASE'){status.textContent='Ketik PULIHKAN DATABASE dengan tepat.';return;}
+ button.disabled=true;status.textContent='Memvalidasi backup dan membuat database baru. Jangan tutup aplikasi...';
+ try{
+  const result=await api('restoreDatabaseBackup',{backup:state.restoreBackup,confirmText:'PULIHKAN DATABASE'});
+  state.restoreBackup=null;
+  status.innerHTML='Pemulihan berhasil. Database aktif telah dialihkan. <a href="'+esc(result.spreadsheetUrl)+'" target="_blank" rel="noopener">Buka database baru</a>. Muat ulang aplikasi dan login kembali untuk memastikan semua data terbaca.';
+  $('restoreconfirm').value='';$('backupfile').value='';
+ }catch(e){status.textContent='Pemulihan gagal; database aktif lama tidak diubah. '+e.message;button.disabled=false;}
+}
+
+function pageAudit(){
+ const isMaster=state.user.role==='master_admin';
+ shell('Audit Aktivitas Pengurus',`<div class="card"><p class="small">Riwayat aktivitas penting yang dicatat server. Data ini hanya untuk pengawasan pengurus yang berwenang.</p><button class="btn full" onclick="loadAudit()">Muat 100 aktivitas terbaru</button><div id="auditlist" class="empty">Tekan tombol untuk melihat log.</div></div>
+ ${isMaster?`<div class="card"><h3>Backup Database</h3><p class="small">Unduh seluruh data aplikasi dalam satu file JSON. File ini mencakup data akun dan hash PIN, sehingga wajib disimpan secara privat dan tidak dibagikan ke grup warga.</p><button class="btn green full" onclick="downloadDatabaseBackup()">Unduh Backup Lengkap (.json)</button><div id="backupstatus" class="small"></div></div>
+ <div class="card"><h3>Pulihkan Database</h3><p class="small">Pemulihan akan membuat spreadsheet database BARU lalu mengaktifkannya. Database lama tidak dihapus. Gunakan hanya file backup GPM SMART RT yang benar.</p><div class="field"><label>Pilih file backup JSON</label><input id="backupfile" type="file" accept=".json,application/json" onchange="previewDatabaseBackup(this)"></div><div id="restorepreview" class="small">Belum ada file dipilih.</div><div class="field"><label>Ketik PULIHKAN DATABASE untuk konfirmasi</label><input id="restoreconfirm" autocomplete="off" placeholder="PULIHKAN DATABASE"></div><button id="restorebtn" class="btn danger full" onclick="restoreDatabaseBackup()" disabled>Pulihkan ke Database Baru</button><div id="restorestatus" class="small"></div></div>`:''}`);
+}
+
+async function loadAudit(){
+ try{
+  const j=await api('auditLogs',{limit:100});
+  const rows=j.logs.map(x=>`<div class="listitem"><div class="row"><b>${esc(x.action)}</b><span class="small" style="text-align:right">${esc(x.created_at)}</span></div><div>${esc(x.actor_name)} · ${esc(x.entity)} · ${esc(x.entity_id)}</div><div class="small">${esc(x.detail)}</div></div>`).join('');
+  $('auditlist').innerHTML=`<div class="small">Menampilkan ${j.logs.length} dari ${j.total} catatan</div>${rows||'<div class="empty">Belum ada catatan audit.</div>'}`;
+ }catch(e){alert(e.message)}
+}
+
+function pageNotifikasi(){
+ const items=state.data?.notifications||[];
+ const canSend=['master_admin','ketua_rt','sekretaris','bendahara','pengurus_jimpitan','koordinator_keamanan','koordinator_kerjabakti'].includes(state.user.role);
+ shell('Pusat Notifikasi',`${canSend?'<button class="btn green full" onclick="go(\'buatPengingat\')">+ Buat pengingat warga</button>':''}<div class="card"><div class="row"><b>Riwayat akun saya</b><button class="btn light" onclick="loadNotifications()">Muat terbaru</button></div><div id="notiflist">${notificationMarkup(items)}</div></div><div class="notice">Notifikasi tersimpan di database dan hanya dapat dibaca oleh akun penerima. WhatsApp dibagikan secara manual melalui tombol bagikan.</div>`);
+}
+
+function notificationMarkup(items){
+ return items.map(n=>`<div class="listitem"><div class="row"><b>${esc(n.title)}</b><span class="pill ${n.read_at?'':'warn'}">${n.read_at?'Dibaca':'Baru'}</span></div><div>${esc(n.message)}</div><div class="small">${esc(n.type)} · ${esc(n.created_at)}</div><div class="actions"><button class="btn light" onclick="readNotification('${esc(n.notification_id)}')">Tandai dibaca</button><button class="btn" data-title="${esc(n.title)}" data-message="${esc(n.message)}" onclick="shareNotification(this)">Bagikan WA</button></div></div>`).join('')||'<div class="empty">Belum ada notifikasi untuk akun ini.</div>';
+}
+
+async function loadNotifications(){
+ try{const j=await api('listNotifications');state.data.notifications=j.notifications;state.data.unreadNotifications=j.unread;$('notiflist').innerHTML=notificationMarkup(j.notifications);}
+ catch(e){alert(e.message)}
+}
+
+async function readNotification(id){
+ try{await api('markNotificationRead',{notification_id:id});await refresh();go('notifikasi');}
+ catch(e){alert(e.message)}
+}
+
+function shareNotification(button){
+ const title=button.dataset.title||'',message=button.dataset.message||'';
+ const text=encodeURIComponent('GPM SMART RT\n'+title+'\n'+message);
+ window.open('https://wa.me/?text='+text,'_blank');
+}
+
+function pageBuatPengingat(){
+ shell('Buat Pengingat Warga',`<div class="card"><div class="field"><label>Kategori</label><select id="remtype"><option value="JIMPITAN">Jimpitan</option><option value="SISKAMLING">Siskamling</option><option value="KERJA_BAKTI">Kerja bakti</option><option value="UMUM">Umum</option></select></div><div class="field"><label>Judul</label><input id="remtitle" placeholder="Contoh: Pengingat jimpitan hari ini"></div><div class="field"><label>Pesan</label><textarea id="remmessage" placeholder="Tulis pesan yang akan masuk ke notifikasi akun warga"></textarea></div><button class="btn green full" onclick="sendReminder()">Kirim notifikasi ke seluruh akun aktif</button><p class="small">Pengiriman ini berupa notifikasi di aplikasi, bukan pesan WhatsApp otomatis.</p></div>`);
+}
+
+async function sendReminder(){
+ try{const j=await api('sendReminder',{type:$('remtype').value,title:$('remtitle').value,message:$('remmessage').value});alert('Notifikasi tersimpan untuk '+j.recipient_count+' akun aktif.');await refresh();go('notifikasi');}
+ catch(e){alert(e.message)}
+}
+
+function pagePengumuman(){
+ const can=['master_admin','ketua_rt','sekretaris'].includes(state.user.role);
+ shell('Pengumuman',`${can?'<button class="btn green full" onclick="go(\'buatPengumuman\')">+ Buat pengumuman</button>':''}<div class="card">${(state.data?.announcements||[]).map(a=>`<div class="listitem"><b>${esc(a.title)}</b><p>${esc(a.body)}</p><small>${esc(a.created_at)}</small></div>`).join('')||'<div class="empty">Belum ada pengumuman.</div>'}</div>`);
+}
+
+function pageBuatPengumuman(){shell('Buat Pengumuman',`<div class="card"><div class="field"><label>Judul</label><input id="atitle"></div><div class="field"><label>Isi pengumuman</label><textarea id="abody"></textarea></div><button class="btn full" onclick="saveAnnouncement()">Terbitkan</button></div>`)}
+
+async function saveAnnouncement(){
+ try{await api('addAnnouncement',{title:$('atitle').value,body:$('abody').value});alert('Pengumuman diterbitkan.');await refresh();go('pengumuman');}
+ catch(e){alert(e.message)}
+}
+
+async function startScanner(){
+ try{
+  if(!window.Html5Qrcode)throw new Error('Library QR belum termuat. Periksa koneksi internet.');
+  state.camera=new Html5Qrcode('reader');
+  await state.camera.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},async txt=>{
+   if($('qrvalue'))$('qrvalue').value=txt;
+   try{
+    const j=await api('resolveQr',{qr_token:txt});
+    state.scannedFamily=j;const fam=$('familyid');if(fam)fam.value=j.family_id;
+    alert('QR dikenali: '+j.name+' · Rumah '+j.house_no);
+   }catch(err){alert(err.message)}
+   state.camera.stop().catch(()=>{});
+  });
+ }catch(e){alert(e.message||e)}
+}
+
+document.querySelectorAll('.bottom button').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.tab;state.page='';render()}));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if(state.token&&state.user)refresh();else render();
+</script>
+</body>
+</html>
