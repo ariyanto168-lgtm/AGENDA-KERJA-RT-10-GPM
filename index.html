@@ -12,10 +12,14 @@
 <title>GPM SMART RT</title>
 <style>
 :root{--navy:#153c55;--blue:#2375ad;--green:#198754;--gold:#e4a83a;--bg:#f3f6fa;--ink:#17212b;--muted:#6b7785;--line:#e5eaf0;--white:#fff;--red:#c0392b}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);overscroll-behavior-y:contain}body{padding-bottom:78px}.hidden{display:none!important}button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}.top{background:var(--navy);color:white;padding:18px 16px 22px;border-radius:0 0 22px 22px}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:.4px;font-size:19px}.sub{font-size:12px;color:#d8e7ef}.userline{margin-top:22px;font-size:14px}.wrap{padding:14px;max-width:760px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:white;border-radius:17px;padding:16px;text-align:left;box-shadow:0 3px 12px #153c5510;min-height:116px;border:1px solid #edf0f4}.tile .ico{font-size:27px}.tile b{display:block;margin-top:9px;font-size:15px}.tile small{color:var(--muted)}.card{background:white;border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #153c550b;border:1px solid #edf0f4}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}.sectionhead h3{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}.btn{background:var(--navy);color:white;border-radius:12px;padding:12px 15px;font-weight:700}.btn.green{background:var(--green)}.btn.light{background:#eaf2f8;color:var(--navy)}.btn.red{background:var(--red)}.btn.full{width:100%}.btn:disabled{opacity:.45}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#526170}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3ea;border-radius:11px;padding:12px;background:#fff;color:#18232d;outline:none;font-size:16px}.field textarea{min-height:80px;resize:vertical}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;background:#e9f5ee;color:#187344;font-weight:700}.pill.warn{background:#fff2dc;color:#925c00}.pill.info{background:#e8f2fc;color:#1769a6}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:10}.bottom button{background:none;color:#667482;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.bottom button span{font-size:19px}.bottom button.active{color:var(--blue);font-weight:800}.login{max-width:420px;margin:8vh auto;padding:18px}.login .hero{background:var(--navy);color:white;border-radius:22px;padding:25px;margin-bottom:15px}.metric{font-size:24px;font-weight:850;color:var(--navy)}.notice{background:#fff8e8;border:1px solid #f4dfae;padding:12px;border-radius:12px;font-size:12px;color:#74551b}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:100px}.qrbox{background:white;border:1px dashed #aab8c5;border-radius:14px;padding:18px;text-align:center}.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}.title{font-size:20px;font-weight:850;margin:5px 0}.back{background:none;color:var(--navy);font-weight:800;padding:8px 0}.small{font-size:11px;color:var(--muted)}.hint{font-size:11px;color:#4a5b6c;margin-top:5px;line-height:1.45}.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.table th{color:#627181}.danger{color:var(--red)}.finebox{margin-top:8px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}.rosterlist{max-height:310px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px}.rosteritem{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);font-size:13px}.rosteritem:last-child{border:0}.rosteritem input{width:20px;height:20px;flex:none}.rosteritem span{min-width:0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);overscroll-behavior-y:contain}body{padding-bottom:78px}.hidden{display:none!important}button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}.top{background:var(--navy);color:white;padding:18px 16px 22px;border-radius:0 0 22px 22px}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:.4px;font-size:19px}.sub{font-size:12px;color:#d8e7ef}.userline{margin-top:22px;font-size:14px}.wrap{padding:14px;max-width:760px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:white;border-radius:17px;padding:16px;text-align:left;box-shadow:0 3px 12px #153c5510;min-height:116px;border:1px solid #edf0f4}.tile .ico{font-size:27px}.tile b{display:block;margin-top:9px;font-size:15px}.tile small{color:var(--muted)}.card{background:white;border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #153c550b;border:1px solid #edf0f4}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}.sectionhead h3{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}.btn{background:var(--navy);color:white;border-radius:12px;padding:12px 15px;font-weight:700}.btn.green{background:var(--green)}.btn.light{background:#eaf2f8;color:var(--navy)}.btn.red{background:var(--red)}.btn.full{width:100%}.btn:disabled{opacity:.45}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#526170}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3ea;border-radius:11px;padding:12px;background:#fff;color:#18232d;outline:none;font-size:16px}.field textarea{min-height:80px;resize:vertical}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;background:#e9f5ee;color:#187344;font-weight:700}.pill.warn{background:#fff2dc;color:#925c00}.pill.info{background:#e8f2fc;color:#1769a6}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:10}.bottom button{background:none;color:#667482;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.bottom button span{font-size:19px}.bottom button.active{color:var(--blue);font-weight:800}.login{max-width:420px;margin:8vh auto;padding:18px}.login .hero{background:var(--navy);color:white;border-radius:22px;padding:25px;margin-bottom:15px}.metric{font-size:24px;font-weight:850;color:var(--navy)}.notice{background:#fff8e8;border:1px solid #f4dfae;padding:12px;border-radius:12px;font-size:12px;color:#74551b;line-height:1.45}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:100px}.qrbox{background:white;border:1px dashed #aab8c5;border-radius:14px;padding:18px;text-align:center}.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}.title{font-size:20px;font-weight:850;margin:5px 0}.back{background:none;color:var(--navy);font-weight:800;padding:8px 0}.small{font-size:11px;color:var(--muted)}.hint{font-size:11px;color:#4a5b6c;margin-top:5px;line-height:1.45}.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.table th{color:#627181}.danger{color:var(--red)}.finebox{margin-top:8px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}.rosterlist{max-height:310px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px}.rosteritem{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);font-size:13px}.rosteritem:last-child{border:0}.rosteritem input{width:20px;height:20px;flex:none}.rosteritem span{min-width:0}
 .pinwrap{position:relative;display:flex;align-items:center}
-.pinwrap input{padding-right:68px}
-.pin-eye{position:absolute;right:8px;background:#eef3f7;color:var(--navy);border-radius:8px;padding:6px 9px;font-size:11px;font-weight:800}
+.pinwrap input{padding-right:76px}
+.pin-eye{position:absolute;right:8px;background:#eef3f7;color:var(--navy);border-radius:8px;padding:6px 10px;font-size:11px;font-weight:800}
+.app-toast{position:fixed;top:14px;left:14px;right:14px;max-width:730px;margin:auto;z-index:99;background:#153c55;color:#fff;padding:13px 15px;border-radius:14px;box-shadow:0 8px 24px #00000030;font-size:13px;line-height:1.4;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.app-toast.ok{background:#198754}
+.app-toast.err{background:#c0392b}
+.app-toast button{background:#ffffff26;color:#fff;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700}
 .install-banner{position:sticky;top:8px;z-index:9;background:#fff;border:1px solid #d5e2ec;border-left:5px solid var(--navy);border-radius:15px;padding:12px 14px;margin:0 0 12px;box-shadow:0 6px 18px #153c5518;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .install-banner.login-banner{margin:0 0 14px}
 .install-copy{min-width:0;flex:1}
@@ -24,10 +28,11 @@
 .install-actions{display:flex;gap:6px;align-items:center;flex:none}
 .install-btn{background:var(--green);color:#fff;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800}
 .install-close{background:#eef3f7;color:#526170;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:700}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}@media print{body{padding:0;background:#fff}.top,.bottom,.back,.no-print,.install-banner,button{display:none!important}.wrap{max-width:none;padding:0}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.table{font-size:10px}.title{margin:0 0 12px}.notice{display:none}}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}@media print{body{padding:0;background:#fff}.top,.bottom,.back,.no-print,.install-banner,.app-toast,button{display:none!important}.wrap{max-width:none;padding:0}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.table{font-size:10px}.title{margin:0 0 12px}.notice{display:none}}
 </style>
 </head>
 <body>
+<div id="toast" class="app-toast hidden"><span id="toastMsg"></span><button type="button" onclick="hideToast()">Tutup</button></div>
 <div id="app"></div>
 <nav class="bottom hidden" id="bottom">
 <button data-tab="home" class="active"><span>⌂</span>Beranda</button>
@@ -50,20 +55,30 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 
-function pinField(id,label,placeholder='6-12 digit angka',autocomplete='new-password',hintText=''){
+let toastTimer=null;
+function notify(msg,type='info'){
+  const el=$('toast'),txt=$('toastMsg');
+  if(!el||!txt) return;
+  txt.textContent=String(msg||'');
+  el.className='app-toast'+(type==='ok'?' ok':type==='err'?' err':'');
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>hideToast(),4200);
+}
+function hideToast(){
+  const el=$('toast');
+  if(el) el.classList.add('hidden');
+}
+
+function pinField(id,label,placeholder='Masukkan PIN (huruf/angka)',autocomplete='new-password',hintText=''){
   return `<div class="field">
     <label>${esc(label)}</label>
     <div class="pinwrap">
-      <input id="${esc(id)}" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="${esc(autocomplete)}" placeholder="${esc(placeholder)}" oninput="sanitizePinInput(this)">
+      <input id="${esc(id)}" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="${esc(autocomplete)}" placeholder="${esc(placeholder)}">
       <button type="button" class="pin-eye" id="btn_${esc(id)}" onclick="togglePinVisibility('${esc(id)}')">Lihat</button>
     </div>
     ${hintText?`<div class="hint">${hintText}</div>`:''}
   </div>`;
-}
-
-function sanitizePinInput(input){
-  const cleaned=String(input.value||'').replace(/\D+/g,'').slice(0,12);
-  if(input.value!==cleaned) input.value=cleaned;
 }
 
 function togglePinVisibility(inputId){
@@ -73,15 +88,16 @@ function togglePinVisibility(inputId){
   const show=inp.type==='password';
   inp.type=show?'text':'password';
   if(btn) btn.textContent=show?'Sembunyi':'Lihat';
+  notify(show?'PIN ditampilkan':'PIN disembunyikan','info');
 }
 
 function pinSetupNotice(){
   return `<div class="notice">
     <b>Petunjuk Pembuatan PIN:</b><br>
-    1. Gunakan <b>6 sampai 12 digit angka saja</b> (0–9), tanpa spasi atau huruf.<br>
-    2. Hindari angka yang mudah ditebak seperti <code>123456</code>, <code>000000</code>, atau tanggal lahir.<br>
-    3. Tekan tombol <b>Lihat</b> di samping kolom PIN untuk memeriksa ketikan agar tidak salah saat masuk.<br>
-    4. Jangan memakai PIN yang sama dengan ATM, m-Banking, atau dompet digital.
+    1. Boleh memakai <b>huruf saja, angka saja, atau gabungan</b> (tanpa spasi berlebih).<br>
+    2. Tekan tombol <b>Lihat</b> di kanan kolom untuk memastikan tulisan PIN sudah sesuai.<br>
+    3. Catat atau simpan PIN yang mudah Anda ingat sendiri, namun tidak mudah ditebak orang lain.<br>
+    4. Jangan gunakan PIN yang sama dengan ATM atau akun keuangan pribadi.
   </div>`;
 }
 
@@ -102,7 +118,7 @@ function renderInstallBanner(extraClass=''){
 async function triggerPwaInstall(){
   const promptEvent=state.deferredInstallPrompt;
   if(!promptEvent){
-    alert('Gunakan menu browser (Titik tiga > Instal aplikasi / Tambahkan ke layar utama).');
+    notify('Gunakan menu browser (Titik tiga > Instal aplikasi / Tambahkan ke layar utama).','info');
     return;
   }
   promptEvent.prompt();
@@ -110,6 +126,7 @@ async function triggerPwaInstall(){
     const choice=await promptEvent.userChoice;
     if(choice && choice.outcome==='accepted'){
       state.deferredInstallPrompt=null;
+      notify('Instalasi aplikasi dimulai.','ok');
     }
   }catch(e){}
   render();
@@ -118,6 +135,7 @@ async function triggerPwaInstall(){
 function dismissInstallBanner(){
   state.installDismissed=true;
   sessionStorage.setItem('gpm_install_dismissed','1');
+  notify('Banner instal disembunyikan untuk sesi ini.','info');
   render();
 }
 
@@ -130,6 +148,7 @@ window.addEventListener('beforeinstallprompt',e=>{
 window.addEventListener('appinstalled',()=>{
   state.deferredInstallPrompt=null;
   state.isStandalone=true;
+  notify('Aplikasi berhasil diinstal.','ok');
   render();
 });
 
@@ -156,7 +175,7 @@ function render(){
 }
 
 function renderLogin(){
- $('app').innerHTML=`<div class="login">${renderInstallBanner('login-banner')}<div class="hero"><div class="brand">🛡️ ${esc(CONFIG.APP_NAME)}</div><p class="sub">Satu aplikasi untuk kegiatan dan pelayanan warga</p><h2>Selamat Datang</h2><small>Masuk dengan akun warga atau pengurus.</small></div><div class="card"><div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username"></div>${pinField('pin','PIN','6-12 digit angka','current-password','Ketuk <b>Lihat</b> jika ingin memastikan angka PIN yang diketik.')}<button class="btn full" onclick="login()">Masuk</button><button class="btn light full" style="margin-top:9px" onclick="pageRegister()">Daftar akun warga</button><p class="small">Pendaftaran baru harus diverifikasi pengurus RT sebelum akun dapat digunakan.</p></div><div class="small" style="text-align:center">${esc(CONFIG.APP_NAME)} · Powered By Ari GPM</div></div>`;
+ $('app').innerHTML=`<div class="login">${renderInstallBanner('login-banner')}<div class="hero"><div class="brand">🛡️ ${esc(CONFIG.APP_NAME)}</div><p class="sub">Satu aplikasi untuk kegiatan dan pelayanan warga</p><h2>Selamat Datang</h2><small>Masuk dengan akun warga atau pengurus.</small></div><div class="card"><div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username"></div>${pinField('pin','PIN','Masukkan PIN','current-password','Ketuk <b>Lihat</b> jika ingin memastikan PIN yang diketik.')}<button class="btn full" onclick="login()">Masuk</button><button class="btn light full" style="margin-top:9px" onclick="pageRegister()">Daftar akun warga</button><p class="small">Pendaftaran baru harus diverifikasi pengurus RT sebelum akun dapat digunakan.</p></div><div class="small" style="text-align:center">${esc(CONFIG.APP_NAME)} · Powered By Ari GPM</div></div>`;
 }
 
 async function login(){
@@ -165,25 +184,27 @@ async function login(){
   state.token=j.token;state.user=j.user;
   localStorage.setItem('gpm_token',state.token);
   localStorage.setItem('gpm_user',JSON.stringify(state.user));
+  notify('Berhasil masuk ke aplikasi.','ok');
   await refresh();
- }catch(e){alert(e.message)}
+ }catch(e){notify(e.message,'err')}
 }
 
 function pageRegister(){
  state.page='register';$('bottom').classList.add('hidden');
- $('app').innerHTML=`<div class="login"><button class="back" onclick="state.page='';renderLogin()">‹ Kembali ke masuk</button><div class="hero"><div class="brand">🛡️ Pendaftaran Warga</div><p class="sub">Isi data sesuai identitas dan nomor rumah. Pengurus RT akan memeriksa pendaftaran.</p></div><div class="card"><div class="field"><label>Nama lengkap</label><input id="regname" autocomplete="name"></div><div class="field"><label>Nomor rumah</label><input id="reghouse" placeholder="Contoh: A-12"></div><div class="field"><label>Alamat</label><input id="regaddress"></div><div class="field"><label>Nomor HP aktif</label><input id="regphone" inputmode="tel"></div><div class="field"><label>Username (4-24 karakter)</label><input id="reguser" autocomplete="username" placeholder="huruf kecil/angka, misal: budi_rt"></div>${pinField('regpin','Buat PIN (6-12 digit)','Contoh: 849201','new-password','Wajib 6–12 digit angka. Gunakan <b>Lihat</b> untuk mengecek ulang sebelum dikirim.')}${pinSetupNotice()}<button class="btn green full" style="margin-top:10px" onclick="submitRegistration()">Kirim pendaftaran</button></div></div>`;
+ $('app').innerHTML=`<div class="login"><button class="back" onclick="state.page='';renderLogin()">‹ Kembali ke masuk</button><div class="hero"><div class="brand">🛡️ Pendaftaran Warga</div><p class="sub">Isi data sesuai identitas dan nomor rumah. Pengurus RT akan memeriksa pendaftaran.</p></div><div class="card"><div class="field"><label>Nama lengkap</label><input id="regname" autocomplete="name"></div><div class="field"><label>Nomor rumah</label><input id="reghouse" placeholder="Contoh: A-12"></div><div class="field"><label>Alamat</label><input id="regaddress"></div><div class="field"><label>Nomor HP aktif</label><input id="regphone" inputmode="tel"></div><div class="field"><label>Username</label><input id="reguser" autocomplete="username" placeholder="misal: budi_rt"></div>${pinField('regpin','Buat PIN','Ketik PIN pilihan Anda','new-password','Bisa huruf atau kombinasi. Klik <b>Lihat</b> untuk cek ulang sebelum kirim.')}${pinSetupNotice()}<button class="btn green full" style="margin-top:10px" onclick="submitRegistration()">Kirim pendaftaran</button></div></div>`;
 }
 
 async function submitRegistration(){
  try{
   const j=await api('register',{name:$('regname').value,house_no:$('reghouse').value,address:$('regaddress').value,phone:$('regphone').value,username:$('reguser').value,pin:$('regpin').value});
-  alert(j.message);state.page='';renderLogin();
- }catch(e){alert(e.message)}
+  notify(j.message||'Pendaftaran terkirim.','ok');
+  state.page='';renderLogin();
+ }catch(e){notify(e.message,'err')}
 }
 
 async function refresh(){
  try{state.data=await api('bootstrap');render();}
- catch(e){alert(e.message);logout();}
+ catch(e){notify(e.message,'err');logout();}
 }
 
 async function logout(){
@@ -193,6 +214,7 @@ async function logout(){
  if(token && CONFIG.API_URL && !CONFIG.API_URL.includes('PASTE_')){
   try{await fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logout',token})});}catch(e){}
  }
+ notify('Anda telah keluar dari akun.','info');
  render();
 }
 
@@ -235,12 +257,12 @@ function renderAccount(){
 }
 
 function changePinForm(){
- shell('Ganti PIN',`<div class="card">${pinField('oldpin','PIN lama','Masukkan PIN saat ini','current-password','Gunakan <b>Lihat</b> jika ragu dengan PIN lama.')}${pinField('newpin','PIN baru (6-12 digit)','Contoh: 739104','new-password','Masukkan 6–12 digit angka baru. Tekan <b>Lihat</b> untuk memastikan tidak salah ketik.')}${pinSetupNotice()}<button class="btn full" style="margin-top:10px" onclick="changePin()">Simpan PIN baru</button></div>`);
+ shell('Ganti PIN',`<div class="card">${pinField('oldpin','PIN lama','Masukkan PIN saat ini','current-password','Gunakan <b>Lihat</b> jika ragu dengan PIN lama.')}${pinField('newpin','PIN baru','Ketik PIN baru','new-password','Tekan <b>Lihat</b> untuk memastikan tidak salah ketik.')}${pinSetupNotice()}<button class="btn full" style="margin-top:10px" onclick="changePin()">Simpan PIN baru</button></div>`);
 }
 
 async function changePin(){
- try{await api('changePin',{old_pin:$('oldpin').value,new_pin:$('newpin').value});alert('PIN berhasil diperbarui.');back();}
- catch(e){alert(e.message)}
+ try{await api('changePin',{old_pin:$('oldpin').value,new_pin:$('newpin').value});notify('PIN berhasil diperbarui.','ok');back();}
+ catch(e){notify(e.message,'err')}
 }
 
 function renderPage(){
@@ -272,14 +294,14 @@ function renderPage(){
 
 function pageKelolaUser(){
  const residents=state.data?.residents||[];
- shell('Buat Akun Pengurus / Warga',`<div class="card"><div class="field"><label>Nama lengkap</label><input id="uname" placeholder="Nama pengguna"></div><div class="field"><label>Username (huruf kecil/angka)</label><input id="uusername" autocomplete="off" placeholder="contoh: bendahara_rt"></div>${pinField('upin','PIN awal (minimal 6 digit)','Contoh: 582910','new-password','Isi 6–12 digit angka. Klik <b>Lihat</b> untuk memeriksa PIN sebelum diserahkan ke pengguna.')}<div class="field"><label>Peran (Role)</label><select id="urole"><option value="warga">warga</option><option value="pengurus_jimpitan">pengurus_jimpitan</option><option value="koordinator_keamanan">koordinator_keamanan</option><option value="koordinator_kerjabakti">koordinator_kerjabakti</option><option value="bendahara">bendahara</option><option value="sekretaris">sekretaris</option><option value="ketua_rt">ketua_rt</option>${state.user.role==='master_admin'?'<option value="master_admin">master_admin</option>':''}</select></div><div class="field"><label>Hubungkan ke Data Warga (opsional)</label><select id="uresident"><option value="">Tidak terhubung warga</option>${residents.map(r=>`<option value="${esc(r.resident_id)}">${esc(r.name)} · Rumah ${esc(r.house_no)}</option>`).join('')}</select></div>${pinSetupNotice()}<button class="btn green full" style="margin-top:10px" onclick="saveNewUser()">Buat Akun</button></div>`);
+ shell('Buat Akun Pengurus / Warga',`<div class="card"><div class="field"><label>Nama lengkap</label><input id="uname" placeholder="Nama pengguna"></div><div class="field"><label>Username (huruf kecil/angka)</label><input id="uusername" autocomplete="off" placeholder="contoh: bendahara_rt"></div>${pinField('upin','PIN awal','Ketik PIN awal','new-password','Klik <b>Lihat</b> untuk memeriksa PIN sebelum diserahkan ke pengguna.')}<div class="field"><label>Peran (Role)</label><select id="urole"><option value="warga">warga</option><option value="pengurus_jimpitan">pengurus_jimpitan</option><option value="koordinator_keamanan">koordinator_keamanan</option><option value="koordinator_kerjabakti">koordinator_kerjabakti</option><option value="bendahara">bendahara</option><option value="sekretaris">sekretaris</option><option value="ketua_rt">ketua_rt</option>${state.user.role==='master_admin'?'<option value="master_admin">master_admin</option>':''}</select></div><div class="field"><label>Hubungkan ke Data Warga (opsional)</label><select id="uresident"><option value="">Tidak terhubung warga</option>${residents.map(r=>`<option value="${esc(r.resident_id)}">${esc(r.name)} · Rumah ${esc(r.house_no)}</option>`).join('')}</select></div>${pinSetupNotice()}<button class="btn green full" style="margin-top:10px" onclick="saveNewUser()">Buat Akun</button></div>`);
 }
 
 async function saveNewUser(){
  try{
   const j=await api('createUser',{name:$('uname').value,username:$('uusername').value,pin:$('upin').value,role:$('urole').value,resident_id:$('uresident').value});
-  alert('Akun berhasil dibuat (ID: '+j.user_id+').');await refresh();back();
- }catch(e){alert(e.message)}
+  notify('Akun berhasil dibuat (ID: '+j.user_id+').','ok');await refresh();back();
+ }catch(e){notify(e.message,'err')}
 }
 
 function pageRegistrasi(){shell('Verifikasi Pendaftaran',`<div class="card"><button class="btn full" onclick="loadRegistrations()">Muat pendaftaran terbaru</button><div id="reglist" class="empty">Tekan tombol untuk memuat permintaan warga.</div></div>`)}
@@ -288,16 +310,16 @@ async function loadRegistrations(){
  try{
   const j=await api('listRegistrations');const residents=state.data?.residents||[];
   $('reglist').innerHTML=j.registrations.map(r=>`<div class="listitem"><b>${esc(r.name)}</b><div class="small">Rumah ${esc(r.house_no)} · ${esc(r.phone)} · Username: ${esc(r.username)}</div><div class="field"><label>Hubungkan ke data warga (opsional)</label><select id="match_${esc(r.registration_id)}"><option value="">Buat data warga baru</option>${residents.map(w=>`<option value="${esc(w.resident_id)}">${esc(w.name)} · Rumah ${esc(w.house_no)}</option>`).join('')}</select></div><div class="actions"><button class="btn green" onclick="reviewReg('${esc(r.registration_id)}','APPROVE')">Setujui</button><button class="btn red" onclick="reviewReg('${esc(r.registration_id)}','REJECT')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pendaftaran menunggu.</div>';
- }catch(e){alert(e.message)}
+ }catch(e){notify(e.message,'err')}
 }
 
 async function reviewReg(id,decision){
  try{
   const select=$('match_'+id);
   await api('reviewRegistration',{registration_id:id,decision:decision,resident_id:select?select.value:'',note:decision==='REJECT'?'Ditolak pengurus RT':'Disetujui pengurus RT'});
-  alert(decision==='APPROVE'?'Akun warga berhasil diaktifkan.':'Pendaftaran ditolak.');
+  notify(decision==='APPROVE'?'Akun warga berhasil diaktifkan.':'Pendaftaran ditolak.','ok');
   await refresh();go('registrasi');loadRegistrations();
- }catch(e){alert(e.message)}
+ }catch(e){notify(e.message,'err')}
 }
 
 function pageJimpitan(){
@@ -313,15 +335,15 @@ function pageRiwayatJimpitan(){
 async function saveJimpitan(){
  try{
   const j=await api('addJimpitan',{family_id:$('familyid').value,resident_id:$('residentid').value,amount:$('amount').value,method:$('method').value,payment_reference:$('paymentref').value,note:$('jnote').value});
-  alert(j.status==='PENDING_VERIFICATION'?'Transaksi QRIS tersimpan dan menunggu verifikasi pengurus.':'Transaksi tunai tercatat: '+j.transaction_id);
+  notify(j.status==='PENDING_VERIFICATION'?'Transaksi QRIS tersimpan dan menunggu verifikasi pengurus.':'Transaksi tunai tercatat: '+j.transaction_id,'ok');
   state.scannedFamily=null;await refresh();go('jimpitan');
- }catch(e){alert(e.message)}
+ }catch(e){notify(e.message,'err')}
 }
 
 async function verifyQris(id,decision){
  const reason=decision==='REJECT'?'Tidak terverifikasi oleh pengurus':'';
- try{await api('confirmJimpitan',{transaction_id:id,decision:decision,reason:reason});alert(decision==='CONFIRM'?'QRIS dikonfirmasi. Kas bertambah.':'Transaksi QRIS ditolak.');await refresh();go('jimpitan');}
- catch(e){alert(e.message)}
+ try{await api('confirmJimpitan',{transaction_id:id,decision:decision,reason:reason});notify(decision==='CONFIRM'?'QRIS dikonfirmasi. Kas bertambah.':'Transaksi QRIS ditolak.','ok');await refresh();go('jimpitan');}
+ catch(e){notify(e.message,'err')}
 }
 
 function pageWarga(){
@@ -332,8 +354,8 @@ function pageWarga(){
 function pageBuatWarga(){shell('Tambah Warga',`<div class="card"><div class="field"><label>Nama lengkap</label><input id="wname"></div><div class="field"><label>Nomor rumah</label><input id="whouse"></div><div class="field"><label>Alamat</label><input id="waddress"></div><div class="field"><label>Nomor HP</label><input id="wphone"></div><div class="field"><label>NIK (opsional, disimpan tersamarkan)</label><input id="wnik"></div><button class="btn full" onclick="saveResident()">Simpan warga</button></div>`)}
 
 async function saveResident(){
- try{await api('saveResident',{name:$('wname').value,house_no:$('whouse').value,address:$('waddress').value,phone:$('wphone').value,nik_masked:$('wnik').value});alert('Warga tersimpan.');await refresh();go('warga');}
- catch(e){alert(e.message)}
+ try{await api('saveResident',{name:$('wname').value,house_no:$('whouse').value,address:$('waddress').value,phone:$('wphone').value,nik_masked:$('wnik').value});notify('Warga tersimpan.','ok');await refresh();go('warga');}
+ catch(e){notify(e.message,'err')}
 }
 
 function pageRonda(){
@@ -346,8 +368,8 @@ function pageBuatCheckpoint(){
 }
 
 async function fillCheckpointGps(){
- try{const pos=await getLocation();$('cplat').value=pos.lat;$('cplng').value=pos.lng;alert('Koordinat GPS terisi (akurasi ±'+Math.round(pos.accuracy)+'m).');}
- catch(e){alert(e.message)}
+ try{const pos=await getLocation();$('cplat').value=pos.lat;$('cplng').value=pos.lng;notify('Koordinat GPS terisi (akurasi ±'+Math.round(pos.accuracy)+'m).','ok');}
+ catch(e){notify(e.message,'err')}
 }
 
 async function saveCheckpoint(){
@@ -355,12 +377,13 @@ async function saveCheckpoint(){
   const j=await api('createCheckpoint',{name:$('cpname').value,address:$('cpaddr').value,lat:$('cplat').value,lng:$('cplng').value});
   const box=$('cpresult');box.classList.remove('hidden');
   box.innerHTML=`<div class="small">Checkpoint tersimpan. Salin token QR di bawah untuk dicetak menjadi stiker/papan titik patroli:</div><div style="margin:8px 0;word-break:break-all"><b>${esc(j.qr_token)}</b></div><button class="btn light full" onclick="copyText('${esc(j.qr_token)}')">Salin Token QR</button>`;
- }catch(e){alert(e.message)}
+  notify('Checkpoint berhasil disimpan.','ok');
+ }catch(e){notify(e.message,'err')}
 }
 
 function copyText(txt){
- if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>alert('Token QR disalin.')).catch(()=>alert('Token: '+txt));}
- else alert('Token: '+txt);
+ if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>notify('Token QR disalin.','ok')).catch(()=>notify('Token: '+txt,'info'));}
+ else notify('Token: '+txt,'info');
 }
 
 function pageBuatRegu(){
@@ -388,8 +411,8 @@ async function saveTeam(){
  try{
   const id=$('teamedit').value, member_ids=Array.from(document.querySelectorAll('.membercheck:checked')).map(o=>o.value);
   await api(id?'updateTeam':'createTeam',{team_id:id,team_name:$('teamname').value,leader_id:$('leader').value,member_ids});
-  alert(id?'Anggota regu diperbarui.':'Regu dan anggotanya berhasil dibuat.');await refresh();go('ronda');
- }catch(e){alert(e.message)}
+  notify(id?'Anggota regu diperbarui.':'Regu dan anggotanya berhasil dibuat.','ok');await refresh();go('ronda');
+ }catch(e){notify(e.message,'err')}
 }
 
 function pageBuatRonda(){
@@ -398,8 +421,8 @@ function pageBuatRonda(){
 }
 
 async function saveRonda(){
- try{await api('createRonda',{team_id:$('teamid').value,date:$('rdate').value,start_time:$('rstart').value,end_time:$('rend').value});alert('Jadwal tersimpan.');await refresh();go('ronda');}
- catch(e){alert(e.message)}
+ try{await api('createRonda',{team_id:$('teamid').value,date:$('rdate').value,start_time:$('rstart').value,end_time:$('rend').value});notify('Jadwal tersimpan.','ok');await refresh();go('ronda');}
+ catch(e){notify(e.message,'err')}
 }
 
 function pageAbsenRonda(){
@@ -446,21 +469,21 @@ async function loadWorkReport(){
    </div>`;
   }).join('')+'</div>';
   $('workreport').innerHTML=html;
- }catch(e){alert(e.message)}
+ }catch(e){notify(e.message,'err')}
 }
 
 async function submitWorkFine(residentId,idx){
  try{
   await api('approveFine',{event_id:state.selectedEvent,resident_id:residentId,amount:Number($('fine_amt_'+idx).value),reason:$('fine_rsn_'+idx).value||'Tidak hadir tanpa keterangan'});
-  alert('Denda berhasil diterbitkan.');await loadWorkReport();
- }catch(e){alert(e.message)}
+  notify('Denda berhasil diterbitkan.','ok');await loadWorkReport();
+ }catch(e){notify(e.message,'err')}
 }
 
 async function submitFinePayment(fineId,idx){
  try{
   await api('payFine',{fine_id:fineId,amount:Number($('pay_amt_'+idx).value),method:$('pay_mth_'+idx).value});
-  alert('Pembayaran denda tercatat ke Kas RT.');await loadWorkReport();
- }catch(e){alert(e.message)}
+  notify('Pembayaran denda tercatat ke Kas RT.','ok');await loadWorkReport();
+ }catch(e){notify(e.message,'err')}
 }
 
 function loadPendingPermitsPage(){go('verifikasiIzin')}
@@ -470,12 +493,12 @@ async function loadPendingPermits(){
  try{
   const j=await api('listPendingPermits');
   $('permitlist').innerHTML=j.permits.map(p=>`<div class="listitem"><b>${esc(p.resident_name)} · Rumah ${esc(p.house_no)}</b><div class="small">${esc(p.event_title)} · ${esc(p.event_date)}</div><p>${esc(p.reason)}</p>${p.evidence_file_id?`<div class="small">Bukti: ${esc(p.evidence_file_id)}</div>`:''}<div class="actions"><button class="btn green" onclick="reviewPermit('${esc(p.permit_id)}','APPROVED')">Setujui</button><button class="btn red" onclick="reviewPermit('${esc(p.permit_id)}','REJECTED')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pengajuan yang menunggu verifikasi.</div>';
- }catch(e){alert(e.message)}
+ }catch(e){notify(e.message,'err')}
 }
 
 async function reviewPermit(id,status){
- try{await api('reviewPermit',{permit_id:id,status});alert('Verifikasi tersimpan.');await refresh();go('verifikasiIzin');}
- catch(e){alert(e.message)}
+ try{await api('reviewPermit',{permit_id:id,status});notify('Verifikasi tersimpan.','ok');await refresh();go('verifikasiIzin');}
+ catch(e){notify(e.message,'err')}
 }
 
 function pageBuatKerja(){
@@ -483,8 +506,8 @@ function pageBuatKerja(){
 }
 
 async function saveWork(){
- try{await api('createWorkEvent',{title:$('ktitle').value,date:$('kdate').value,start_time:$('kstart').value,end_time:$('kend').value,location:$('klocation').value,description:$('kdesc').value,fine_amount:$('kfine').value});alert('Kegiatan dibuat.');await refresh();go('kerja');}
- catch(e){alert(e.message)}
+ try{await api('createWorkEvent',{title:$('ktitle').value,date:$('kdate').value,start_time:$('kstart').value,end_time:$('kend').value,location:$('klocation').value,description:$('kdesc').value,fine_amount:$('kfine').value});notify('Kegiatan dibuat.','ok');await refresh();go('kerja');}
+ catch(e){notify(e.message,'err')}
 }
 
 function pageAbsenKerja(){
@@ -504,13 +527,13 @@ async function submitAttendance(kind){
   const pos=await getLocation();
   const data=kind==='ronda'?{schedule_id:$('rondasel').value,type:$('rondatype').value,qr_token:$('cptoken').value}:{event_id:$('worksel').value,type:$('worktype').value};
   const j=await api(kind==='ronda'?'attendanceRonda':'attendanceWork',{...data,...pos,resident_id:state.user.resident_id});
-  alert('Absensi tercatat pada '+j.server_time);await refresh();
- }catch(e){alert(e.message)}
+  notify('Absensi tercatat pada '+j.server_time,'ok');await refresh();
+ }catch(e){notify(e.message,'err')}
 }
 
 async function submitPermit(){
- try{await api('submitPermit',{event_id:$('worksel').value,reason:$('permitreason').value,evidence_file_id:$('permitfile').value});alert('Pengajuan izin dikirim untuk verifikasi.');}
- catch(e){alert(e.message)}
+ try{await api('submitPermit',{event_id:$('worksel').value,reason:$('permitreason').value,evidence_file_id:$('permitfile').value});notify('Pengajuan izin dikirim untuk verifikasi.','ok');}
+ catch(e){notify(e.message,'err')}
 }
 
 function pageLaporan(){
@@ -524,7 +547,7 @@ function pageLaporan(){
 
 async function loadReport(){
  try{const j=await api('report');const s=j.summary;$('reportdata').innerHTML=`<table class="table">${Object.entries(s).map(([k,v])=>`<tr><td>${esc(k.replaceAll('_',' '))}</td><td><b>${typeof v==='number'&&(k.includes('kas')||k.includes('jimpitan'))?money(v):esc(v)}</b></td></tr>`).join('')}</table>`;}
- catch(e){alert(e.message)}
+ catch(e){notify(e.message,'err')}
 }
 
 async function loadFinance(){
@@ -533,7 +556,7 @@ async function loadFinance(){
   const j=await api('financeReport',{month});const s=j.summary;state.financeReport=j;
   const rows=j.entries.map(x=>`<tr><td>${esc(x.created_at)}</td><td><span class="pill ${x.type==='OUT'?'warn':''}">${x.type==='IN'?'MASUK':'KELUAR'}</span><div class="small">${esc(x.category)}</div></td><td>${esc(x.description)}</td><td><b>${money(x.amount)}</b></td></tr>`).join('');
   $('financedata').innerHTML=`<div class="actions no-print"><button class="btn light" onclick="printReport()">Cetak / Simpan PDF</button><button class="btn light" onclick="exportFinanceCsv()">Unduh CSV</button></div><div class="grid"><div class="card"><div class="small">Kas masuk</div><div class="metric">${money(s.kas_masuk)}</div></div><div class="card"><div class="small">Kas keluar</div><div class="metric">${money(s.kas_keluar)}</div></div><div class="card"><div class="small">Saldo periode</div><div class="metric">${money(s.saldo)}</div></div></div><div class="small">${s.jumlah_transaksi} transaksi · ${esc(j.month)}</div><div style="overflow-x:auto"><table class="table"><thead><tr><th>Waktu</th><th>Jenis</th><th>Uraian</th><th>Nominal</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Belum ada transaksi.</td></tr>'}</tbody></table></div>${j.limited?'<p class="small">Ditampilkan maksimal 300 transaksi terbaru untuk periode ini.</p>':''}`;
- }catch(e){alert(e.message)}
+ }catch(e){notify(e.message,'err')}
 }
 
 async function saveExpense(){
@@ -541,17 +564,17 @@ async function saveExpense(){
   const amount=Number($('examount').value);
   if(!amount||amount<=0)throw new Error('Masukkan nominal pengeluaran yang benar.');
   const j=await api('addExpense',{amount,category:$('excategory').value,description:$('exdescription').value});
-  alert(j.message||'Pengeluaran tersimpan.');$('examount').value='';$('exdescription').value='';await loadFinance();
- }catch(e){alert(e.message)}
+  notify(j.message||'Pengeluaran tersimpan.','ok');$('examount').value='';$('exdescription').value='';await loadFinance();
+ }catch(e){notify(e.message,'err')}
 }
 
 function printReport(){
- if(!state.financeReport){alert('Muat laporan kas terlebih dahulu.');return;}
+ if(!state.financeReport){notify('Muat laporan kas terlebih dahulu.','info');return;}
  document.title='Laporan-Kas-GPM-SMART-RT-'+(state.financeReport.month||'semua');window.print();
 }
 
 function exportFinanceCsv(){
- const j=state.financeReport;if(!j){alert('Muat laporan kas terlebih dahulu.');return;}
+ const j=state.financeReport;if(!j){notify('Muat laporan kas terlebih dahulu.','info');return;}
  const rows=[['Waktu','Jenis','Kategori','Uraian','Nominal','ID Terkait'],...j.entries.map(x=>[x.created_at,x.type,x.category,x.description,x.amount,x.related_id])];
  const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
@@ -571,7 +594,8 @@ async function downloadDatabaseBackup(){
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
   status.textContent='Backup berhasil dibuat. Simpan file di tempat privat dan aman.';
- }catch(e){status.textContent='Backup gagal: '+e.message;}
+  notify('Backup database berhasil diunduh.','ok');
+ }catch(e){status.textContent='Backup gagal: '+e.message;notify(e.message,'err');}
 }
 
 async function previewDatabaseBackup(input){
@@ -599,7 +623,8 @@ async function restoreDatabaseBackup(){
   state.restoreBackup=null;
   status.innerHTML='Pemulihan berhasil. Database aktif telah dialihkan. <a href="'+esc(result.spreadsheetUrl)+'" target="_blank" rel="noopener">Buka database baru</a>. Muat ulang aplikasi dan login kembali untuk memastikan semua data terbaca.';
   $('restoreconfirm').value='';$('backupfile').value='';
- }catch(e){status.textContent='Pemulihan gagal; database aktif lama tidak diubah. '+e.message;button.disabled=false;}
+  notify('Database baru berhasil dipulihkan.','ok');
+ }catch(e){status.textContent='Pemulihan gagal; database aktif lama tidak diubah. '+e.message;button.disabled=false;notify(e.message,'err');}
 }
 
 function pageAudit(){
@@ -614,7 +639,7 @@ async function loadAudit(){
   const j=await api('auditLogs',{limit:100});
   const rows=j.logs.map(x=>`<div class="listitem"><div class="row"><b>${esc(x.action)}</b><span class="small" style="text-align:right">${esc(x.created_at)}</span></div><div>${esc(x.actor_name)} · ${esc(x.entity)} · ${esc(x.entity_id)}</div><div class="small">${esc(x.detail)}</div></div>`).join('');
   $('auditlist').innerHTML=`<div class="small">Menampilkan ${j.logs.length} dari ${j.total} catatan</div>${rows||'<div class="empty">Belum ada catatan audit.</div>'}`;
- }catch(e){alert(e.message)}
+ }catch(e){notify(e.message,'err')}
 }
 
 function pageNotifikasi(){
@@ -628,13 +653,13 @@ function notificationMarkup(items){
 }
 
 async function loadNotifications(){
- try{const j=await api('listNotifications');state.data.notifications=j.notifications;state.data.unreadNotifications=j.unread;$('notiflist').innerHTML=notificationMarkup(j.notifications);}
- catch(e){alert(e.message)}
+ try{const j=await api('listNotifications');state.data.notifications=j.notifications;state.data.unreadNotifications=j.unread;$('notiflist').innerHTML=notificationMarkup(j.notifications);notify('Notifikasi diperbarui.','ok');}
+ catch(e){notify(e.message,'err')}
 }
 
 async function readNotification(id){
- try{await api('markNotificationRead',{notification_id:id});await refresh();go('notifikasi');}
- catch(e){alert(e.message)}
+ try{await api('markNotificationRead',{notification_id:id});await refresh();go('notifikasi');notify('Notifikasi ditandai dibaca.','ok');}
+ catch(e){notify(e.message,'err')}
 }
 
 function shareNotification(button){
@@ -648,8 +673,8 @@ function pageBuatPengingat(){
 }
 
 async function sendReminder(){
- try{const j=await api('sendReminder',{type:$('remtype').value,title:$('remtitle').value,message:$('remmessage').value});alert('Notifikasi tersimpan untuk '+j.recipient_count+' akun aktif.');await refresh();go('notifikasi');}
- catch(e){alert(e.message)}
+ try{const j=await api('sendReminder',{type:$('remtype').value,title:$('remtitle').value,message:$('remmessage').value});notify('Notifikasi tersimpan untuk '+j.recipient_count+' akun aktif.','ok');await refresh();go('notifikasi');}
+ catch(e){notify(e.message,'err')}
 }
 
 function pagePengumuman(){
@@ -660,8 +685,8 @@ function pagePengumuman(){
 function pageBuatPengumuman(){shell('Buat Pengumuman',`<div class="card"><div class="field"><label>Judul</label><input id="atitle"></div><div class="field"><label>Isi pengumuman</label><textarea id="abody"></textarea></div><button class="btn full" onclick="saveAnnouncement()">Terbitkan</button></div>`)}
 
 async function saveAnnouncement(){
- try{await api('addAnnouncement',{title:$('atitle').value,body:$('abody').value});alert('Pengumuman diterbitkan.');await refresh();go('pengumuman');}
- catch(e){alert(e.message)}
+ try{await api('addAnnouncement',{title:$('atitle').value,body:$('abody').value});notify('Pengumuman diterbitkan.','ok');await refresh();go('pengumuman');}
+ catch(e){notify(e.message,'err')}
 }
 
 async function startScanner(){
@@ -673,11 +698,11 @@ async function startScanner(){
    try{
     const j=await api('resolveQr',{qr_token:txt});
     state.scannedFamily=j;const fam=$('familyid');if(fam)fam.value=j.family_id;
-    alert('QR dikenali: '+j.name+' · Rumah '+j.house_no);
-   }catch(err){alert(err.message)}
+    notify('QR dikenali: '+j.name+' · Rumah '+j.house_no,'ok');
+   }catch(err){notify(err.message,'err')}
    state.camera.stop().catch(()=>{});
   });
- }catch(e){alert(e.message||e)}
+ }catch(e){notify(e.message||e,'err')}
 }
 
 document.querySelectorAll('.bottom button').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.tab;state.page='';render()}));
