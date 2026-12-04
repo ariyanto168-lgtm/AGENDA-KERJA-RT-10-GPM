@@ -42,11 +42,12 @@
 </nav>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
-const CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbxPUV9K4txVxYNj4c9HEqXj82CtvPz9z_TFuMaHf_7B_aA7RHgd9vu7_xa4qTvm-eyJdg/exec',APP_NAME:'GPM SMART RT',APP_VERSION:'1.8.1'};
+const CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbxPUV9K4txVxYNj4c9HEqXj82CtvPz9z_TFuMaHf_7B_aA7RHgd9vu7_xa4qTvm-eyJdg/exec',APP_NAME:'GPM SMART RT',APP_VERSION:'1.8.1',CACHE_KEY:'gpm_bootstrap_cache_v181'};
 const state={
   token:localStorage.getItem('gpm_token')||'',
   user:JSON.parse(localStorage.getItem('gpm_user')||'null'),
-  data:null,tab:'home',page:'',camera:null,scannedFamily:null,restoreBackup:null,selectedEvent:'',
+  data:(()=>{try{return JSON.parse(localStorage.getItem('gpm_bootstrap_cache_v181')||'null')}catch(e){return null}})(),
+  tab:'home',page:'',camera:null,scannedFamily:null,restoreBackup:null,selectedEvent:'',
   deferredInstallPrompt:null,
   installDismissed:sessionStorage.getItem('gpm_install_dismissed')==='1',
   isStandalone:window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
@@ -203,14 +204,21 @@ async function submitRegistration(){
 }
 
 async function refresh(){
- try{state.data=await api('bootstrap');render();}
- catch(e){notify(e.message,'err');logout();}
+ if(state.data) render();
+ try{
+  state.data=await api('bootstrap');
+  try{localStorage.setItem(CONFIG.CACHE_KEY,JSON.stringify(state.data))}catch(e){}
+  render();
+ }catch(e){
+  if(!state.data){notify(e.message,'err');logout();}
+  else notify('Menampilkan data cache lokal.','info');
+ }
 }
 
 async function logout(){
  const token=state.token;
  state.token='';state.user=null;state.data=null;state.page='';
- localStorage.removeItem('gpm_token');localStorage.removeItem('gpm_user');
+ localStorage.removeItem('gpm_token');localStorage.removeItem('gpm_user');localStorage.removeItem(CONFIG.CACHE_KEY);
  if(token && CONFIG.API_URL && !CONFIG.API_URL.includes('PASTE_')){
   try{await fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logout',token})});}catch(e){}
  }
