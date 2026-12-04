@@ -43,12 +43,20 @@
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbxPUV9K4txVxYNj4c9HEqXj82CtvPz9z_TFuMaHf_7B_aA7RHgd9vu7_xa4qTvm-eyJdg/exec',APP_NAME:'GPM SMART RT',APP_VERSION:'1.8.1',CACHE_KEY:'gpm_bootstrap_cache_v181'};
+const CONFIG={
+  API_URL:'https://script.google.com/macros/s/AKfycbxPUV9K4txVxYNj4c9HEqXj82CtvPz9z_TFuMaHf_7B_aA7RHgd9vu7_xa4qTvm-eyJdg/exec',
+  APP_NAME:'GPM SMART RT',
+  APP_VERSION:'1.8.2',
+  CACHE_KEY:'gpm_bootstrap_cache_v182',
+  QUEUE_KEY:'gpm_sync_queue_v182'
+};
 const state={
   token:localStorage.getItem('gpm_token')||'',
   user:JSON.parse(localStorage.getItem('gpm_user')||'null'),
-  data:(()=>{try{return JSON.parse(localStorage.getItem('gpm_bootstrap_cache_v181')||'null')}catch(e){return null}})(),
-  tab:'home',page:'',camera:null,scannedFamily:null,restoreBackup:null,selectedEvent:'',selectedResident:'',
+  data:(()=>{try{return JSON.parse(localStorage.getItem('gpm_bootstrap_cache_v182')||'null')}catch(e){return null}})(),
+  queue:(()=>{try{return JSON.parse(localStorage.getItem('gpm_sync_queue_v182')||'[]')}catch(e){return []}})(),
+  flushing:false,
+  tab:'home',page:'',camera:null,cameraStarting:false,scannedFamily:null,restoreBackup:null,selectedEvent:'',selectedResident:'',
   deferredInstallPrompt:null,
   installDismissed:sessionStorage.getItem('gpm_install_dismissed')==='1',
   isStandalone:window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
@@ -70,6 +78,51 @@ function notify(msg,type='info'){
 function hideToast(){
   const el=$('toast');
   if(el) el.classList.add('hidden');
+}
+
+function saveCache(){
+  try{if(state.data)localStorage.setItem(CONFIG.CACHE_KEY,JSON.stringify(state.data));}catch(e){}
+}
+
+function saveQueue(){
+  try{localStorage.setItem(CONFIG.QUEUE_KEY,JSON.stringify(state.queue||[]));}catch(e){}
+}
+
+function enqueueBackgroundAction(action,payload,onOptimistic){
+  const job={id:'Q-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),action,payload,created_at:new Date().toISOString()};
+  state.queue.push(job);
+  saveQueue();
+  if(typeof onOptimistic==='function'){
+    onOptimistic(job);
+    saveCache();
+  }
+  flushSyncQueue();
+  return job;
+}
+
+async function flushSyncQueue(){
+  if(state.flushing || !state.token || !state.queue.length) return;
+  if(!CONFIG.API_URL || CONFIG.API_URL.includes('PASTE_')) return;
+  state.flushing=true;
+  let syncedCount=0;
+  try{
+    while(state.queue.length){
+      const current=state.queue[0];
+      try{
+        await api(current.action,current.payload);
+        state.queue.shift();
+        saveQueue();
+        syncedCount++;
+      }catch(err){
+        break;
+      }
+    }
+    if(syncedCount>0){
+      refresh(true);
+    }
+  }finally{
+    state.flushing=false;
+  }
 }
 
 function pinField(id,label,placeholder='Masukkan PIN (huruf/angka)',autocomplete='new-password',hintText=''){
@@ -154,6 +207,8 @@ window.addEventListener('appinstalled',()=>{
   render();
 });
 
+window.addEventListener('online',()=>flushSyncQueue());
+
 window.matchMedia('(display-mode: standalone)').addEventListener?.('change',e=>{
   state.isStandalone=e.matches;
   render();
@@ -165,7 +220,20 @@ async function api(action,payload={}){
  const j=await r.json();if(!j.ok)throw new Error(j.error||'Permintaan gagal');return j;
 }
 
+function stopScanner(){
+  const cam=state.camera;
+  state.camera=null;
+  state.cameraStarting=false;
+  if(cam){
+    try{
+      const res=cam.stop();
+      if(res && typeof res.catch==='function') res.catch(()=>{});
+    }catch(e){}
+  }
+}
+
 function render(){
+ stopScanner();
  if(!state.token||!state.user){$('bottom').classList.add('hidden');renderLogin();return;}
  $('bottom').classList.remove('hidden');
  document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.tab));
@@ -188,6 +256,7 @@ async function login(){
   localStorage.setItem('gpm_user',JSON.stringify(state.user));
   notify('Berhasil masuk ke aplikasi.','ok');
   await refresh();
+  flushSyncQueue();
  }catch(e){notify(e.message,'err')}
 }
 
@@ -204,19 +273,22 @@ async function submitRegistration(){
  }catch(e){notify(e.message,'err')}
 }
 
-async function refresh(){
- if(state.data) render();
+async function refresh(silent=false){
+ if(state.data && !silent) render();
  try{
-  state.data=await api('bootstrap');
-  try{localStorage.setItem(CONFIG.CACHE_KEY,JSON.stringify(state.data))}catch(e){}
-  render();
+  const fresh=await api('bootstrap');
+  state.data=fresh;
+  saveCache();
+  if(!silent) render();
+  flushSyncQueue();
  }catch(e){
   if(!state.data){notify(e.message,'err');logout();}
-  else notify('Menampilkan data cache lokal.','info');
+  else if(!silent) notify('Menampilkan data tersimpan di perangkat.','info');
  }
 }
 
 async function logout(){
+ stopScanner();
  const token=state.token;
  state.token='';state.user=null;state.data=null;state.page='';
  localStorage.removeItem('gpm_token');localStorage.removeItem('gpm_user');localStorage.removeItem(CONFIG.CACHE_KEY);
@@ -228,12 +300,14 @@ async function logout(){
 }
 
 function header(){
- return `<header class="top"><div class="topline"><div><div class="brand">${esc(CONFIG.APP_NAME)}</div><div class="sub">Powered By Ari GPM · v${esc(CONFIG.APP_VERSION)}</div></div><span>🔒</span></div><div class="userline">Halo, <b>${esc(state.user.name)}</b><br><span class="sub">${esc(state.user.role)}</span></div></header>`;
+ const qCount=(state.queue||[]).length;
+ return `<header class="top"><div class="topline"><div><div class="brand">${esc(CONFIG.APP_NAME)}</div><div class="sub">Powered By Ari GPM · v${esc(CONFIG.APP_VERSION)}</div></div><span>${qCount?'⏳ '+qCount:'🔒'}</span></div><div class="userline">Halo, <b>${esc(state.user.name)}</b><br><span class="sub">${esc(state.user.role)}</span></div></header>`;
 }
 
 function renderHome(){
  const d=state.data||{};
- $('app').innerHTML=header()+`<main class="wrap">${renderInstallBanner()}<div class="sectionhead"><h3>Menu Utama</h3><span class="pill">Online</span></div><div class="grid">
+ const qCount=(state.queue||[]).length;
+ $('app').innerHTML=header()+`<main class="wrap">${renderInstallBanner()}<div class="sectionhead"><h3>Menu Utama</h3><span class="pill ${qCount?'warn':''}">${qCount?'Antrean Latar ('+qCount+')':'Siap Cepat'}</span></div><div class="grid">
 ${['master_admin','ketua_rt','bendahara','pengurus_jimpitan'].includes(state.user.role)?'<button class="tile" onclick="go(\'jimpitan\')"><span class="ico">💰</span><b>Jimpitan</b><small>Catat setoran warga</small></button>':'<button class="tile" onclick="go(\'riwayatJimpitan\')"><span class="ico">💰</span><b>Riwayat Jimpitan</b><small>Lihat setoran keluarga</small></button>'}
 <button class="tile" onclick="go('ronda')"><span class="ico">🛡️</span><b>Siskamling</b><small>Regu, jadwal dan patroli</small></button>
 <button class="tile" onclick="go('kerja')"><span class="ico">🧹</span><b>Kerja Bakti</b><small>Agenda dan absensi</small></button>
@@ -244,7 +318,7 @@ ${['master_admin','ketua_rt','bendahara','pengurus_jimpitan'].includes(state.use
 ${isAdmin()?'<button class="tile" onclick="go(\'registrasi\')"><span class="ico">🪪</span><b>Verifikasi Akun</b><small>Persetujuan pendaftaran warga</small></button>':''}
 ${['master_admin','ketua_rt'].includes(state.user.role)?'<button class="tile" onclick="go(\'kelolaUser\')"><span class="ico">👤</span><b>Akun Pengurus</b><small>Buat akun & role</small></button>':''}
 ${['master_admin','ketua_rt','sekretaris'].includes(state.user.role)?'<button class="tile" onclick="go(\'audit\')"><span class="ico">🧾</span><b>Audit Aktivitas</b><small>Riwayat tindakan pengurus</small></button>':''}
-</div><div class="sectionhead"><h3>Pengumuman terbaru</h3></div><div class="card">${(d.announcements||[]).slice(0,4).map(a=>`<div class="listitem"><b>${esc(a.title)}</b><div class="small">${esc(a.body)}</div></div>`).join('')||'<div class="empty">Belum ada pengumuman.</div>'}</div><div class="notice">Keamanan: transaksi dan absensi hanya dianggap sah setelah server mengonfirmasi dan menyimpan catatan.</div></main>`;
+</div><div class="sectionhead"><h3>Pengumuman terbaru</h3></div><div class="card">${(d.announcements||[]).slice(0,4).map(a=>`<div class="listitem"><b>${esc(a.title)}</b><div class="small">${esc(a.body)}</div></div>`).join('')||'<div class="empty">Belum ada pengumuman.</div>'}</div><div class="notice">Mode latar aktif: input tersimpan cepat di perangkat dan otomatis disinkronkan ke server saat koneksi tersedia.</div></main>`;
 }
 
 function go(page){state.page=page;render()}
@@ -258,11 +332,13 @@ function renderActivity(){
 }
 
 function renderScan(){
- shell('Pusat Scan QR',`<div class="card"><p>Gunakan kamera untuk membaca QR rumah atau checkpoint yang telah didaftarkan.</p><div id="reader" style="width:100%"></div><div class="field"><label>Hasil QR (jika input manual)</label><input id="qrvalue" placeholder="Token QR"></div><button class="btn full" onclick="startScanner()">Buka Kamera</button></div><div class="notice">QR tidak boleh digunakan untuk menggantikan login pribadi atau verifikasi transaksi.</div>`);
+ shell('Pusat Scan QR',`<div class="card"><p>Gunakan kamera untuk membaca QR rumah atau checkpoint yang telah didaftarkan.</p><div id="reader" style="width:100%"></div><div class="field"><label>Hasil QR (jika input manual)</label><input id="qrvalue" placeholder="Token QR"></div><div class="actions"><button class="btn" onclick="startScanner()">Buka Kamera</button><button class="btn light" onclick="stopScanner()">Tutup Kamera</button></div></div><div class="notice">QR tidak boleh digunakan untuk menggantikan login pribadi atau verifikasi transaksi.</div>`);
+ setTimeout(()=>startScanner(),80);
 }
 
 function renderAccount(){
- shell('Akun Saya',`<div class="card"><b>${esc(state.user.name)}</b><p class="small">${esc(state.user.username)} · ${esc(state.user.role)}</p><button class="btn light full" onclick="changePinForm()">Ganti PIN</button><br><br><button class="btn red full" onclick="logout()">Keluar</button></div><div class="card"><b>Data pribadi</b><p class="small">ID warga: ${esc(state.user.resident_id||'Belum terhubung')}</p></div>`);
+ const qCount=(state.queue||[]).length;
+ shell('Akun Saya',`<div class="card"><b>${esc(state.user.name)}</b><p class="small">${esc(state.user.username)} · ${esc(state.user.role)}</p><div class="small" style="margin-bottom:10px">Antrean latar belum terkirim: <b>${qCount}</b></div><button class="btn light full" onclick="flushSyncQueue();notify('Memeriksa sinkronisasi latar...','info')">Sinkronkan Antrean Sekarang</button><br><br><button class="btn light full" onclick="changePinForm()">Ganti PIN</button><br><br><button class="btn red full" onclick="logout()">Keluar</button></div><div class="card"><b>Data pribadi</b><p class="small">ID warga: ${esc(state.user.resident_id||'Belum terhubung')}</p></div>`);
 }
 
 function changePinForm(){
@@ -335,7 +411,10 @@ async function reviewReg(id,decision){
 
 function pageJimpitan(){
  const d=state.data||{};
- shell('Jimpitan Digital',`${(d.pendingQris||[]).length?`<div class="card"><h3>QRIS menunggu verifikasi</h3>${d.pendingQris.map(x=>`<div class="listitem"><b>${money(x.amount)} · ${esc(x.family_id)}</b><div class="small">${esc(x.created_at)} · ${esc(x.note)}</div><div class="actions"><button class="btn green" onclick="verifyQris('${esc(x.transaction_id)}','CONFIRM')">Konfirmasi</button><button class="btn red" onclick="verifyQris('${esc(x.transaction_id)}','REJECT')">Tolak</button></div></div>`).join('')}</div>`:''}<div class="card"><h3>Catat setoran</h3><div id="reader" style="width:100%"></div><button class="btn light full" onclick="startScanner()">Scan QR Rumah</button><div class="field"><label>ID Keluarga</label><input id="familyid" value="${esc(state.scannedFamily?.family_id||'')}" placeholder="Scan QR rumah / masukkan family ID"></div><div class="field"><label>ID Warga (opsional)</label><input id="residentid"></div><div class="row"><div class="field"><label>Nominal (Rp)</label><input id="amount" type="number" min="1" placeholder="Contoh 2000"></div><div class="field"><label>Metode</label><select id="method"><option>TUNAI</option><option>QRIS</option></select></div></div><div class="field"><label>Referensi pembayaran QRIS (wajib jika QRIS)</label><input id="paymentref" placeholder="ID transaksi dari penyedia"></div><div class="field"><label>Catatan</label><input id="jnote"></div><button class="btn green full" onclick="saveJimpitan()">Simpan transaksi</button></div><div class="notice">Transaksi tunai langsung tercatat. QRIS masuk status MENUNGGU VERIFIKASI pengurus; referensi pembayaran saja bukan bukti pembayaran otomatis.</div>`);
+ const famVal=state.scannedFamily?.family_id||'';
+ const resVal=state.scannedFamily?.resident_id||'';
+ const hasMatched=state.scannedFamily && (state.scannedFamily.name || state.scannedFamily.house_no);
+ shell('Jimpitan Digital',`${(d.pendingQris||[]).length?`<div class="card"><h3>QRIS menunggu verifikasi</h3>${d.pendingQris.map(x=>`<div class="listitem"><b>${money(x.amount)} · ${esc(x.family_id)}</b><div class="small">${esc(x.created_at)} · ${esc(x.note)}</div><div class="actions"><button class="btn green" onclick="verifyQris('${esc(x.transaction_id)}','CONFIRM')">Konfirmasi</button><button class="btn red" onclick="verifyQris('${esc(x.transaction_id)}','REJECT')">Tolak</button></div></div>`).join('')}</div>`:''}<div class="card"><h3>Catat setoran</h3><div id="reader" style="width:100%"></div><button class="btn light full" onclick="startScanner()">Scan QR Rumah</button><div id="scannedInfo" class="${hasMatched?'notice':'notice hidden'}" style="margin-top:10px">${hasMatched?`Warga terdeteksi: <b>${esc(state.scannedFamily.name||'')}</b> · Rumah <b>${esc(state.scannedFamily.house_no||'-')}</b>`:''}</div><div class="field"><label>ID Keluarga</label><input id="familyid" value="${esc(famVal)}" placeholder="Scan QR rumah / masukkan family ID"></div><div class="field"><label>ID Warga (otomatis terisi saat scan)</label><input id="residentid" value="${esc(resVal)}" placeholder="Otomatis terisi jika data warga cocok"></div><div class="row"><div class="field"><label>Nominal (Rp)</label><input id="amount" type="number" min="1" inputmode="numeric" placeholder="Contoh 2000"></div><div class="field"><label>Metode</label><select id="method"><option>TUNAI</option><option>QRIS</option></select></div></div><div class="field"><label>Referensi pembayaran QRIS (wajib jika QRIS)</label><input id="paymentref" placeholder="ID transaksi dari penyedia"></div><div class="field"><label>Catatan</label><input id="jnote"></div><button class="btn green full" onclick="saveJimpitan()">Simpan transaksi</button></div><div class="notice">Transaksi disimpan cepat di perangkat dan dikirim ke server di latar. QRIS tetap memerlukan konfirmasi pengurus.</div>`);
 }
 
 function pageRiwayatJimpitan(){
@@ -343,12 +422,43 @@ function pageRiwayatJimpitan(){
  shell('Riwayat Jimpitan Keluarga',`<div class="card">${items.map(x=>`<div class="listitem"><b>${money(x.amount)}</b><div class="small">${esc(x.created_at)} · ${esc(x.method)} · ${esc(x.status)}</div></div>`).join('')||'<div class="empty">Belum ada transaksi jimpitan untuk keluarga Anda.</div>'}</div>`);
 }
 
-async function saveJimpitan(){
- try{
-  const j=await api('addJimpitan',{family_id:$('familyid').value,resident_id:$('residentid').value,amount:$('amount').value,method:$('method').value,payment_reference:$('paymentref').value,note:$('jnote').value});
-  notify(j.status==='PENDING_VERIFICATION'?'Transaksi QRIS tersimpan dan menunggu verifikasi pengurus.':'Transaksi tunai tercatat: '+j.transaction_id,'ok');
-  state.scannedFamily=null;await refresh();go('jimpitan');
- }catch(e){notify(e.message,'err')}
+function saveJimpitan(){
+ const family_id=($('familyid')?.value||'').trim();
+ const resident_id=($('residentid')?.value||'').trim();
+ const amount=Number($('amount')?.value||0);
+ const method=$('method')?.value||'TUNAI';
+ const payment_reference=($('paymentref')?.value||'').trim();
+ const note=($('jnote')?.value||'').trim();
+ if(!family_id){notify('ID Keluarga wajib diisi atau di-scan.','err');return;}
+ if(!amount||amount<=0){notify('Nominal harus lebih dari 0.','err');return;}
+ if(method==='QRIS' && !payment_reference){notify('Referensi pembayaran QRIS wajib diisi.','err');return;}
+
+ const payload={family_id,resident_id,amount,method,payment_reference,note};
+ state.scannedFamily=null;
+ enqueueBackgroundAction('addJimpitan',payload,job=>{
+  state.data=state.data||{};
+  const status=method==='QRIS'?'PENDING_VERIFICATION':'CONFIRMED (Lokal)';
+  if(method==='QRIS'){
+    state.data.pendingQris=state.data.pendingQris||[];
+    state.data.pendingQris.unshift({
+      transaction_id:job.id,
+      family_id,
+      amount,
+      created_at:'Baru saja',
+      note:note||'Menunggu sinkron QRIS'
+    });
+  }
+  state.data.ownJimpitan=state.data.ownJimpitan||[];
+  state.data.ownJimpitan.unshift({
+    transaction_id:job.id,
+    amount,
+    created_at:'Baru saja',
+    method,
+    status
+  });
+ });
+ notify('Setoran tersimpan cepat & diproses di latar.','ok');
+ go('jimpitan');
 }
 
 async function verifyQris(id,decision){
@@ -406,9 +516,32 @@ function pageCetakSemuaQr(){
 
 function pageBuatWarga(){shell('Tambah Warga',`<div class="card"><div class="field"><label>Nama lengkap</label><input id="wname"></div><div class="field"><label>Nomor rumah</label><input id="whouse"></div><div class="field"><label>Alamat</label><input id="waddress"></div><div class="field"><label>Nomor HP</label><input id="wphone"></div><div class="field"><label>NIK (opsional, disimpan tersamarkan)</label><input id="wnik"></div><button class="btn full" onclick="saveResident()">Simpan warga</button></div>`)}
 
-async function saveResident(){
- try{await api('saveResident',{name:$('wname').value,house_no:$('whouse').value,address:$('waddress').value,phone:$('wphone').value,nik_masked:$('wnik').value});notify('Warga tersimpan.','ok');await refresh();go('warga');}
- catch(e){notify(e.message,'err')}
+function saveResident(){
+ const name=($('wname')?.value||'').trim();
+ const house_no=($('whouse')?.value||'').trim();
+ const address=($('waddress')?.value||'').trim();
+ const phone=($('wphone')?.value||'').trim();
+ const nik_masked=($('wnik')?.value||'').trim();
+ if(!name || !house_no){notify('Nama lengkap dan nomor rumah wajib diisi.','err');return;}
+
+ const family_id='FAM-'+house_no.toUpperCase().replace(/[^A-Z0-9]+/g,'-');
+ const payload={name,house_no,address,phone,nik_masked};
+ enqueueBackgroundAction('saveResident',payload,job=>{
+  state.data=state.data||{};
+  state.data.residents=state.data.residents||[];
+  state.data.residents.unshift({
+    resident_id:job.id,
+    family_id,
+    name,
+    house_no,
+    address,
+    phone,
+    qr_token:'GPM-FAM-'+family_id+'-SYNC',
+    status:'ACTIVE (Lokal)'
+  });
+ });
+ notify('Warga tersimpan cepat & disinkronkan di latar.','ok');
+ go('warga');
 }
 
 function pageRonda(){
@@ -442,7 +575,7 @@ function copyText(txt){
 
 function pageBuatRegu(){
  const teams=state.data?.teams||[], residents=state.data?.residents||[];
- shell('Pengaturan Anggota Regu',`<div class="card"><div class="field"><label>Regu yang akan dikelola</label><select id="teamedit" onchange="loadTeamEditor()"><option value="">+ Buat regu baru</option>${teams.map(t=>`<option value="${esc(t.team_id)}">${esc(t.team_name)}</option>`).join('')}</select></div><div class="field"><label>Nama regu</label><input id="teamname" placeholder="Contoh: Regu 1"></div><div class="field"><label>Anggota regu</label><div id="rosterlist" class="rosterlist">${residents.filter(r=>String(r.status||'ACTIVE').toUpperCase()==='ACTIVE').map(r=>`<label class="rosteritem"><input type="checkbox" class="membercheck" value="${esc(r.resident_id)}" onchange="syncLeaderOptions()"><span>${esc(r.name)} · Rumah ${esc(r.house_no)}</span></label>`).join('')||'<div class="empty">Belum ada data warga aktif. Tambahkan data warga terlebih dahulu.</div>'}</div><div class="small">Centang semua warga yang menjadi anggota regu. Daftar ini hanya terlihat oleh pengurus berwenang.</div></div><div class="field"><label>Ketua regu</label><select id="leader"><option value="">Pilih setelah anggota dipilih</option></select></div><button class="btn full" onclick="saveTeam()">Simpan anggota regu</button></div>`);
+ shell('Pengaturan Anggota Regu',`<div class="card"><div class="field"><label>Regu yang akan dikelola</label><select id="teamedit" onchange="loadTeamEditor()"><option value="">+ Buat regu baru</option>${teams.map(t=>`<option value="${esc(t.team_id)}">${esc(t.team_name)}</option>`).join('')}</select></div><div class="field"><label>Nama regu</label><input id="teamname" placeholder="Contoh: Regu 1"></div><div class="field"><label>Anggota regu</label><div id="rosterlist" class="rosterlist">${residents.filter(r=>String(r.status||'ACTIVE').toUpperCase().startsWith('ACTIVE')).map(r=>`<label class="rosteritem"><input type="checkbox" class="membercheck" value="${esc(r.resident_id)}" onchange="syncLeaderOptions()"><span>${esc(r.name)} · Rumah ${esc(r.house_no)}</span></label>`).join('')||'<div class="empty">Belum ada data warga aktif. Tambahkan data warga terlebih dahulu.</div>'}</div><div class="small">Centang semua warga yang menjadi anggota regu. Daftar ini hanya terlihat oleh pengurus berwenang.</div></div><div class="field"><label>Ketua regu</label><select id="leader"><option value="">Pilih setelah anggota dipilih</option></select></div><button class="btn full" onclick="saveTeam()">Simpan anggota regu</button></div>`);
  loadTeamEditor();
 }
 
@@ -546,7 +679,7 @@ function pageVerifikasiIzin(){shell('Verifikasi Izin & Sakit',`<div class="card"
 async function loadPendingPermits(){
  try{
   const j=await api('listPendingPermits');
-  $('permitlist').innerHTML=j.permits.map(p=>`<div class="listitem"><b>${esc(p.resident_name)} · Rumah ${esc(p.house_no)}</b><div class="small">${esc(p.event_title)} · ${esc(p.event_date)}</div><p>${esc(p.reason)}</p>${p.evidence_file_id?`<div class="small">Bukti: ${esc(p.evidence_file_id)}</div>`:''}<div class="actions"><button class="btn green" onclick="reviewPermit('${esc(p.permit_id)}','APPROVED')">Setujui</button><button class="btn red" onclick="reviewPermit('${esc(p.permit_id)}','REJECTED')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pengajuan yang menunggu verifikasi.</div>';
+  $('permitlist').innerHTML=j.permits.map(p=>`<div class="listitem"><b>${esc(p.resident_name)} · Rumah ${esc(p.house_no)}</b><div class="small">${esc(p.event_title)} · ${esc(p.event_date)}</div><p>${esc(p.reason)}</p>${p.evidence_file_id?`<div class="small">Bukti: ${esc(p.evidence_file_id)}</div>`:''}<div class="actions"><button class="btn green" onclick="reviewPermit('${esc(p.permit_id)}','APPROVED')">Setujui</button><button class="btn red" onclick="reviewPermit('${esc(p.permit_id)}','REJECT')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pengajuan yang menunggu verifikasi.</div>';
  }catch(e){notify(e.message,'err')}
 }
 
@@ -613,13 +746,18 @@ async function loadFinance(){
  }catch(e){notify(e.message,'err')}
 }
 
-async function saveExpense(){
- try{
-  const amount=Number($('examount').value);
-  if(!amount||amount<=0)throw new Error('Masukkan nominal pengeluaran yang benar.');
-  const j=await api('addExpense',{amount,category:$('excategory').value,description:$('exdescription').value});
-  notify(j.message||'Pengeluaran tersimpan.','ok');$('examount').value='';$('exdescription').value='';await loadFinance();
- }catch(e){notify(e.message,'err')}
+function saveExpense(){
+ const amount=Number($('examount')?.value||0);
+ const category=$('excategory')?.value||'LAINNYA';
+ const description=($('exdescription')?.value||'').trim();
+ if(!amount||amount<=0){notify('Masukkan nominal pengeluaran yang benar.','err');return;}
+ enqueueBackgroundAction('addExpense',{amount,category,description},()=>{
+  state.data=state.data||{};
+  state.data.ownJimpitan=state.data.ownJimpitan||[];
+ });
+ if($('examount'))$('examount').value='';
+ if($('exdescription'))$('exdescription').value='';
+ notify('Pengeluaran disimpan cepat & dikirim di latar.','ok');
 }
 
 function printReport(){
@@ -743,25 +881,106 @@ async function saveAnnouncement(){
  catch(e){notify(e.message,'err')}
 }
 
+function findLocalResidentByQr(rawToken){
+ const token=String(rawToken||'').trim();
+ if(!token) return null;
+ const low=token.toLowerCase();
+ const list=state.data?.residents||[];
+ return list.find(r=>{
+  const qrt=String(r.qr_token||'').trim().toLowerCase();
+  const fid=String(r.family_id||'').trim().toLowerCase();
+  const rid=String(r.resident_id||'').trim().toLowerCase();
+  return (qrt && (qrt===low || low.includes(qrt))) || (fid && fid===low) || (rid && rid===low);
+ })||null;
+}
+
+function applyScannedTokenInstantly(txt){
+ const clean=String(txt||'').trim();
+ if(!clean) return;
+ if($('qrvalue'))$('qrvalue').value=clean;
+ if($('cptoken'))$('cptoken').value=clean;
+
+ const localRes=findLocalResidentByQr(clean);
+ const derivedFamilyId=localRes?.family_id || (clean.toUpperCase().startsWith('FAM-') ? clean.toUpperCase() : clean);
+ const info={
+  qr_token:clean,
+  family_id:derivedFamilyId,
+  resident_id:localRes?.resident_id||'',
+  name:localRes?.name||'',
+  house_no:localRes?.house_no||''
+ };
+ state.scannedFamily=info;
+
+ if($('familyid'))$('familyid').value=info.family_id;
+ if($('residentid'))$('residentid').value=info.resident_id;
+
+ const infoBox=$('scannedInfo');
+ if(infoBox){
+  if(info.name || info.house_no){
+   infoBox.classList.remove('hidden');
+   infoBox.innerHTML=`Warga terdeteksi: <b>${esc(info.name||'-')}</b> · Rumah <b>${esc(info.house_no||'-')}</b>`;
+  }else{
+   infoBox.classList.add('hidden');
+  }
+ }
+
+ const amtInput=$('amount');
+ if(amtInput){
+  setTimeout(()=>{try{amtInput.focus();}catch(e){}},60);
+ }
+
+ notify(info.name ? ('QR terbaca: '+info.name+' ('+info.family_id+')') : ('QR terbaca: '+info.family_id),'ok');
+
+ if(CONFIG.API_URL && !CONFIG.API_URL.includes('PASTE_')){
+  api('resolveQr',{qr_token:clean}).then(j=>{
+   if(!j) return;
+   const merged={
+    ...info,
+    ...j,
+    family_id:j.family_id||info.family_id,
+    resident_id:j.resident_id||info.resident_id,
+    name:j.name||info.name,
+    house_no:j.house_no||info.house_no
+   };
+   state.scannedFamily=merged;
+   if($('familyid') && merged.family_id)$('familyid').value=merged.family_id;
+   if($('residentid') && merged.resident_id)$('residentid').value=merged.resident_id;
+   const box=$('scannedInfo');
+   if(box && (merged.name || merged.house_no)){
+    box.classList.remove('hidden');
+    box.innerHTML=`Warga terdeteksi: <b>${esc(merged.name||'-')}</b> · Rumah <b>${esc(merged.house_no||'-')}</b>`;
+   }
+  }).catch(()=>{});
+ }
+}
+
 async function startScanner(){
+ if(state.cameraStarting || state.camera) return;
  try{
   if(!window.Html5Qrcode)throw new Error('Library QR belum termuat. Periksa koneksi internet.');
-  state.camera=new Html5Qrcode('reader');
-  await state.camera.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},async txt=>{
-   if($('qrvalue'))$('qrvalue').value=txt;
-   try{
-    const j=await api('resolveQr',{qr_token:txt});
-    state.scannedFamily=j;const fam=$('familyid');if(fam)fam.value=j.family_id;
-    notify('QR dikenali: '+j.name+' · Rumah '+j.house_no,'ok');
-   }catch(err){notify(err.message,'err')}
-   state.camera.stop().catch(()=>{});
-  });
- }catch(e){notify(e.message||e,'err')}
+  if(!$('reader'))return;
+  state.cameraStarting=true;
+  const cam=new Html5Qrcode('reader',{verbose:false});
+  state.camera=cam;
+  await cam.start(
+   {facingMode:'environment'},
+   {fps:15,qrbox:{width:240,height:240},disableFlip:false},
+   txt=>{
+    stopScanner();
+    applyScannedTokenInstantly(txt);
+   },
+   ()=>{}
+  );
+  state.cameraStarting=false;
+ }catch(e){
+  stopScanner();
+  notify(e.message||e,'err');
+ }
 }
 
 document.querySelectorAll('.bottom button').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.tab;state.page='';render()}));
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-if(state.token&&state.user)refresh();else render();
+if(state.token&&state.user){refresh();flushSyncQueue();}else render();
 </script>
 </body>
 </html>
