@@ -11,13 +11,13 @@
   "description": "GPM SMART RT v1.8.1 - Sistem Informasi dan Kegiatan Warga Terpadu",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "logoagenda.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "logoagenda.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
