@@ -47,15 +47,15 @@ const CONFIG={
   API_URL:'https://script.google.com/macros/s/AKfycbxPUV9K4txVxYNj4c9HEqXj82CtvPz9z_TFuMaHf_7B_aA7RHgd9vu7_xa4qTvm-eyJdg/exec',
   APP_URL:'',
   APP_NAME:'GPM SMART RT',
-  APP_VERSION:'1.8.3',
-  CACHE_KEY:'gpm_bootstrap_cache_v183',
-  QUEUE_KEY:'gpm_sync_queue_v183'
+  APP_VERSION:'1.8.4',
+  CACHE_KEY:'gpm_bootstrap_cache_v184',
+  QUEUE_KEY:'gpm_sync_queue_v184'
 };
 const state={
   token:localStorage.getItem('gpm_token')||'',
   user:JSON.parse(localStorage.getItem('gpm_user')||'null'),
-  data:(()=>{try{return JSON.parse(localStorage.getItem('gpm_bootstrap_cache_v183')||'null')}catch(e){return null}})(),
-  queue:(()=>{try{return JSON.parse(localStorage.getItem('gpm_sync_queue_v183')||'[]')}catch(e){return []}})(),
+  data:(()=>{try{return JSON.parse(localStorage.getItem('gpm_bootstrap_cache_v184')||'null')}catch(e){return null}})(),
+  queue:(()=>{try{return JSON.parse(localStorage.getItem('gpm_sync_queue_v184')||'[]')}catch(e){return []}})(),
   flushing:false,
   tab:'home',page:'',camera:null,cameraStarting:false,scannedFamily:null,restoreBackup:null,selectedEvent:'',selectedResident:'',
   deferredInstallPrompt:null,
@@ -65,6 +65,11 @@ const state={
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+
+function setHtml(id,html){
+  const el=$(id);
+  if(el) el.innerHTML=html;
+}
 
 function getAppShareUrl(){
   if(CONFIG.APP_URL && String(CONFIG.APP_URL).trim()) return String(CONFIG.APP_URL).trim();
@@ -225,7 +230,7 @@ function dismissInstallBanner(){
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();
   state.deferredInstallPrompt=e;
-  if(!state.isStandalone && !state.installDismissed) render();
+  if(!state.isStandalone && !state.installDismissed && !state.page) render();
 });
 
 window.addEventListener('appinstalled',()=>{
@@ -262,8 +267,14 @@ function stopScanner(){
 
 function render(){
  stopScanner();
- if(!state.token||!state.user){$('bottom').classList.add('hidden');renderLogin();return;}
- $('bottom').classList.remove('hidden');
+ const appEl=$('app'), botEl=$('bottom');
+ if(!appEl) return;
+ if(!state.token||!state.user){
+  if(botEl) botEl.classList.add('hidden');
+  renderLogin();
+  return;
+ }
+ if(botEl) botEl.classList.remove('hidden');
  document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.tab));
  if(state.page)renderPage();
  else if(state.tab==='home')renderHome();
@@ -273,12 +284,12 @@ function render(){
 }
 
 function renderLogin(){
- $('app').innerHTML=`<div class="login">${renderInstallBanner('login-banner')}<div class="hero"><div class="brand">🛡️ ${esc(CONFIG.APP_NAME)}</div><p class="sub">Satu aplikasi untuk kegiatan dan pelayanan warga</p><h2>Selamat Datang</h2><small>Masuk dengan akun warga atau pengurus.</small></div><div class="card"><div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username"></div>${pinField('pin','PIN','Masukkan PIN','current-password','Ketuk <b>Lihat</b> jika ingin memastikan PIN yang diketik.')}<button class="btn full" onclick="login()">Masuk</button><button class="btn light full" style="margin-top:9px" onclick="pageRegister()">Daftar akun warga</button><button class="btn green full" style="margin-top:9px" onclick="shareAppViaWa()">📲 Bagikan Link Aplikasi via WA</button><p class="small">Pendaftaran baru harus diverifikasi pengurus RT sebelum akun dapat digunakan.</p></div><div class="small" style="text-align:center">${esc(CONFIG.APP_NAME)} · Powered By Ari GPM · v${esc(CONFIG.APP_VERSION)}</div></div>`;
+ setHtml('app',`<div class="login">${renderInstallBanner('login-banner')}<div class="hero"><div class="brand">🛡️ ${esc(CONFIG.APP_NAME)}</div><p class="sub">Satu aplikasi untuk kegiatan dan pelayanan warga</p><h2>Selamat Datang</h2><small>Masuk dengan akun warga atau pengurus.</small></div><div class="card"><div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username"></div>${pinField('pin','PIN','Masukkan PIN','current-password','Ketuk <b>Lihat</b> jika ingin memastikan PIN yang diketik.')}<button class="btn full" onclick="login()">Masuk</button><button class="btn light full" style="margin-top:9px" onclick="pageRegister()">Daftar akun warga</button><button class="btn green full" style="margin-top:9px" onclick="shareAppViaWa()">📲 Bagikan Link Aplikasi via WA</button><p class="small">Pendaftaran baru harus diverifikasi pengurus RT sebelum akun dapat digunakan.</p></div><div class="small" style="text-align:center">${esc(CONFIG.APP_NAME)} · Powered By Ari GPM · v${esc(CONFIG.APP_VERSION)}</div></div>`);
 }
 
 async function login(){
  try{
-  const j=await api('login',{username:$('username').value,pin:$('pin').value});
+  const j=await api('login',{username:$('username')?.value||'',pin:$('pin')?.value||''});
   state.token=j.token;state.user=j.user;
   localStorage.setItem('gpm_token',state.token);
   localStorage.setItem('gpm_user',JSON.stringify(state.user));
@@ -289,25 +300,26 @@ async function login(){
 }
 
 function pageRegister(){
- state.page='register';$('bottom').classList.add('hidden');
- $('app').innerHTML=`<div class="login"><button class="back" onclick="state.page='';renderLogin()">‹ Kembali ke masuk</button><div class="hero"><div class="brand">🛡️ Pendaftaran Warga</div><p class="sub">Isi data sesuai identitas dan nomor rumah. Pengurus RT akan memeriksa pendaftaran.</p></div><div class="card"><div class="field"><label>Nama lengkap</label><input id="regname" autocomplete="name"></div><div class="field"><label>Nomor rumah</label><input id="reghouse" placeholder="Contoh: A-12"></div><div class="field"><label>Alamat</label><input id="regaddress"></div><div class="field"><label>Nomor HP aktif</label><input id="regphone" inputmode="tel"></div><div class="field"><label>Username</label><input id="reguser" autocomplete="username" placeholder="misal: budi_rt"></div>${pinField('regpin','Buat PIN','Ketik PIN pilihan Anda','new-password','Bisa huruf atau kombinasi. Klik <b>Lihat</b> untuk cek ulang sebelum kirim.')}${pinSetupNotice()}<button class="btn green full" style="margin-top:10px" onclick="submitRegistration()">Kirim pendaftaran</button></div></div>`;
+ state.page='register';
+ if($('bottom'))$('bottom').classList.add('hidden');
+ setHtml('app',`<div class="login"><button class="back" onclick="state.page='';renderLogin()">‹ Kembali ke masuk</button><div class="hero"><div class="brand">🛡️ Pendaftaran Warga</div><p class="sub">Isi data sesuai identitas dan nomor rumah. Pengurus RT akan memeriksa pendaftaran.</p></div><div class="card"><div class="field"><label>Nama lengkap</label><input id="regname" autocomplete="name"></div><div class="field"><label>Nomor rumah</label><input id="reghouse" placeholder="Contoh: A-12"></div><div class="field"><label>Alamat</label><input id="regaddress"></div><div class="field"><label>Nomor HP aktif</label><input id="regphone" inputmode="tel"></div><div class="field"><label>Username</label><input id="reguser" autocomplete="username" placeholder="misal: budi_rt"></div>${pinField('regpin','Buat PIN','Ketik PIN pilihan Anda','new-password','Bisa huruf atau kombinasi. Klik <b>Lihat</b> untuk cek ulang sebelum kirim.')}${pinSetupNotice()}<button class="btn green full" style="margin-top:10px" onclick="submitRegistration()">Kirim pendaftaran</button></div></div>`);
 }
 
 async function submitRegistration(){
  try{
-  const j=await api('register',{name:$('regname').value,house_no:$('reghouse').value,address:$('regaddress').value,phone:$('regphone').value,username:$('reguser').value,pin:$('regpin').value});
+  const j=await api('register',{name:$('regname')?.value||'',house_no:$('reghouse')?.value||'',address:$('regaddress')?.value||'',phone:$('regphone')?.value||'',username:$('reguser')?.value||'',pin:$('regpin')?.value||''});
   notify(j.message||'Pendaftaran terkirim.','ok');
   state.page='';renderLogin();
  }catch(e){notify(e.message,'err')}
 }
 
 async function refresh(silent=false){
- if(state.data && !silent) render();
+ if(state.data && !silent && !state.page) render();
  try{
   const fresh=await api('bootstrap');
   state.data=fresh;
   saveCache();
-  if(!silent) render();
+  if(!silent && !state.page) render();
   flushSyncQueue();
  }catch(e){
   if(!state.data){notify(e.message,'err');logout();}
@@ -329,34 +341,48 @@ async function logout(){
 
 function header(){
  const qCount=(state.queue||[]).length;
- return `<header class="top"><div class="topline"><div><div class="brand">${esc(CONFIG.APP_NAME)}</div><div class="sub">Powered By Ari GPM · v${esc(CONFIG.APP_VERSION)}</div></div><span>${qCount?'⏳ '+qCount:'🔒'}</span></div><div class="userline">Halo, <b>${esc(state.user.name)}</b><br><span class="sub">${esc(state.user.role)}</span></div></header>`;
+ return `<header class="top"><div class="topline"><div><div class="brand">${esc(CONFIG.APP_NAME)}</div><div class="sub">Powered By Ari GPM · v${esc(CONFIG.APP_VERSION)}</div></div><span>${qCount?'⏳ '+qCount:'🔒'}</span></div><div class="userline">Halo, <b>${esc(state.user?.name||'')}</b><br><span class="sub">${esc(state.user?.role||'')}</span></div></header>`;
 }
 
 function renderHome(){
  const d=state.data||{};
  const qCount=(state.queue||[]).length;
- $('app').innerHTML=header()+`<main class="wrap">${renderInstallBanner()}<div class="sectionhead"><h3>Menu Utama</h3><span class="pill ${qCount?'warn':''}">${qCount?'Antrean Latar ('+qCount+')':'Siap Cepat'}</span></div><div class="grid">
+ const unread=Number(d.unreadNotifications||0);
+ const recentNotifs=(d.notifications||[]).slice(0,3);
+ const recentRonda=(d.ronda||[]).slice(0,2);
+ const recentWork=(d.workEvents||[]).slice(0,2);
+ setHtml('app',header()+`<main class="wrap">${renderInstallBanner()}<div class="sectionhead"><h3>Menu Utama</h3><span class="pill ${qCount?'warn':''}">${qCount?'Antrean Latar ('+qCount+')':'Siap Cepat'}</span></div><div class="grid">
 ${['master_admin','ketua_rt','bendahara','pengurus_jimpitan'].includes(state.user.role)?'<button class="tile" onclick="go(\'jimpitan\')"><span class="ico">💰</span><b>Jimpitan</b><small>Catat setoran warga</small></button>':'<button class="tile" onclick="go(\'riwayatJimpitan\')"><span class="ico">💰</span><b>Riwayat Jimpitan</b><small>Lihat setoran keluarga</small></button>'}
 <button class="tile" onclick="go('ronda')"><span class="ico">🛡️</span><b>Siskamling</b><small>Regu, jadwal dan patroli</small></button>
 <button class="tile" onclick="go('kerja')"><span class="ico">🧹</span><b>Kerja Bakti</b><small>Agenda dan absensi</small></button>
 <button class="tile" onclick="go('warga')"><span class="ico">👨‍👩‍👧</span><b>Data Warga</b><small>Identitas dan QR</small></button>
 <button class="tile" onclick="go('laporan')"><span class="ico">📊</span><b>Laporan</b><small>Rekap dan transparansi</small></button>
 <button class="tile" onclick="go('pengumuman')"><span class="ico">📢</span><b>Pengumuman</b><small>Informasi lingkungan</small></button>
-<button class="tile" onclick="go('notifikasi')"><span class="ico">🔔</span><b>Notifikasi ${Number(d.unreadNotifications||0)?'('+Number(d.unreadNotifications||0)+')':''}</b><small>Pengumuman & pengingat pribadi</small></button>
+<button class="tile" onclick="go('notifikasi')"><span class="ico">🔔</span><b>Notifikasi ${unread?'('+unread+')':''}</b><small>Info kegiatan & pengingat</small></button>
 ${isAdmin()?'<button class="tile" onclick="go(\'registrasi\')"><span class="ico">🪪</span><b>Verifikasi Akun</b><small>Persetujuan pendaftaran warga</small></button>':''}
 ${['master_admin','ketua_rt'].includes(state.user.role)?'<button class="tile" onclick="go(\'kelolaUser\')"><span class="ico">👤</span><b>Akun Pengurus</b><small>Buat akun & role</small></button>':''}
 ${['master_admin','ketua_rt','sekretaris'].includes(state.user.role)?'<button class="tile" onclick="go(\'audit\')"><span class="ico">🧾</span><b>Audit Aktivitas</b><small>Riwayat tindakan pengurus</small></button>':''}
-</div><div class="card"><b>Bagikan Aplikasi ke Warga</b><div class="small" style="margin:4px 0 10px">Kirim tautan aplikasi via WhatsApp agar warga mudah membuka dan menginstal di HP.</div><button class="btn green full" onclick="shareAppViaWa()">📲 Bagikan Link Download / Instal via WA</button></div><div class="sectionhead"><h3>Pengumuman terbaru</h3></div><div class="card">${(d.announcements||[]).slice(0,4).map(a=>`<div class="listitem"><b>${esc(a.title)}</b><div class="small">${esc(a.body)}</div></div>`).join('')||'<div class="empty">Belum ada pengumuman.</div>'}</div><div class="notice">Mode latar aktif: input tersimpan cepat di perangkat dan otomatis disinkronkan ke server saat koneksi tersedia.</div></main>`;
+</div>
+<div class="sectionhead"><h3>Info Kegiatan & Notifikasi Terbaru</h3><button class="btn light" onclick="go('notifikasi')">Semua</button></div>
+<div class="card">
+${recentNotifs.map(n=>`<div class="listitem"><span class="pill info">${esc(n.type||'KEGIATAN')}</span> <b>${esc(n.title)}</b><div class="small">${esc(n.message)}</div><div class="small">${esc(n.created_at||'')}</div></div>`).join('')}
+${recentRonda.map(r=>`<div class="listitem"><span class="pill">SISKAMLING</span> <b>${esc(r.date)} · ${esc(r.start_time)}-${esc(r.end_time)}</b><div class="small">Regu: ${esc((d.teams||[]).find(t=>t.team_id===r.team_id)?.team_name||r.team_id)}</div></div>`).join('')}
+${recentWork.map(w=>`<div class="listitem"><span class="pill warn">KERJA BAKTI</span> <b>${esc(w.title)}</b><div class="small">${esc(w.date)} · ${esc(w.start_time)} · ${esc(w.location||'-')}</div></div>`).join('')}
+${(!recentNotifs.length && !recentRonda.length && !recentWork.length)?'<div class="empty">Belum ada aktivitas atau notifikasi terbaru.</div>':''}
+</div>
+<div class="card"><b>Bagikan Aplikasi ke Warga</b><div class="small" style="margin:4px 0 10px">Kirim tautan aplikasi via WhatsApp agar warga mudah membuka dan menginstal di HP.</div><button class="btn green full" onclick="shareAppViaWa()">📲 Bagikan Link Download / Instal via WA</button></div>
+<div class="sectionhead"><h3>Pengumuman terbaru</h3></div><div class="card">${(d.announcements||[]).slice(0,4).map(a=>`<div class="listitem"><b>${esc(a.title)}</b><div class="small">${esc(a.body)}</div></div>`).join('')||'<div class="empty">Belum ada pengumuman.</div>'}</div>
+<div class="notice">Mode latar aktif: input tersimpan cepat di perangkat dan otomatis disinkronkan ke server saat koneksi tersedia.</div></main>`);
 }
 
 function go(page){state.page=page;render()}
 function back(){state.page='';render()}
-function shell(title,body){$('app').innerHTML=header()+`<main class="wrap">${renderInstallBanner()}<button class="back" onclick="back()">‹ Kembali</button><div class="title">${title}</div>${body}</main>`}
-function isAdmin(){return ['master_admin','ketua_rt','sekretaris'].includes(state.user.role)}
+function shell(title,body){setHtml('app',header()+`<main class="wrap">${renderInstallBanner()}<button class="back" onclick="back()">‹ Kembali</button><div class="title">${title}</div>${body}</main>`)}
+function isAdmin(){return ['master_admin','ketua_rt','sekretaris'].includes(state.user?.role)}
 
 function renderActivity(){
  const d=state.data||{};
- $('app').innerHTML=header()+`<main class="wrap">${renderInstallBanner()}<div class="title">Kegiatan Warga</div><div class="card"><h3>Jadwal Siskamling</h3>${(d.ronda||[]).slice(0,8).map(x=>`<div class="listitem"><b>${esc(x.date)} · ${esc(x.start_time)}-${esc(x.end_time)}</b><div class="small">Regu: ${esc((d.teams||[]).find(t=>t.team_id===x.team_id)?.team_name||x.team_id)}</div><button class="btn light" onclick="go('absenRonda')">Absensi</button></div>`).join('')||'<div class="empty">Belum ada jadwal ronda.</div>'}</div><div class="card"><h3>Kerja Bakti</h3>${(d.workEvents||[]).slice(0,8).map(x=>`<div class="listitem"><b>${esc(x.title)}</b><div class="small">${esc(x.date)} · ${esc(x.start_time)} · ${esc(x.location)}</div><button class="btn light" onclick="selectWork('${esc(x.event_id)}')">Absensi / Detail</button></div>`).join('')||'<div class="empty">Belum ada agenda kerja bakti.</div>'}</div></main>`;
+ setHtml('app',header()+`<main class="wrap">${renderInstallBanner()}<div class="title">Kegiatan Warga</div><div class="card"><h3>Jadwal Siskamling</h3>${(d.ronda||[]).slice(0,8).map(x=>`<div class="listitem"><b>${esc(x.date)} · ${esc(x.start_time)}-${esc(x.end_time)}</b><div class="small">Regu: ${esc((d.teams||[]).find(t=>t.team_id===x.team_id)?.team_name||x.team_id)}</div><button class="btn light" onclick="go('absenRonda')">Absensi</button></div>`).join('')||'<div class="empty">Belum ada jadwal ronda.</div>'}</div><div class="card"><h3>Kerja Bakti</h3>${(d.workEvents||[]).slice(0,8).map(x=>`<div class="listitem"><b>${esc(x.title)}</b><div class="small">${esc(x.date)} · ${esc(x.start_time)} · ${esc(x.location)}</div><button class="btn light" onclick="selectWork('${esc(x.event_id)}')">Absensi / Detail</button></div>`).join('')||'<div class="empty">Belum ada agenda kerja bakti.</div>'}</div></main>`);
 }
 
 function renderScan(){
@@ -374,7 +400,7 @@ function changePinForm(){
 }
 
 async function changePin(){
- try{await api('changePin',{old_pin:$('oldpin').value,new_pin:$('newpin').value});notify('PIN berhasil diperbarui.','ok');back();}
+ try{await api('changePin',{old_pin:$('oldpin')?.value||'',new_pin:$('newpin')?.value||''});notify('PIN berhasil diperbarui.','ok');back();}
  catch(e){notify(e.message,'err')}
 }
 
@@ -414,7 +440,7 @@ function pageKelolaUser(){
 
 async function saveNewUser(){
  try{
-  const j=await api('createUser',{name:$('uname').value,username:$('uusername').value,pin:$('upin').value,role:$('urole').value,resident_id:$('uresident').value});
+  const j=await api('createUser',{name:$('uname')?.value||'',username:$('uusername')?.value||'',pin:$('upin')?.value||'',role:$('urole')?.value||'warga',resident_id:$('uresident')?.value||''});
   notify('Akun berhasil dibuat (ID: '+j.user_id+').','ok');await refresh();back();
  }catch(e){notify(e.message,'err')}
 }
@@ -424,7 +450,7 @@ function pageRegistrasi(){shell('Verifikasi Pendaftaran',`<div class="card"><but
 async function loadRegistrations(){
  try{
   const j=await api('listRegistrations');const residents=state.data?.residents||[];
-  $('reglist').innerHTML=j.registrations.map(r=>`<div class="listitem"><b>${esc(r.name)}</b><div class="small">Rumah ${esc(r.house_no)} · ${esc(r.phone)} · Username: ${esc(r.username)}</div><div class="field"><label>Hubungkan ke data warga (opsional)</label><select id="match_${esc(r.registration_id)}"><option value="">Buat data warga baru</option>${residents.map(w=>`<option value="${esc(w.resident_id)}">${esc(w.name)} · Rumah ${esc(w.house_no)}</option>`).join('')}</select></div><div class="actions"><button class="btn green" onclick="reviewReg('${esc(r.registration_id)}','APPROVE')">Setujui</button><button class="btn red" onclick="reviewReg('${esc(r.registration_id)}','REJECT')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pendaftaran menunggu.</div>';
+  setHtml('reglist',j.registrations.map(r=>`<div class="listitem"><b>${esc(r.name)}</b><div class="small">Rumah ${esc(r.house_no)} · ${esc(r.phone)} · Username: ${esc(r.username)}</div><div class="field"><label>Hubungkan ke data warga (opsional)</label><select id="match_${esc(r.registration_id)}"><option value="">Buat data warga baru</option>${residents.map(w=>`<option value="${esc(w.resident_id)}">${esc(w.name)} · Rumah ${esc(w.house_no)}</option>`).join('')}</select></div><div class="actions"><button class="btn green" onclick="reviewReg('${esc(r.registration_id)}','APPROVE')">Setujui</button><button class="btn red" onclick="reviewReg('${esc(r.registration_id)}','REJECT')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pendaftaran menunggu.</div>');
  }catch(e){notify(e.message,'err')}
 }
 
@@ -484,6 +510,16 @@ function saveJimpitan(){
     method,
     status
   });
+  state.data.notifications=state.data.notifications||[];
+  state.data.notifications.unshift({
+    notification_id:job.id+'-N',
+    type:'JIMPITAN',
+    title:'Setoran Jimpitan '+money(amount)+' ('+method+')',
+    message:'Keluarga '+family_id+' tercatat pada antrean latar.',
+    created_at:'Baru saja',
+    read_at:''
+  });
+  state.data.unreadNotifications=Number(state.data.unreadNotifications||0)+1;
  });
  notify('Setoran tersimpan cepat & diproses di latar.','ok');
  go('jimpitan');
@@ -582,15 +618,18 @@ function pageBuatCheckpoint(){
 }
 
 async function fillCheckpointGps(){
- try{const pos=await getLocation();$('cplat').value=pos.lat;$('cplng').value=pos.lng;notify('Koordinat GPS terisi (akurasi ±'+Math.round(pos.accuracy)+'m).','ok');}
+ try{const pos=await getLocation();if($('cplat'))$('cplat').value=pos.lat;if($('cplng'))$('cplng').value=pos.lng;notify('Koordinat GPS terisi (akurasi ±'+Math.round(pos.accuracy)+'m).','ok');}
  catch(e){notify(e.message,'err')}
 }
 
 async function saveCheckpoint(){
  try{
-  const j=await api('createCheckpoint',{name:$('cpname').value,address:$('cpaddr').value,lat:$('cplat').value,lng:$('cplng').value});
-  const box=$('cpresult');box.classList.remove('hidden');
-  box.innerHTML=`<div class="small">Checkpoint tersimpan. Salin token QR di bawah untuk dicetak menjadi stiker/papan titik patroli:</div><div style="margin:8px 0;word-break:break-all"><b>${esc(j.qr_token)}</b></div><button class="btn light full" onclick="copyText('${esc(j.qr_token)}')">Salin Token QR</button>`;
+  const j=await api('createCheckpoint',{name:$('cpname')?.value||'',address:$('cpaddr')?.value||'',lat:$('cplat')?.value||'',lng:$('cplng')?.value||''});
+  const box=$('cpresult');
+  if(box){
+   box.classList.remove('hidden');
+   box.innerHTML=`<div class="small">Checkpoint tersimpan. Salin token QR di bawah untuk dicetak menjadi stiker/papan titik patroli:</div><div style="margin:8px 0;word-break:break-all"><b>${esc(j.qr_token)}</b></div><button class="btn light full" onclick="copyText('${esc(j.qr_token)}')">Salin Token QR</button>`;
+  }
   notify('Checkpoint berhasil disimpan.','ok');
  }catch(e){notify(e.message,'err')}
 }
@@ -624,8 +663,8 @@ function syncLeaderOptions(preferred=''){
 
 async function saveTeam(){
  try{
-  const id=$('teamedit').value, member_ids=Array.from(document.querySelectorAll('.membercheck:checked')).map(o=>o.value);
-  await api(id?'updateTeam':'createTeam',{team_id:id,team_name:$('teamname').value,leader_id:$('leader').value,member_ids});
+  const id=$('teamedit')?.value||'', member_ids=Array.from(document.querySelectorAll('.membercheck:checked')).map(o=>o.value);
+  await api(id?'updateTeam':'createTeam',{team_id:id,team_name:$('teamname')?.value||'',leader_id:$('leader')?.value||'',member_ids});
   notify(id?'Anggota regu diperbarui.':'Regu dan anggotanya berhasil dibuat.','ok');await refresh();go('ronda');
  }catch(e){notify(e.message,'err')}
 }
@@ -636,7 +675,7 @@ function pageBuatRonda(){
 }
 
 async function saveRonda(){
- try{await api('createRonda',{team_id:$('teamid').value,date:$('rdate').value,start_time:$('rstart').value,end_time:$('rend').value});notify('Jadwal tersimpan.','ok');await refresh();go('ronda');}
+ try{await api('createRonda',{team_id:$('teamid')?.value||'',date:$('rdate')?.value||'',start_time:$('rstart')?.value||'',end_time:$('rend')?.value||''});notify('Jadwal tersimpan & notifikasi kegiatan dikirim.','ok');await refresh();go('ronda');}
  catch(e){notify(e.message,'err')}
 }
 
@@ -683,20 +722,20 @@ async function loadWorkReport(){
     ${canPayFine?`<div class="finebox"><div class="small"><b>Catat Pembayaran Denda</b></div><div class="row"><input id="pay_amt_${idx}" type="number" min="1" max="${rem}" placeholder="Nominal bayar"><select id="pay_mth_${idx}"><option value="TUNAI">TUNAI</option><option value="QRIS">QRIS</option></select></div><button class="btn green full" style="margin-top:8px" onclick="submitFinePayment('${esc(r.fine_id)}',${idx})">Catat Pembayaran</button></div>`:''}
    </div>`;
   }).join('')+'</div>';
-  $('workreport').innerHTML=html;
+  setHtml('workreport',html);
  }catch(e){notify(e.message,'err')}
 }
 
 async function submitWorkFine(residentId,idx){
  try{
-  await api('approveFine',{event_id:state.selectedEvent,resident_id:residentId,amount:Number($('fine_amt_'+idx).value),reason:$('fine_rsn_'+idx).value||'Tidak hadir tanpa keterangan'});
+  await api('approveFine',{event_id:state.selectedEvent,resident_id:residentId,amount:Number($('fine_amt_'+idx)?.value||0),reason:$('fine_rsn_'+idx)?.value||'Tidak hadir tanpa keterangan'});
   notify('Denda berhasil diterbitkan.','ok');await loadWorkReport();
  }catch(e){notify(e.message,'err')}
 }
 
 async function submitFinePayment(fineId,idx){
  try{
-  await api('payFine',{fine_id:fineId,amount:Number($('pay_amt_'+idx).value),method:$('pay_mth_'+idx).value});
+  await api('payFine',{fine_id:fineId,amount:Number($('pay_amt_'+idx)?.value||0),method:$('pay_mth_'+idx)?.value||'TUNAI'});
   notify('Pembayaran denda tercatat ke Kas RT.','ok');await loadWorkReport();
  }catch(e){notify(e.message,'err')}
 }
@@ -707,7 +746,7 @@ function pageVerifikasiIzin(){shell('Verifikasi Izin & Sakit',`<div class="card"
 async function loadPendingPermits(){
  try{
   const j=await api('listPendingPermits');
-  $('permitlist').innerHTML=j.permits.map(p=>`<div class="listitem"><b>${esc(p.resident_name)} · Rumah ${esc(p.house_no)}</b><div class="small">${esc(p.event_title)} · ${esc(p.event_date)}</div><p>${esc(p.reason)}</p>${p.evidence_file_id?`<div class="small">Bukti: ${esc(p.evidence_file_id)}</div>`:''}<div class="actions"><button class="btn green" onclick="reviewPermit('${esc(p.permit_id)}','APPROVED')">Setujui</button><button class="btn red" onclick="reviewPermit('${esc(p.permit_id)}','REJECT')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pengajuan yang menunggu verifikasi.</div>';
+  setHtml('permitlist',j.permits.map(p=>`<div class="listitem"><b>${esc(p.resident_name)} · Rumah ${esc(p.house_no)}</b><div class="small">${esc(p.event_title)} · ${esc(p.event_date)}</div><p>${esc(p.reason)}</p>${p.evidence_file_id?`<div class="small">Bukti: ${esc(p.evidence_file_id)}</div>`:''}<div class="actions"><button class="btn green" onclick="reviewPermit('${esc(p.permit_id)}','APPROVED')">Setujui</button><button class="btn red" onclick="reviewPermit('${esc(p.permit_id)}','REJECT')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pengajuan yang menunggu verifikasi.</div>');
  }catch(e){notify(e.message,'err')}
 }
 
@@ -721,7 +760,7 @@ function pageBuatKerja(){
 }
 
 async function saveWork(){
- try{await api('createWorkEvent',{title:$('ktitle').value,date:$('kdate').value,start_time:$('kstart').value,end_time:$('kend').value,location:$('klocation').value,description:$('kdesc').value,fine_amount:$('kfine').value});notify('Kegiatan dibuat.','ok');await refresh();go('kerja');}
+ try{await api('createWorkEvent',{title:$('ktitle')?.value||'',date:$('kdate')?.value||'',start_time:$('kstart')?.value||'',end_time:$('kend')?.value||'',location:$('klocation')?.value||'',description:$('kdesc')?.value||'',fine_amount:$('kfine')?.value||0});notify('Kegiatan dibuat & notifikasi kegiatan dikirim.','ok');await refresh();go('kerja');}
  catch(e){notify(e.message,'err')}
 }
 
@@ -740,14 +779,14 @@ async function getLocation(){
 async function submitAttendance(kind){
  try{
   const pos=await getLocation();
-  const data=kind==='ronda'?{schedule_id:$('rondasel').value,type:$('rondatype').value,qr_token:$('cptoken').value}:{event_id:$('worksel').value,type:$('worktype').value};
+  const data=kind==='ronda'?{schedule_id:$('rondasel')?.value||'',type:$('rondatype')?.value||'START',qr_token:$('cptoken')?.value||''}:{event_id:$('worksel')?.value||'',type:$('worktype')?.value||'START'};
   const j=await api(kind==='ronda'?'attendanceRonda':'attendanceWork',{...data,...pos,resident_id:state.user.resident_id});
   notify('Absensi tercatat pada '+j.server_time,'ok');await refresh();
  }catch(e){notify(e.message,'err')}
 }
 
 async function submitPermit(){
- try{await api('submitPermit',{event_id:$('worksel').value,reason:$('permitreason').value,evidence_file_id:$('permitfile').value});notify('Pengajuan izin dikirim untuk verifikasi.','ok');}
+ try{await api('submitPermit',{event_id:$('worksel')?.value||'',reason:$('permitreason')?.value||'',evidence_file_id:$('permitfile')?.value||''});notify('Pengajuan izin dikirim & notifikasi tercatat.','ok');}
  catch(e){notify(e.message,'err')}
 }
 
@@ -761,7 +800,7 @@ function pageLaporan(){
 }
 
 async function loadReport(){
- try{const j=await api('report');const s=j.summary;$('reportdata').innerHTML=`<table class="table">${Object.entries(s).map(([k,v])=>`<tr><td>${esc(k.replaceAll('_',' '))}</td><td><b>${typeof v==='number'&&(k.includes('kas')||k.includes('jimpitan'))?money(v):esc(v)}</b></td></tr>`).join('')}</table>`;}
+ try{const j=await api('report');const s=j.summary;setHtml('reportdata',`<table class="table">${Object.entries(s).map(([k,v])=>`<tr><td>${esc(k.replaceAll('_',' '))}</td><td><b>${typeof v==='number'&&(k.includes('kas')||k.includes('jimpitan'))?money(v):esc(v)}</b></td></tr>`).join('')}</table>`);}
  catch(e){notify(e.message,'err')}
 }
 
@@ -770,7 +809,7 @@ async function loadFinance(){
   const month=$('cashmonth')?.value||'';
   const j=await api('financeReport',{month});const s=j.summary;state.financeReport=j;
   const rows=j.entries.map(x=>`<tr><td>${esc(x.created_at)}</td><td><span class="pill ${x.type==='OUT'?'warn':''}">${x.type==='IN'?'MASUK':'KELUAR'}</span><div class="small">${esc(x.category)}</div></td><td>${esc(x.description)}</td><td><b>${money(x.amount)}</b></td></tr>`).join('');
-  $('financedata').innerHTML=`<div class="actions no-print"><button class="btn light" onclick="printReport()">Cetak / Simpan PDF</button><button class="btn light" onclick="exportFinanceCsv()">Unduh CSV</button></div><div class="grid"><div class="card"><div class="small">Kas masuk</div><div class="metric">${money(s.kas_masuk)}</div></div><div class="card"><div class="small">Kas keluar</div><div class="metric">${money(s.kas_keluar)}</div></div><div class="card"><div class="small">Saldo periode</div><div class="metric">${money(s.saldo)}</div></div></div><div class="small">${s.jumlah_transaksi} transaksi · ${esc(j.month)}</div><div style="overflow-x:auto"><table class="table"><thead><tr><th>Waktu</th><th>Jenis</th><th>Uraian</th><th>Nominal</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Belum ada transaksi.</td></tr>'}</tbody></table></div>${j.limited?'<p class="small">Ditampilkan maksimal 300 transaksi terbaru untuk periode ini.</p>':''}`;
+  setHtml('financedata',`<div class="actions no-print"><button class="btn light" onclick="printReport()">Cetak / Simpan PDF</button><button class="btn light" onclick="exportFinanceCsv()">Unduh CSV</button></div><div class="grid"><div class="card"><div class="small">Kas masuk</div><div class="metric">${money(s.kas_masuk)}</div></div><div class="card"><div class="small">Kas keluar</div><div class="metric">${money(s.kas_keluar)}</div></div><div class="card"><div class="small">Saldo periode</div><div class="metric">${money(s.saldo)}</div></div></div><div class="small">${s.jumlah_transaksi} transaksi · ${esc(j.month)}</div><div style="overflow-x:auto"><table class="table"><thead><tr><th>Waktu</th><th>Jenis</th><th>Uraian</th><th>Nominal</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Belum ada transaksi.</td></tr>'}</tbody></table></div>${j.limited?'<p class="small">Ditampilkan maksimal 300 transaksi terbaru untuk periode ini.</p>':''}`);
  }catch(e){notify(e.message,'err')}
 }
 
@@ -781,7 +820,6 @@ function saveExpense(){
  if(!amount||amount<=0){notify('Masukkan nominal pengeluaran yang benar.','err');return;}
  enqueueBackgroundAction('addExpense',{amount,category,description},()=>{
   state.data=state.data||{};
-  state.data.ownJimpitan=state.data.ownJimpitan||[];
  });
  if($('examount'))$('examount').value='';
  if($('exdescription'))$('exdescription').value='';
@@ -805,7 +843,7 @@ function exportFinanceCsv(){
 async function downloadDatabaseBackup(){
  const status=$('backupstatus');
  try{
-  status.textContent='Menyiapkan backup dari database...';
+  if(status) status.textContent='Menyiapkan backup dari database...';
   const result=await api('createDatabaseBackup');const payload=result.backup;
   if(!payload)throw new Error('Server tidak mengirim data backup.');
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
@@ -813,38 +851,38 @@ async function downloadDatabaseBackup(){
   a.href=url;a.download='GPM-SMART-RT-BACKUP-'+String(payload.createdAt||'').replace(/[:T]/g,'-')+'.json';
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
-  status.textContent='Backup berhasil dibuat. Simpan file di tempat privat dan aman.';
+  if(status) status.textContent='Backup berhasil dibuat. Simpan file di tempat privat dan aman.';
   notify('Backup database berhasil diunduh.','ok');
- }catch(e){status.textContent='Backup gagal: '+e.message;notify(e.message,'err');}
+ }catch(e){if(status) status.textContent='Backup gagal: '+e.message;notify(e.message,'err');}
 }
 
 async function previewDatabaseBackup(input){
- state.restoreBackup=null;const preview=$('restorepreview'),button=$('restorebtn');button.disabled=true;
- const file=input.files&&input.files[0];if(!file){preview.textContent='Belum ada file dipilih.';return;}
- if(file.size>3500000){preview.textContent='File lebih dari 3,5 MB. Tidak dapat diproses oleh aplikasi.';return;}
+ state.restoreBackup=null;const preview=$('restorepreview'),button=$('restorebtn');if(button)button.disabled=true;
+ const file=input.files&&input.files[0];if(!file){if(preview)preview.textContent='Belum ada file dipilih.';return;}
+ if(file.size>3500000){if(preview)preview.textContent='File lebih dari 3,5 MB. Tidak dapat diproses oleh aplikasi.';return;}
  try{
   const raw=await file.text(),backup=JSON.parse(raw);
   if(!backup||backup.format!=='GPM_SMART_RT_BACKUP'||!backup.sheets)throw new Error('File bukan backup GPM SMART RT yang dikenali.');
   const names=Object.keys(backup.sheets);
   const total=names.reduce((n,k)=>n+(Array.isArray(backup.sheets[k]?.rows)?backup.sheets[k].rows.length:0),0);
   state.restoreBackup=backup;
-  preview.textContent='File valid secara awal · Versi aplikasi '+String(backup.appVersion||'?')+' · Dibuat '+String(backup.createdAt||'?')+' · '+names.length+' sheet · '+total+' baris. Struktur lengkap akan diverifikasi server.';
-  button.disabled=false;
- }catch(e){preview.textContent='File tidak dapat dibaca: '+e.message;}
+  if(preview)preview.textContent='File valid secara awal · Versi aplikasi '+String(backup.appVersion||'?')+' · Dibuat '+String(backup.createdAt||'?')+' · '+names.length+' sheet · '+total+' baris. Struktur lengkap akan diverifikasi server.';
+  if(button)button.disabled=false;
+ }catch(e){if(preview)preview.textContent='File tidak dapat dibaca: '+e.message;}
 }
 
 async function restoreDatabaseBackup(){
  const status=$('restorestatus'),button=$('restorebtn');
- if(!state.restoreBackup){status.textContent='Pilih file backup terlebih dahulu.';return;}
- if(($('restoreconfirm').value||'').trim()!=='PULIHKAN DATABASE'){status.textContent='Ketik PULIHKAN DATABASE dengan tepat.';return;}
- button.disabled=true;status.textContent='Memvalidasi backup dan membuat database baru. Jangan tutup aplikasi...';
+ if(!state.restoreBackup){if(status)status.textContent='Pilih file backup terlebih dahulu.';return;}
+ if(($('restoreconfirm')?.value||'').trim()!=='PULIHKAN DATABASE'){if(status)status.textContent='Ketik PULIHKAN DATABASE dengan tepat.';return;}
+ if(button)button.disabled=true;if(status)status.textContent='Memvalidasi backup dan membuat database baru. Jangan tutup aplikasi...';
  try{
   const result=await api('restoreDatabaseBackup',{backup:state.restoreBackup,confirmText:'PULIHKAN DATABASE'});
   state.restoreBackup=null;
-  status.innerHTML='Pemulihan berhasil. Database aktif telah dialihkan. <a href="'+esc(result.spreadsheetUrl)+'" target="_blank" rel="noopener">Buka database baru</a>. Muat ulang aplikasi dan login kembali untuk memastikan semua data terbaca.';
-  $('restoreconfirm').value='';$('backupfile').value='';
+  if(status)status.innerHTML='Pemulihan berhasil. Database aktif telah dialihkan. <a href="'+esc(result.spreadsheetUrl)+'" target="_blank" rel="noopener">Buka database baru</a>. Muat ulang aplikasi dan login kembali untuk memastikan semua data terbaca.';
+  if($('restoreconfirm'))$('restoreconfirm').value='';if($('backupfile'))$('backupfile').value='';
   notify('Database baru berhasil dipulihkan.','ok');
- }catch(e){status.textContent='Pemulihan gagal; database aktif lama tidak diubah. '+e.message;button.disabled=false;notify(e.message,'err');}
+ }catch(e){if(status)status.textContent='Pemulihan gagal; database aktif lama tidak diubah. '+e.message;if(button)button.disabled=false;notify(e.message,'err');}
 }
 
 function pageAudit(){
@@ -858,22 +896,22 @@ async function loadAudit(){
  try{
   const j=await api('auditLogs',{limit:100});
   const rows=j.logs.map(x=>`<div class="listitem"><div class="row"><b>${esc(x.action)}</b><span class="small" style="text-align:right">${esc(x.created_at)}</span></div><div>${esc(x.actor_name)} · ${esc(x.entity)} · ${esc(x.entity_id)}</div><div class="small">${esc(x.detail)}</div></div>`).join('');
-  $('auditlist').innerHTML=`<div class="small">Menampilkan ${j.logs.length} dari ${j.total} catatan</div>${rows||'<div class="empty">Belum ada catatan audit.</div>'}`;
+  setHtml('auditlist',`<div class="small">Menampilkan ${j.logs.length} dari ${j.total} catatan</div>${rows||'<div class="empty">Belum ada catatan audit.</div>'}`);
  }catch(e){notify(e.message,'err')}
 }
 
 function pageNotifikasi(){
  const items=state.data?.notifications||[];
  const canSend=['master_admin','ketua_rt','sekretaris','bendahara','pengurus_jimpitan','koordinator_keamanan','koordinator_kerjabakti'].includes(state.user.role);
- shell('Pusat Notifikasi',`${canSend?'<button class="btn green full" onclick="go(\'buatPengingat\')">+ Buat pengingat warga</button>':''}<div class="card"><div class="row"><b>Riwayat akun saya</b><button class="btn light" onclick="loadNotifications()">Muat terbaru</button></div><div id="notiflist">${notificationMarkup(items)}</div></div><div class="notice">Notifikasi tersimpan di database dan hanya dapat dibaca oleh akun penerima. WhatsApp dibagikan secara manual melalui tombol bagikan.</div>`);
+ shell('Pusat Notifikasi & Info Kegiatan',`${canSend?'<button class="btn green full" onclick="go(\'buatPengingat\')">+ Buat pengingat warga</button>':''}<div class="card"><div class="row"><b>Semua notifikasi & info kegiatan</b><button class="btn light" onclick="loadNotifications()">Muat terbaru</button></div><div id="notiflist">${notificationMarkup(items)}</div></div><div class="notice">Notifikasi mencakup informasi kegiatan warga, jadwal ronda, kerja bakti, pengumuman, dan pengingat resmi.</div>`);
 }
 
 function notificationMarkup(items){
- return items.map(n=>`<div class="listitem"><div class="row"><b>${esc(n.title)}</b><span class="pill ${n.read_at?'':'warn'}">${n.read_at?'Dibaca':'Baru'}</span></div><div>${esc(n.message)}</div><div class="small">${esc(n.type)} · ${esc(n.created_at)}</div><div class="actions"><button class="btn light" onclick="readNotification('${esc(n.notification_id)}')">Tandai dibaca</button><button class="btn" data-title="${esc(n.title)}" data-message="${esc(n.message)}" onclick="shareNotification(this)">Bagikan WA</button></div></div>`).join('')||'<div class="empty">Belum ada notifikasi untuk akun ini.</div>';
+ return items.map(n=>`<div class="listitem"><div class="row"><b>${esc(n.title)}</b><span class="pill ${n.read_at?'':'warn'}">${n.read_at?'Dibaca':'Baru'}</span></div><div style="margin-top:4px"><span class="pill info">${esc(n.type||'KEGIATAN')}</span> ${esc(n.message)}</div><div class="small">${esc(n.created_at)}</div><div class="actions"><button class="btn light" onclick="readNotification('${esc(n.notification_id)}')">Tandai dibaca</button><button class="btn" data-title="${esc(n.title)}" data-message="${esc(n.message)}" onclick="shareNotification(this)">Bagikan WA</button></div></div>`).join('')||'<div class="empty">Belum ada notifikasi untuk akun ini.</div>';
 }
 
 async function loadNotifications(){
- try{const j=await api('listNotifications');state.data.notifications=j.notifications;state.data.unreadNotifications=j.unread;$('notiflist').innerHTML=notificationMarkup(j.notifications);notify('Notifikasi diperbarui.','ok');}
+ try{const j=await api('listNotifications');state.data=state.data||{};state.data.notifications=j.notifications;state.data.unreadNotifications=j.unread;saveCache();setHtml('notiflist',notificationMarkup(j.notifications));notify('Notifikasi diperbarui.','ok');}
  catch(e){notify(e.message,'err')}
 }
 
@@ -893,7 +931,7 @@ function pageBuatPengingat(){
 }
 
 async function sendReminder(){
- try{const j=await api('sendReminder',{type:$('remtype').value,title:$('remtitle').value,message:$('remmessage').value});notify('Notifikasi tersimpan untuk '+j.recipient_count+' akun aktif.','ok');await refresh();go('notifikasi');}
+ try{const j=await api('sendReminder',{type:$('remtype')?.value||'UMUM',title:$('remtitle')?.value||'',message:$('remmessage')?.value||''});notify('Notifikasi tersimpan untuk '+j.recipient_count+' akun aktif.','ok');await refresh();go('notifikasi');}
  catch(e){notify(e.message,'err')}
 }
 
@@ -905,7 +943,7 @@ function pagePengumuman(){
 function pageBuatPengumuman(){shell('Buat Pengumuman',`<div class="card"><div class="field"><label>Judul</label><input id="atitle"></div><div class="field"><label>Isi pengumuman</label><textarea id="abody"></textarea></div><button class="btn full" onclick="saveAnnouncement()">Terbitkan</button></div>`)}
 
 async function saveAnnouncement(){
- try{await api('addAnnouncement',{title:$('atitle').value,body:$('abody').value});notify('Pengumuman diterbitkan.','ok');await refresh();go('pengumuman');}
+ try{await api('addAnnouncement',{title:$('atitle')?.value||'',body:$('abody')?.value||''});notify('Pengumuman diterbitkan & notifikasi dikirim.','ok');await refresh();go('pengumuman');}
  catch(e){notify(e.message,'err')}
 }
 
