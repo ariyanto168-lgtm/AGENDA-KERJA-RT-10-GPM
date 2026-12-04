@@ -45,16 +45,17 @@
 <script>
 const CONFIG={
   API_URL:'https://script.google.com/macros/s/AKfycbxPUV9K4txVxYNj4c9HEqXj82CtvPz9z_TFuMaHf_7B_aA7RHgd9vu7_xa4qTvm-eyJdg/exec',
+  APP_URL:'',
   APP_NAME:'GPM SMART RT',
-  APP_VERSION:'1.8.2',
-  CACHE_KEY:'gpm_bootstrap_cache_v182',
-  QUEUE_KEY:'gpm_sync_queue_v182'
+  APP_VERSION:'1.8.3',
+  CACHE_KEY:'gpm_bootstrap_cache_v183',
+  QUEUE_KEY:'gpm_sync_queue_v183'
 };
 const state={
   token:localStorage.getItem('gpm_token')||'',
   user:JSON.parse(localStorage.getItem('gpm_user')||'null'),
-  data:(()=>{try{return JSON.parse(localStorage.getItem('gpm_bootstrap_cache_v182')||'null')}catch(e){return null}})(),
-  queue:(()=>{try{return JSON.parse(localStorage.getItem('gpm_sync_queue_v182')||'[]')}catch(e){return []}})(),
+  data:(()=>{try{return JSON.parse(localStorage.getItem('gpm_bootstrap_cache_v183')||'null')}catch(e){return null}})(),
+  queue:(()=>{try{return JSON.parse(localStorage.getItem('gpm_sync_queue_v183')||'[]')}catch(e){return []}})(),
   flushing:false,
   tab:'home',page:'',camera:null,cameraStarting:false,scannedFamily:null,restoreBackup:null,selectedEvent:'',selectedResident:'',
   deferredInstallPrompt:null,
@@ -64,6 +65,33 @@ const state={
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+
+function getAppShareUrl(){
+  if(CONFIG.APP_URL && String(CONFIG.APP_URL).trim()) return String(CONFIG.APP_URL).trim();
+  try{
+    const u=new URL(window.location.href);
+    u.search='';
+    u.hash='';
+    return u.toString();
+  }catch(e){
+    return window.location.href;
+  }
+}
+
+function shareAppViaWa(){
+  const url=getAppShareUrl();
+  const msg=[
+    '*'+CONFIG.APP_NAME+'* (v'+CONFIG.APP_VERSION+')',
+    'Akses & instal aplikasi warga di HP Anda melalui tautan berikut:',
+    url,
+    '',
+    'Panduan instal:',
+    '1. Buka tautan di browser HP (Chrome/Safari).',
+    '2. Pilih *Instal aplikasi* atau *Tambahkan ke layar utama* agar tampil seperti aplikasi di HP.'
+  ].join('\n');
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+  notify('Membuka WhatsApp untuk membagikan link aplikasi.','ok');
+}
 
 let toastTimer=null;
 function notify(msg,type='info'){
@@ -245,7 +273,7 @@ function render(){
 }
 
 function renderLogin(){
- $('app').innerHTML=`<div class="login">${renderInstallBanner('login-banner')}<div class="hero"><div class="brand">🛡️ ${esc(CONFIG.APP_NAME)}</div><p class="sub">Satu aplikasi untuk kegiatan dan pelayanan warga</p><h2>Selamat Datang</h2><small>Masuk dengan akun warga atau pengurus.</small></div><div class="card"><div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username"></div>${pinField('pin','PIN','Masukkan PIN','current-password','Ketuk <b>Lihat</b> jika ingin memastikan PIN yang diketik.')}<button class="btn full" onclick="login()">Masuk</button><button class="btn light full" style="margin-top:9px" onclick="pageRegister()">Daftar akun warga</button><p class="small">Pendaftaran baru harus diverifikasi pengurus RT sebelum akun dapat digunakan.</p></div><div class="small" style="text-align:center">${esc(CONFIG.APP_NAME)} · Powered By Ari GPM</div></div>`;
+ $('app').innerHTML=`<div class="login">${renderInstallBanner('login-banner')}<div class="hero"><div class="brand">🛡️ ${esc(CONFIG.APP_NAME)}</div><p class="sub">Satu aplikasi untuk kegiatan dan pelayanan warga</p><h2>Selamat Datang</h2><small>Masuk dengan akun warga atau pengurus.</small></div><div class="card"><div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username"></div>${pinField('pin','PIN','Masukkan PIN','current-password','Ketuk <b>Lihat</b> jika ingin memastikan PIN yang diketik.')}<button class="btn full" onclick="login()">Masuk</button><button class="btn light full" style="margin-top:9px" onclick="pageRegister()">Daftar akun warga</button><button class="btn green full" style="margin-top:9px" onclick="shareAppViaWa()">📲 Bagikan Link Aplikasi via WA</button><p class="small">Pendaftaran baru harus diverifikasi pengurus RT sebelum akun dapat digunakan.</p></div><div class="small" style="text-align:center">${esc(CONFIG.APP_NAME)} · Powered By Ari GPM · v${esc(CONFIG.APP_VERSION)}</div></div>`;
 }
 
 async function login(){
@@ -318,7 +346,7 @@ ${['master_admin','ketua_rt','bendahara','pengurus_jimpitan'].includes(state.use
 ${isAdmin()?'<button class="tile" onclick="go(\'registrasi\')"><span class="ico">🪪</span><b>Verifikasi Akun</b><small>Persetujuan pendaftaran warga</small></button>':''}
 ${['master_admin','ketua_rt'].includes(state.user.role)?'<button class="tile" onclick="go(\'kelolaUser\')"><span class="ico">👤</span><b>Akun Pengurus</b><small>Buat akun & role</small></button>':''}
 ${['master_admin','ketua_rt','sekretaris'].includes(state.user.role)?'<button class="tile" onclick="go(\'audit\')"><span class="ico">🧾</span><b>Audit Aktivitas</b><small>Riwayat tindakan pengurus</small></button>':''}
-</div><div class="sectionhead"><h3>Pengumuman terbaru</h3></div><div class="card">${(d.announcements||[]).slice(0,4).map(a=>`<div class="listitem"><b>${esc(a.title)}</b><div class="small">${esc(a.body)}</div></div>`).join('')||'<div class="empty">Belum ada pengumuman.</div>'}</div><div class="notice">Mode latar aktif: input tersimpan cepat di perangkat dan otomatis disinkronkan ke server saat koneksi tersedia.</div></main>`;
+</div><div class="card"><b>Bagikan Aplikasi ke Warga</b><div class="small" style="margin:4px 0 10px">Kirim tautan aplikasi via WhatsApp agar warga mudah membuka dan menginstal di HP.</div><button class="btn green full" onclick="shareAppViaWa()">📲 Bagikan Link Download / Instal via WA</button></div><div class="sectionhead"><h3>Pengumuman terbaru</h3></div><div class="card">${(d.announcements||[]).slice(0,4).map(a=>`<div class="listitem"><b>${esc(a.title)}</b><div class="small">${esc(a.body)}</div></div>`).join('')||'<div class="empty">Belum ada pengumuman.</div>'}</div><div class="notice">Mode latar aktif: input tersimpan cepat di perangkat dan otomatis disinkronkan ke server saat koneksi tersedia.</div></main>`;
 }
 
 function go(page){state.page=page;render()}
@@ -338,7 +366,7 @@ function renderScan(){
 
 function renderAccount(){
  const qCount=(state.queue||[]).length;
- shell('Akun Saya',`<div class="card"><b>${esc(state.user.name)}</b><p class="small">${esc(state.user.username)} · ${esc(state.user.role)}</p><div class="small" style="margin-bottom:10px">Antrean latar belum terkirim: <b>${qCount}</b></div><button class="btn light full" onclick="flushSyncQueue();notify('Memeriksa sinkronisasi latar...','info')">Sinkronkan Antrean Sekarang</button><br><br><button class="btn light full" onclick="changePinForm()">Ganti PIN</button><br><br><button class="btn red full" onclick="logout()">Keluar</button></div><div class="card"><b>Data pribadi</b><p class="small">ID warga: ${esc(state.user.resident_id||'Belum terhubung')}</p></div>`);
+ shell('Akun Saya',`<div class="card"><b>${esc(state.user.name)}</b><p class="small">${esc(state.user.username)} · ${esc(state.user.role)}</p><div class="small" style="margin-bottom:10px">Antrean latar belum terkirim: <b>${qCount}</b></div><button class="btn green full" onclick="shareAppViaWa()">📲 Bagikan Link Aplikasi via WA</button><br><br><button class="btn light full" onclick="flushSyncQueue();notify('Memeriksa sinkronisasi latar...','info')">Sinkronkan Antrean Sekarang</button><br><br><button class="btn light full" onclick="changePinForm()">Ganti PIN</button><br><br><button class="btn red full" onclick="logout()">Keluar</button></div><div class="card"><b>Data pribadi</b><p class="small">ID warga: ${esc(state.user.resident_id||'Belum terhubung')}</p></div>`);
 }
 
 function changePinForm(){
