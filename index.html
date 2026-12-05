@@ -54,15 +54,15 @@ const CONFIG={
   API_URL:'https://script.google.com/macros/s/AKfycbxPUV9K4txVxYNj4c9HEqXj82CtvPz9z_TFuMaHf_7B_aA7RHgd9vu7_xa4qTvm-eyJdg/exec',
   APP_URL:'',
   APP_NAME:'GPM SMART RT',
-  APP_VERSION:'1.8.8',
-  CACHE_KEY:'gpm_bootstrap_cache_v188',
-  QUEUE_KEY:'gpm_sync_queue_v188'
+  APP_VERSION:'1.8.9',
+  CACHE_KEY:'gpm_bootstrap_cache_v189',
+  QUEUE_KEY:'gpm_sync_queue_v189'
 };
 const state={
   token:localStorage.getItem('gpm_token')||'',
   user:JSON.parse(localStorage.getItem('gpm_user')||'null'),
-  data:(()=>{try{return JSON.parse(localStorage.getItem('gpm_bootstrap_cache_v188')||'null')}catch(e){return null}})(),
-  queue:(()=>{try{return JSON.parse(localStorage.getItem('gpm_sync_queue_v188')||'[]')}catch(e){return []}})(),
+  data:(()=>{try{return JSON.parse(localStorage.getItem('gpm_bootstrap_cache_v189')||'null')}catch(e){return null}})(),
+  queue:(()=>{try{return JSON.parse(localStorage.getItem('gpm_sync_queue_v189')||'[]')}catch(e){return []}})(),
   flushing:false,
   refreshing:false,
   tab:'home',page:'',camera:null,cameraStarting:false,scannedFamily:null,restoreBackup:null,selectedEvent:'',selectedResident:'',selectedResetUserId:'',
@@ -432,7 +432,9 @@ function render(){
  if(!appEl) return;
  if(!state.token||!state.user){
   if(botEl) botEl.classList.add('hidden');
-  renderLogin();
+  if(state.page==='loginResetPin') renderLoginResetPin();
+  else if(state.page==='register') pageRegister();
+  else renderLogin();
   return;
  }
  if(botEl) botEl.classList.remove('hidden');
@@ -445,7 +447,38 @@ function render(){
 }
 
 function renderLogin(){
- setHtml('app',`<div class="login">${renderInstallBanner('login-banner')}<div class="hero"><div class="brand">🛡️ ${esc(CONFIG.APP_NAME)}</div><p class="sub">Satu aplikasi untuk kegiatan dan pelayanan warga</p><h2>Selamat Datang</h2><small>Masuk dengan akun warga atau pengurus.</small></div><div class="card"><div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username"></div>${pinField('pin','PIN','Masukkan PIN','current-password','Ketuk <b>Lihat</b> jika ingin memastikan PIN yang diketik.')}<button class="btn full" onclick="login()">Masuk</button><button class="btn light full" style="margin-top:9px" onclick="pageRegister()">Daftar akun warga</button><button class="btn green full" style="margin-top:9px" onclick="shareAppViaWa()">📲 Bagikan Link Aplikasi via WA</button><p class="small">Pendaftaran baru harus diverifikasi pengurus RT sebelum akun dapat digunakan.</p></div><div class="small" style="text-align:center">${esc(CONFIG.APP_NAME)} · Powered By Ari GPM · v${esc(CONFIG.APP_VERSION)}</div></div>`);
+ const presetUser=($('username')?.value||'').trim();
+ setHtml('app',`<div class="login">${renderInstallBanner('login-banner')}<div class="hero"><div class="brand">🛡️ ${esc(CONFIG.APP_NAME)}</div><p class="sub">Satu aplikasi untuk kegiatan dan pelayanan warga</p><h2>Selamat Datang</h2><small>Masuk dengan akun warga atau pengurus.</small></div><div class="card"><div class="field"><label>Username</label><input id="username" value="${esc(presetUser)}" autocomplete="username" placeholder="Masukkan username"></div>${pinField('pin','PIN','Masukkan PIN','current-password','Ketuk <b>Lihat</b> jika ingin memastikan PIN yang diketik.')}<button class="btn full" onclick="login()">Masuk</button><button class="btn light full" style="margin-top:9px" onclick="openLoginResetPin()">🔑 Reset PIN</button><button class="btn light full" style="margin-top:9px" onclick="pageRegister()">Daftar akun warga</button><button class="btn green full" style="margin-top:9px" onclick="shareAppViaWa()">📲 Bagikan Link Aplikasi via WA</button><p class="small">Pendaftaran baru harus diverifikasi pengurus RT sebelum akun dapat digunakan.</p></div><div class="small" style="text-align:center">${esc(CONFIG.APP_NAME)} · Powered By Ari GPM · v${esc(CONFIG.APP_VERSION)}</div></div>`);
+}
+
+function openLoginResetPin(){
+ const currentUserVal=($('username')?.value||'').trim();
+ state.selectedResetUserId=currentUserVal;
+ state.page='loginResetPin';
+ renderLoginResetPin();
+}
+
+function renderLoginResetPin(){
+ if($('bottom'))$('bottom').classList.add('hidden');
+ setHtml('app',`<div class="login"><button class="back" onclick="state.page='';renderLogin()">‹ Kembali ke masuk</button><div class="hero"><div class="brand">🔑 Reset PIN Akun</div><p class="sub">Atur ulang PIN akun dengan username dan nomor rumah terdaftar.</p></div><div class="card"><div class="field"><label>Username</label><input id="pub_reset_user" value="${esc(state.selectedResetUserId||'')}" autocapitalize="none" autocorrect="off" placeholder="Contoh: jojo_118"></div><div class="field"><label>Nomor Rumah</label><input id="pub_reset_house" placeholder="Contoh: A-7 atau N-10"></div>${pinField('pub_reset_pin','PIN Baru','Ketik PIN baru','new-password','Tekan <b>Lihat</b> untuk memastikan PIN baru sudah tepat.')}${pinSetupNotice()}<button class="btn green full" style="margin-top:10px" onclick="submitLoginResetPin()">Simpan PIN Baru</button></div><div class="small" style="text-align:center">${esc(CONFIG.APP_NAME)} · Powered By Ari GPM · v${esc(CONFIG.APP_VERSION)}</div></div>`);
+}
+
+async function submitLoginResetPin(){
+ const username=($('pub_reset_user')?.value||'').trim().toLowerCase();
+ const house_no=($('pub_reset_house')?.value||'').trim();
+ const new_pin=$('pub_reset_pin')?.value||'';
+ if(!username || !house_no || !new_pin){notify('Username, nomor rumah, dan PIN baru wajib diisi.','err');return;}
+ notify('Menyimpan PIN baru...','info');
+ try{
+  const j=await api('publicResetPin',{username,house_no,new_pin});
+  state.selectedResetUserId=username;
+  state.page='';
+  renderLogin();
+  if($('username'))$('username').value=username;
+  notify(j.message||'PIN berhasil diperbarui. Silakan login.','ok');
+ }catch(e){
+  notify(e.message,'err');
+ }
 }
 
 async function login(){
