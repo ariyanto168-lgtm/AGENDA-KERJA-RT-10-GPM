@@ -13,6 +13,13 @@
 <style>
 :root{--navy:#153c55;--blue:#2375ad;--green:#198754;--gold:#e4a83a;--bg:#f3f6fa;--ink:#17212b;--muted:#6b7785;--line:#e5eaf0;--white:#fff;--red:#c0392b}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);overscroll-behavior-y:contain}body{padding-bottom:78px}.hidden{display:none!important}button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}.top{background:var(--navy);color:white;padding:18px 16px 22px;border-radius:0 0 22px 22px}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:.4px;font-size:19px}.sub{font-size:12px;color:#d8e7ef}.userline{margin-top:22px;font-size:14px}.wrap{padding:14px;max-width:760px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:white;border-radius:17px;padding:16px;text-align:left;box-shadow:0 3px 12px #153c5510;min-height:116px;border:1px solid #edf0f4}.tile .ico{font-size:27px}.tile b{display:block;margin-top:9px;font-size:15px}.tile small{color:var(--muted)}.card{background:white;border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #153c550b;border:1px solid #edf0f4}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}.sectionhead h3{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}.btn{background:var(--navy);color:white;border-radius:12px;padding:12px 15px;font-weight:700}.btn.green{background:var(--green)}.btn.light{background:#eaf2f8;color:var(--navy)}.btn.red{background:var(--red)}.btn.full{width:100%}.btn:disabled{opacity:.45}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#526170}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3ea;border-radius:11px;padding:12px;background:#fff;color:#18232d;outline:none;font-size:16px}.field textarea{min-height:80px;resize:vertical}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;background:#e9f5ee;color:#187344;font-weight:700}.pill.warn{background:#fff2dc;color:#925c00}.pill.info{background:#e8f2fc;color:#1769a6}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:10}.bottom button{background:none;color:#667482;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.bottom button span{font-size:19px}.bottom button.active{color:var(--blue);font-weight:800}.login{max-width:420px;margin:8vh auto;padding:18px}.login .hero{background:var(--navy);color:white;border-radius:22px;padding:25px;margin-bottom:15px}.metric{font-size:24px;font-weight:850;color:var(--navy)}.notice{background:#fff8e8;border:1px solid #f4dfae;padding:12px;border-radius:12px;font-size:12px;color:#74551b;line-height:1.45}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:100px}.qrbox{background:white;border:1px dashed #aab8c5;border-radius:14px;padding:18px;text-align:center}.qrcard{background:#fff;border:1px solid #dce3ea;border-radius:16px;padding:16px;text-align:center}.qrholder{display:flex;justify-content:center;align-items:center;min-height:196px;margin:10px auto}.qrholder img,.qrholder canvas{display:block;margin:auto;padding:8px;background:#fff;border:1px solid #e5eaf0;border-radius:12px}.qrgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}.title{font-size:20px;font-weight:850;margin:5px 0}.back{background:none;color:var(--navy);font-weight:800;padding:8px 0}.small{font-size:11px;color:var(--muted)}.hint{font-size:11px;color:#4a5b6c;margin-top:5px;line-height:1.45}.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.table th{color:#627181}.danger{color:var(--red)}.finebox{margin-top:8px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}.rosterlist{max-height:310px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px}.rosteritem{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);font-size:13px}.rosteritem:last-child{border:0}.rosteritem input{width:20px;height:20px;flex:none}.rosteritem span{min-width:0}
+.team-box{background:#f8fbff;border:1px solid #dce8f2;border-radius:13px;padding:12px;margin:9px 0}
+.team-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.team-title{font-size:15px;font-weight:800;color:var(--navy)}
+.team-leader{font-size:12px;color:#2c4356;margin-bottom:8px}
+.member-chips{display:flex;flex-wrap:wrap;gap:6px}
+.member-chip{background:#fff;border:1px solid #d5e2ec;border-radius:10px;padding:5px 9px;font-size:12px;color:#17212b;line-height:1.3}
+.member-chip.leader{background:#e9f5ee;border-color:#b7dfc7;color:#145c36;font-weight:700}
 .pinwrap{position:relative;display:flex;align-items:center}
 .pinwrap input{padding-right:76px}
 .pin-eye{position:absolute;right:8px;background:#eef3f7;color:var(--navy);border-radius:8px;padding:6px 10px;font-size:11px;font-weight:800}
@@ -47,15 +54,15 @@ const CONFIG={
   API_URL:'https://script.google.com/macros/s/AKfycbxPUV9K4txVxYNj4c9HEqXj82CtvPz9z_TFuMaHf_7B_aA7RHgd9vu7_xa4qTvm-eyJdg/exec',
   APP_URL:'',
   APP_NAME:'GPM SMART RT',
-  APP_VERSION:'1.8.7',
-  CACHE_KEY:'gpm_bootstrap_cache_v187',
-  QUEUE_KEY:'gpm_sync_queue_v187'
+  APP_VERSION:'1.8.8',
+  CACHE_KEY:'gpm_bootstrap_cache_v188',
+  QUEUE_KEY:'gpm_sync_queue_v188'
 };
 const state={
   token:localStorage.getItem('gpm_token')||'',
   user:JSON.parse(localStorage.getItem('gpm_user')||'null'),
-  data:(()=>{try{return JSON.parse(localStorage.getItem('gpm_bootstrap_cache_v187')||'null')}catch(e){return null}})(),
-  queue:(()=>{try{return JSON.parse(localStorage.getItem('gpm_sync_queue_v187')||'[]')}catch(e){return []}})(),
+  data:(()=>{try{return JSON.parse(localStorage.getItem('gpm_bootstrap_cache_v188')||'null')}catch(e){return null}})(),
+  queue:(()=>{try{return JSON.parse(localStorage.getItem('gpm_sync_queue_v188')||'[]')}catch(e){return []}})(),
   flushing:false,
   refreshing:false,
   tab:'home',page:'',camera:null,cameraStarting:false,scannedFamily:null,restoreBackup:null,selectedEvent:'',selectedResident:'',
@@ -70,6 +77,132 @@ const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 function setHtml(id,html){
   const el=$(id);
   if(el) el.innerHTML=html;
+}
+
+function formatDateId(raw){
+  const s=String(raw||'').trim();
+  if(!s) return '-';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)){
+    const [y,m,d]=s.split('-').map(Number);
+    const dt=new Date(y,m-1,d);
+    if(!isNaN(dt.getTime())){
+      return dt.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'short',year:'numeric'});
+    }
+  }
+  const dt=new Date(s);
+  if(!isNaN(dt.getTime())){
+    return dt.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'short',year:'numeric'});
+  }
+  return s;
+}
+
+function formatTimeId(raw){
+  const s=String(raw||'').trim();
+  if(!s) return '';
+  const hhmm=s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if(hhmm) return hhmm[1].padStart(2,'0')+':'+hhmm[2];
+  const dt=new Date(s);
+  if(!isNaN(dt.getTime())){
+    const hh=String(dt.getHours()).padStart(2,'0');
+    const mm=String(dt.getMinutes()).padStart(2,'0');
+    return hh+':'+mm;
+  }
+  return s;
+}
+
+function formatScheduleWindow(dateRaw,startRaw,endRaw){
+  const dStr=formatDateId(dateRaw);
+  const sStr=formatTimeId(startRaw);
+  const eStr=formatTimeId(endRaw);
+  if(sStr && eStr) return `${dStr} · ${sStr} - ${eStr}`;
+  if(sStr) return `${dStr} · ${sStr}`;
+  return dStr;
+}
+
+function parseTeamMemberIds(raw){
+  if(Array.isArray(raw)) return raw.map(v=>String(v).trim()).filter(Boolean);
+  if(!raw) return [];
+  try{
+    const parsed=JSON.parse(String(raw));
+    return Array.isArray(parsed)?parsed.map(v=>String(v).trim()).filter(Boolean):[];
+  }catch(e){
+    return String(raw).split(',').map(s=>s.trim()).filter(Boolean);
+  }
+}
+
+function getTeamDetails(teamOrId){
+  const d=state.data||{};
+  const teams=d.teams||[];
+  const residents=d.residents||[];
+  const residentMap=new Map(residents.map(r=>[String(r.resident_id).trim(),r]));
+  const team=typeof teamOrId==='object' && teamOrId
+    ? teamOrId
+    : teams.find(t=>String(t.team_id).trim()===String(teamOrId||'').trim()) || null;
+
+  if(!team){
+    const fallback=String(teamOrId||'').trim();
+    return {
+      team_id:fallback,
+      team_name:fallback||'Regu Belum Ditentukan',
+      status:'',
+      leader:null,
+      members:[],
+      memberIds:[]
+    };
+  }
+
+  const memberIds=parseTeamMemberIds(team.member_ids);
+  const leaderId=String(team.leader_id||'').trim();
+  const leader=leaderId ? (residentMap.get(leaderId)||null) : null;
+  const members=memberIds.map(id=>{
+    const res=residentMap.get(id);
+    return res
+      ? {resident_id:id,name:res.name,house_no:res.house_no,isLeader:id===leaderId}
+      : {resident_id:id,name:id,house_no:'',isLeader:id===leaderId};
+  });
+
+  return {
+    team_id:team.team_id,
+    team_name:team.team_name||team.team_id||'Regu',
+    status:team.status||'ACTIVE',
+    leader,
+    members,
+    memberIds
+  };
+}
+
+function renderTeamSummaryBlock(teamOrId,showStatus=true){
+  const info=getTeamDetails(teamOrId);
+  const leaderLabel=info.leader
+    ? `${esc(info.leader.name)}${info.leader.house_no?' (Rumah '+esc(info.leader.house_no)+')':''}`
+    : (info.members.find(m=>m.isLeader)?.name || 'Belum ditentukan');
+
+  const chips=info.members.length
+    ? info.members.map((m,idx)=>`<span class="member-chip ${m.isLeader?'leader':''}">${idx+1}. ${esc(m.name)}${m.house_no?' · Rmh '+esc(m.house_no):''}${m.isLeader?' ★':''}</span>`).join('')
+    : '<span class="small">Belum ada anggota terdaftar di regu ini.</span>';
+
+  return `<div class="team-box">
+    <div class="team-head">
+      <div class="team-title">🛡️ Regu: ${esc(info.team_name)}</div>
+      ${showStatus && info.status?`<span class="pill">${esc(info.status)}</span>`:''}
+    </div>
+    <div class="team-leader">Ketua Regu: <b>${leaderLabel}</b> · Total: <b>${info.members.length} anggota</b></div>
+    <div class="member-chips">${chips}</div>
+  </div>`;
+}
+
+function renderAllRondaTeamsCard(){
+  const teams=state.data?.teams||[];
+  const canManage=['master_admin','ketua_rt','koordinator_keamanan'].includes(state.user?.role);
+  return `<div class="card">
+    <div class="row" style="margin-bottom:6px">
+      <h3 style="margin:0">Daftar Regu & Anggota (${teams.length})</h3>
+      ${canManage?`<button class="btn light" style="flex:none;padding:8px 12px" onclick="go('buatRegu')">+ Kelola Regu</button>`:''}
+    </div>
+    ${teams.length
+      ? teams.map(t=>renderTeamSummaryBlock(t,true)).join('')
+      : '<div class="empty">Belum ada regu siskamling yang dibuat.</div>'}
+  </div>`;
 }
 
 function isJimpitanStaff(){
@@ -359,7 +492,7 @@ async function refresh(silent=false){
   const fresh=await api('bootstrap');
   state.data=fresh;
   saveCache();
-  if(!silent && !state.page) render();
+  if(!state.page) render();
   flushSyncQueue();
  }catch(e){
   if(!state.data){notify(e.message,'err');logout();}
@@ -409,8 +542,8 @@ ${['master_admin','ketua_rt','sekretaris'].includes(state.user.role)?'<button cl
 <div class="sectionhead"><h3>Info Kegiatan & Notifikasi Terbaru</h3><button class="btn light" onclick="go('notifikasi')">Semua</button></div>
 <div class="card">
 ${recentNotifs.map(n=>`<div class="listitem"><span class="pill info">${esc(n.type||'KEGIATAN')}</span> <b>${esc(n.title)}</b><div class="small">${esc(n.message)}</div><div class="small">${esc(n.created_at||'')}</div></div>`).join('')}
-${recentRonda.map(r=>`<div class="listitem"><span class="pill">SISKAMLING</span> <b>${esc(r.date)} · ${esc(r.start_time)}-${esc(r.end_time)}</b><div class="small">Regu: ${esc((d.teams||[]).find(t=>t.team_id===r.team_id)?.team_name||r.team_id)}</div></div>`).join('')}
-${recentWork.map(w=>`<div class="listitem"><span class="pill warn">KERJA BAKTI</span> <b>${esc(w.title)}</b><div class="small">${esc(w.date)} · ${esc(w.start_time)} · ${esc(w.location||'-')}</div></div>`).join('')}
+${recentRonda.map(r=>`<div class="listitem"><span class="pill">SISKAMLING</span> <b>${esc(formatScheduleWindow(r.date,r.start_time,r.end_time))}</b>${renderTeamSummaryBlock(r.team_id,false)}</div>`).join('')}
+${recentWork.map(w=>`<div class="listitem"><span class="pill warn">KERJA BAKTI</span> <b>${esc(w.title)}</b><div class="small">${esc(formatScheduleWindow(w.date,w.start_time,''))} · ${esc(w.location||'-')}</div></div>`).join('')}
 ${(!recentNotifs.length && !recentRonda.length && !recentWork.length)?'<div class="empty">Belum ada aktivitas atau notifikasi terbaru.</div>':''}
 </div>
 <div class="card"><b>Bagikan Aplikasi ke Warga</b><div class="small" style="margin:4px 0 10px">Kirim tautan aplikasi via WhatsApp agar warga mudah membuka dan menginstal di HP.</div><button class="btn green full" onclick="shareAppViaWa()">📲 Bagikan Link Download / Instal via WA</button></div>
@@ -425,7 +558,14 @@ function isAdmin(){return ['master_admin','ketua_rt','sekretaris'].includes(stat
 
 function renderActivity(){
  const d=state.data||{};
- setHtml('app',header()+`<main class="wrap">${renderInstallBanner()}<div class="title">Kegiatan Warga</div>${isAttendanceReviewer()?`<div class="actions" style="margin-bottom:10px"><button class="btn full" onclick="go('rekapAbsensi')">📋 Lihat Rekap Absensi Semua Kegiatan</button></div>`:''}<div class="card"><h3>Jadwal Siskamling</h3>${(d.ronda||[]).slice(0,8).map(x=>`<div class="listitem"><b>${esc(x.date)} · ${esc(x.start_time)}-${esc(x.end_time)}</b><div class="small">Regu: ${esc((d.teams||[]).find(t=>t.team_id===x.team_id)?.team_name||x.team_id)}</div><button class="btn light" onclick="go('absenRonda')">Absensi</button></div>`).join('')||'<div class="empty">Belum ada jadwal ronda.</div>'}</div><div class="card"><h3>Kerja Bakti</h3>${(d.workEvents||[]).slice(0,8).map(x=>`<div class="listitem"><b>${esc(x.title)}</b><div class="small">${esc(x.date)} · ${esc(x.start_time)} · ${esc(x.location)}</div><button class="btn light" onclick="selectWork('${esc(x.event_id)}')">Absensi / Detail</button></div>`).join('')||'<div class="empty">Belum ada agenda kerja bakti.</div>'}</div></main>`);
+ setHtml('app',header()+`<main class="wrap">${renderInstallBanner()}<div class="title">Kegiatan Warga</div>${isAttendanceReviewer()?`<div class="actions" style="margin-bottom:10px"><button class="btn full" onclick="go('rekapAbsensi')">📋 Lihat Rekap Absensi Semua Kegiatan</button></div>`:''}
+ <div class="card"><h3>Jadwal Siskamling</h3>${(d.ronda||[]).slice(0,8).map(x=>`<div class="listitem">
+   <b>📅 ${esc(formatScheduleWindow(x.date,x.start_time,x.end_time))}</b>
+   ${renderTeamSummaryBlock(x.team_id,false)}
+   <button class="btn light" onclick="go('absenRonda')">Absensi Siskamling</button>
+ </div>`).join('')||'<div class="empty">Belum ada jadwal ronda.</div>'}</div>
+ ${renderAllRondaTeamsCard()}
+ <div class="card"><h3>Kerja Bakti</h3>${(d.workEvents||[]).slice(0,8).map(x=>`<div class="listitem"><b>${esc(x.title)}</b><div class="small">📅 ${esc(formatScheduleWindow(x.date,x.start_time,x.end_time))} · 📍 ${esc(x.location||'-')}</div><button class="btn light" style="margin-top:8px" onclick="selectWork('${esc(x.event_id)}')">Absensi / Detail</button></div>`).join('')||'<div class="empty">Belum ada agenda kerja bakti.</div>'}</div></main>`);
 }
 
 function renderScan(){
@@ -731,7 +871,9 @@ function saveResident(){
 
 function pageRonda(){
  const canManage=['master_admin','ketua_rt','koordinator_keamanan'].includes(state.user.role);
- shell('Siskamling Digital',`<div class="grid">${canManage?'<button class="tile" onclick="go(\'buatRegu\')"><span class="ico">👥</span><b>Buat Regu</b><small>Atur anggota</small></button><button class="tile" onclick="go(\'buatRonda\')"><span class="ico">🗓️</span><b>Buat Jadwal</b><small>Jadwal fleksibel</small></button><button class="tile" onclick="go(\'buatCheckpoint\')"><span class="ico">📍</span><b>Checkpoint QR</b><small>Titik patroli & GPS</small></button>':''}<button class="tile" onclick="go('absenRonda')"><span class="ico">🕒</span><b>Absensi</b><small>Mulai/selesai/patroli</small></button>${isAttendanceReviewer()?'<button class="tile" onclick="go(\'rekapAbsensi\')"><span class="ico">📋</span><b>Rekap Ronda</b><small>Lihat absensi warga</small></button>':''}</div><div class="card"><h3>Jadwal terbaru</h3>${(state.data?.ronda||[]).map(x=>`<div class="listitem">${esc(x.date)} · ${esc(x.start_time)}-${esc(x.end_time)}<div class="small">${esc((state.data?.teams||[]).find(t=>t.team_id===x.team_id)?.team_name||x.team_id)}</div></div>`).join('')||'<div class="empty">Belum ada jadwal.</div>'}</div>`);
+ shell('Siskamling Digital',`<div class="grid">${canManage?'<button class="tile" onclick="go(\'buatRegu\')"><span class="ico">👥</span><b>Buat Regu</b><small>Atur anggota</small></button><button class="tile" onclick="go(\'buatRonda\')"><span class="ico">🗓️</span><b>Buat Jadwal</b><small>Jadwal fleksibel</small></button><button class="tile" onclick="go(\'buatCheckpoint\')"><span class="ico">📍</span><b>Checkpoint QR</b><small>Titik patroli & GPS</small></button>':''}<button class="tile" onclick="go('absenRonda')"><span class="ico">🕒</span><b>Absensi</b><small>Mulai/selesai/patroli</small></button>${isAttendanceReviewer()?'<button class="tile" onclick="go(\'rekapAbsensi\')"><span class="ico">📋</span><b>Rekap Ronda</b><small>Lihat absensi warga</small></button>':''}</div>
+ ${renderAllRondaTeamsCard()}
+ <div class="card"><h3>Jadwal terbaru</h3>${(state.data?.ronda||[]).map(x=>`<div class="listitem"><b>📅 ${esc(formatScheduleWindow(x.date,x.start_time,x.end_time))}</b>${renderTeamSummaryBlock(x.team_id,false)}</div>`).join('')||'<div class="empty">Belum ada jadwal.</div>'}</div>`);
 }
 
 function pageBuatCheckpoint(){
@@ -774,7 +916,7 @@ function pageBuatRegu(){
 function loadTeamEditor(){
  const id=$('teamedit')?.value||'', team=(state.data?.teams||[]).find(t=>t.team_id===id);
  if($('teamname'))$('teamname').value=team?.team_name||'';
- let members=[];try{members=JSON.parse(team?.member_ids||'[]')}catch(e){}
+ const members=parseTeamMemberIds(team?.member_ids);
  document.querySelectorAll('.membercheck').forEach(o=>o.checked=members.includes(o.value));
  syncLeaderOptions(team?.leader_id||'');
 }
@@ -793,7 +935,6 @@ function saveTeam(){
  const member_ids=Array.from(document.querySelectorAll('.membercheck:checked')).map(o=>o.value);
  if(!team_name){notify('Nama regu wajib diisi.','err');return;}
  notify('Regu tersimpan cepat & disinkronkan di latar.','ok');
- go('ronda');
  enqueueBackgroundAction(id?'updateTeam':'createTeam',{team_id:id,team_name,leader_id,member_ids},job=>{
   state.data=state.data||{};
   state.data.teams=state.data.teams||[];
@@ -803,6 +944,7 @@ function saveTeam(){
    state.data.teams.push({team_id:job.id,team_name,leader_id,member_ids:JSON.stringify(member_ids),status:'ACTIVE'});
   }
  });
+ go('ronda');
 }
 
 function pageBuatRonda(){
@@ -817,23 +959,23 @@ function saveRonda(){
  const end_time=$('rend')?.value||'';
  if(!team_id || !date){notify('Regu dan tanggal wajib diisi.','err');return;}
  notify('Jadwal ronda tersimpan cepat & dikirim di latar.','ok');
- go('ronda');
  enqueueBackgroundAction('createRonda',{team_id,date,start_time,end_time},job=>{
   state.data=state.data||{};
   state.data.ronda=state.data.ronda||[];
   state.data.ronda.unshift({schedule_id:job.id,team_id,date,start_time,end_time,status:'SCHEDULED'});
  });
+ go('ronda');
 }
 
 function pageAbsenRonda(){
  const list=state.data?.ronda||[];
- shell('Absensi Siskamling',`<div class="card"><div class="field"><label>Pilih jadwal</label><select id="rondasel">${list.map(x=>`<option value="${esc(x.schedule_id)}">${esc(x.date)} ${esc(x.start_time)}-${esc(x.end_time)}</option>`).join('')}</select></div><div class="field"><label>Jenis absensi</label><select id="rondatype"><option value="START">Mulai jaga</option><option value="END">Selesai jaga</option><option value="CHECKPOINT">Checkpoint patroli</option></select></div><div class="field"><label>Token QR checkpoint (untuk patroli)</label><input id="cptoken"></div><button class="btn green full" onclick="submitAttendance('ronda')">Ambil GPS & kirim absensi</button><p class="small">Selfie wajib sesuai kebijakan. Aktifkan kamera dan izinkan lokasi pada browser.</p></div>`);
+ shell('Absensi Siskamling',`<div class="card"><div class="field"><label>Pilih jadwal</label><select id="rondasel">${list.map(x=>`<option value="${esc(x.schedule_id)}">${esc(formatScheduleWindow(x.date,x.start_time,x.end_time))} · ${esc(getTeamDetails(x.team_id).team_name)}</option>`).join('')}</select></div><div class="field"><label>Jenis absensi</label><select id="rondatype"><option value="START">Mulai jaga</option><option value="END">Selesai jaga</option><option value="CHECKPOINT">Checkpoint patroli</option></select></div><div class="field"><label>Token QR checkpoint (untuk patroli)</label><input id="cptoken"></div><button class="btn green full" onclick="submitAttendance('ronda')">Ambil GPS & kirim absensi</button><p class="small">Selfie wajib sesuai kebijakan. Aktifkan kamera dan izinkan lokasi pada browser.</p></div>`);
 }
 
 function pageKerja(){
  const events=state.data?.workEvents||[];
  const canReview=['master_admin','ketua_rt','sekretaris','koordinator_kerjabakti'].includes(state.user.role);
- shell('Kerja Bakti Digital',`${['master_admin','ketua_rt','koordinator_kerjabakti'].includes(state.user.role)?'<button class="btn green full" onclick="go(\'buatKerja\')">+ Buat jadwal kerja bakti</button>':''}${isAttendanceReviewer()?'<button class="btn light full" style="margin-top:8px" onclick="go(\'rekapAbsensi\')">📋 Rekap Absensi Semua Kegiatan</button>':''}<div class="card"><h3>Agenda kerja bakti</h3>${events.map(x=>`<div class="listitem"><b>${esc(x.title)}</b><div class="small">${esc(x.date)} · ${esc(x.start_time)} · ${esc(x.location)}</div><div class="actions"><button class="btn light" onclick="selectWork('${esc(x.event_id)}')">Absensi / izin</button>${canReview?`<button class="btn" onclick="openWorkReport('${esc(x.event_id)}')">Rekap warga</button>`:''}</div></div>`).join('')||'<div class="empty">Belum ada agenda.</div>'}</div>${canReview?'<button class="btn full" onclick="loadPendingPermitsPage()">Verifikasi izin / sakit</button>':''}<div class="notice">Kebijakan: wajib semua warga. Izin/sakit wajib disertai keterangan. Denda hanya setelah verifikasi dan keputusan RT.</div>`);
+ shell('Kerja Bakti Digital',`${['master_admin','ketua_rt','koordinator_kerjabakti'].includes(state.user.role)?'<button class="btn green full" onclick="go(\'buatKerja\')">+ Buat jadwal kerja bakti</button>':''}${isAttendanceReviewer()?'<button class="btn light full" style="margin-top:8px" onclick="go(\'rekapAbsensi\')">📋 Rekap Absensi Semua Kegiatan</button>':''}<div class="card"><h3>Agenda kerja bakti</h3>${events.map(x=>`<div class="listitem"><b>${esc(x.title)}</b><div class="small">📅 ${esc(formatScheduleWindow(x.date,x.start_time,x.end_time))} · 📍 ${esc(x.location||'-')}</div><div class="actions" style="margin-top:8px"><button class="btn light" onclick="selectWork('${esc(x.event_id)}')">Absensi / izin</button>${canReview?`<button class="btn" onclick="openWorkReport('${esc(x.event_id)}')">Rekap warga</button>`:''}</div></div>`).join('')||'<div class="empty">Belum ada agenda.</div>'}</div>${canReview?'<button class="btn full" onclick="loadPendingPermitsPage()">Verifikasi izin / sakit</button>':''}<div class="notice">Kebijakan: wajib semua warga. Izin/sakit wajib disertai keterangan. Denda hanya setelah verifikasi dan keputusan RT.</div>`);
 }
 
 function selectWork(id){state.selectedEvent=id;go('absenKerja')}
@@ -841,7 +983,7 @@ function openWorkReport(id){state.selectedEvent=id;go('rekapKerja')}
 
 function pageRekapKerja(){
  const ev=(state.data?.workEvents||[]).find(x=>x.event_id===state.selectedEvent);
- shell('Rekap Kehadiran Warga',`<div class="card"><b>${esc(ev?.title||'Kegiatan kerja bakti')}</b><div class="small">${esc(ev?.date||'')}</div><button class="btn green full" onclick="loadWorkReport()">Muat rekap terbaru</button><div id="workreport" class="empty">Tekan tombol untuk melihat kehadiran seluruh warga aktif.</div></div>`);
+ shell('Rekap Kehadiran Warga',`<div class="card"><b>${esc(ev?.title||'Kegiatan kerja bakti')}</b><div class="small">${esc(formatDateId(ev?.date||''))}</div><button class="btn green full" onclick="loadWorkReport()">Muat rekap terbaru</button><div id="workreport" class="empty">Tekan tombol untuk melihat kehadiran seluruh warga aktif.</div></div>`);
  loadWorkReport();
 }
 
@@ -894,7 +1036,7 @@ function pageVerifikasiIzin(){shell('Verifikasi Izin & Sakit',`<div class="card"
 async function loadPendingPermits(){
  try{
   const j=await api('listPendingPermits');
-  setHtml('permitlist',j.permits.map(p=>`<div class="listitem"><b>${esc(p.resident_name)} · Rumah ${esc(p.house_no)}</b><div class="small">${esc(p.event_title)} · ${esc(p.event_date)}</div><p>${esc(p.reason)}</p>${p.evidence_file_id?`<div class="small">Bukti: ${esc(p.evidence_file_id)}</div>`:''}<div class="actions"><button class="btn green" onclick="reviewPermit('${esc(p.permit_id)}','APPROVED')">Setujui</button><button class="btn red" onclick="reviewPermit('${esc(p.permit_id)}','REJECT')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pengajuan yang menunggu verifikasi.</div>');
+  setHtml('permitlist',j.permits.map(p=>`<div class="listitem"><b>${esc(p.resident_name)} · Rumah ${esc(p.house_no)}</b><div class="small">${esc(p.event_title)} · ${esc(formatDateId(p.event_date))}</div><p>${esc(p.reason)}</p>${p.evidence_file_id?`<div class="small">Bukti: ${esc(p.evidence_file_id)}</div>`:''}<div class="actions"><button class="btn green" onclick="reviewPermit('${esc(p.permit_id)}','APPROVED')">Setujui</button><button class="btn red" onclick="reviewPermit('${esc(p.permit_id)}','REJECT')">Tolak</button></div></div>`).join('')||'<div class="empty">Tidak ada pengajuan yang menunggu verifikasi.</div>');
  }catch(e){notify(e.message,'err')}
 }
 
@@ -917,17 +1059,17 @@ function saveWork(){
  const fine_amount=Number($('kfine')?.value||0);
  if(!title || !date){notify('Nama kegiatan dan tanggal wajib diisi.','err');return;}
  notify('Kerja bakti tersimpan cepat & dikirim di latar.','ok');
- go('kerja');
  enqueueBackgroundAction('createWorkEvent',{title,date,start_time,end_time,location,description,fine_amount},job=>{
   state.data=state.data||{};
   state.data.workEvents=state.data.workEvents||[];
   state.data.workEvents.unshift({event_id:job.id,title,date,start_time,end_time,location,description,fine_amount,status:'OPEN'});
  });
+ go('kerja');
 }
 
 function pageAbsenKerja(){
  const events=state.data?.workEvents||[];
- shell('Absensi Kerja Bakti',`<div class="card"><div class="field"><label>Pilih kegiatan</label><select id="worksel">${events.map(x=>`<option value="${esc(x.event_id)}" ${x.event_id===state.selectedEvent?'selected':''}>${esc(x.title)} · ${esc(x.date)}</option>`).join('')}</select></div><div class="field"><label>Jenis absensi</label><select id="worktype"><option value="START">Datang</option><option value="END">Pulang</option></select></div><button class="btn green full" onclick="submitAttendance('work')">Ambil GPS & kirim absensi</button><hr><h3>Ajukan izin / sakit</h3><div class="field"><label>Keterangan</label><textarea id="permitreason" placeholder="Jelaskan alasan izin/sakit"></textarea></div><div class="field"><label>Link bukti dokumen (opsional)</label><input id="permitfile" placeholder="URL file bukti"></div><button class="btn light full" onclick="submitPermit()">Kirim pengajuan izin</button></div>`);
+ shell('Absensi Kerja Bakti',`<div class="card"><div class="field"><label>Pilih kegiatan</label><select id="worksel">${events.map(x=>`<option value="${esc(x.event_id)}" ${x.event_id===state.selectedEvent?'selected':''}>${esc(x.title)} · ${esc(formatDateId(x.date))}</option>`).join('')}</select></div><div class="field"><label>Jenis absensi</label><select id="worktype"><option value="START">Datang</option><option value="END">Pulang</option></select></div><button class="btn green full" onclick="submitAttendance('work')">Ambil GPS & kirim absensi</button><hr><h3>Ajukan izin / sakit</h3><div class="field"><label>Keterangan</label><textarea id="permitreason" placeholder="Jelaskan alasan izin/sakit"></textarea></div><div class="field"><label>Link bukti dokumen (opsional)</label><input id="permitfile" placeholder="URL file bukti"></div><button class="btn light full" onclick="submitPermit()">Kirim pengajuan izin</button></div>`);
 }
 
 async function getLocation(){
@@ -1107,13 +1249,13 @@ function sendReminder(){
  const message=($('remmessage')?.value||'').trim();
  if(!title || !message){notify('Judul dan pesan pengingat wajib diisi.','err');return;}
  notify('Pengingat tersimpan cepat & dikirim di latar.','ok');
- go('notifikasi');
  enqueueBackgroundAction('sendReminder',{type,title,message},job=>{
   state.data=state.data||{};
   state.data.notifications=state.data.notifications||[];
   state.data.notifications.unshift({notification_id:job.id,type,title,message,created_at:'Baru saja',read_at:''});
   state.data.unreadNotifications=Number(state.data.unreadNotifications||0)+1;
  });
+ go('notifikasi');
 }
 
 function pagePengumuman(){
@@ -1128,12 +1270,12 @@ function saveAnnouncement(){
  const body=($('abody')?.value||'').trim();
  if(!title || !body){notify('Judul dan isi pengumuman wajib diisi.','err');return;}
  notify('Pengumuman tersimpan cepat & dikirim di latar.','ok');
- go('pengumuman');
  enqueueBackgroundAction('addAnnouncement',{title,body},job=>{
   state.data=state.data||{};
   state.data.announcements=state.data.announcements||[];
   state.data.announcements.unshift({announcement_id:job.id,title,body,created_at:'Baru saja'});
  });
+ go('pengumuman');
 }
 
 function extractFamilyIdFromQr(rawToken){
