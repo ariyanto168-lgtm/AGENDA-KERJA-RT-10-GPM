@@ -580,7 +580,7 @@ function renderScan(){
 
 function renderAccount(){
  const qCount=(state.queue||[]).length;
- const canReset=['master_admin','ketua_rt'].includes(state.user?.role);
+ const canReset=['master_admin','ketua_rt'].includes(String(state.user?.role||'').trim());
  shell('Akun Saya',`<div class="card"><b>${esc(state.user.name)}</b><p class="small">${esc(state.user.username)} · ${esc(state.user.role)}</p><div class="small" style="margin-bottom:10px">Antrean penyimpan latar: <b>${qCount}</b></div><button class="btn green full" onclick="shareAppViaWa()">📲 Bagikan Link Aplikasi via WA</button><br><br><button class="btn light full" onclick="flushSyncQueue();notify('Memeriksa sinkronisasi latar...','info')">Sinkronkan Antrean Sekarang</button><br><br><button class="btn light full" onclick="changePinForm()">Ganti PIN Saya</button>${canReset?'<br><br><button class="btn light full" onclick="go(\'resetPinUser\')">🔑 Reset PIN Warga / Pengurus</button>':''}<br><br><button class="btn red full" onclick="logout()">Keluar</button></div><div class="card"><b>Data pribadi</b><p class="small">ID warga: ${esc(state.user.resident_id||'Belum terhubung')}</p></div>`);
 }
 
@@ -606,26 +606,29 @@ function openResetPinForUser(userId){
 }
 
 function pageResetPinUser(){
- if(!['master_admin','ketua_rt'].includes(state.user?.role)){
+ if(!['master_admin','ketua_rt'].includes(String(state.user?.role||'').trim())){
   shell('Reset PIN Akun',`<div class="card"><div class="empty">Hanya Master Admin atau Ketua RT yang dapat mereset PIN.</div></div>`);
   return;
  }
  const users=state.data?.users||[];
  const residents=state.data?.residents||[];
  const resMap=new Map(residents.map(r=>[String(r.resident_id||'').trim(),r]));
+ const selectedLow=String(state.selectedResetUserId||'').trim().toLowerCase();
  const optionsHtml=users.length
   ? users.map(u=>{
       const uid=String(u.user_id||'').trim();
-      const res=resMap.get(String(u.resident_id||'').trim());
-      const label=`${u.username||uid} · ${u.name||''}${res?.house_no?' (Rumah '+res.house_no+')':''} [${u.role||'warga'}]`;
-      const selected=uid===String(state.selectedResetUserId||'')?'selected':'';
-      return `<option value="${esc(uid)}" ${selected}>${esc(label)}</option>`;
+      const uname=String(u.username||'').trim();
+      const rid=String(u.resident_id||'').trim();
+      const res=resMap.get(rid);
+      const label=`${uname||uid} · ${u.name||''}${res?.house_no?' (Rumah '+res.house_no+')':''} [${u.role||'warga'}]`;
+      const isSelected=selectedLow && (uid.toLowerCase()===selectedLow || uname.toLowerCase()===selectedLow || (rid && rid.toLowerCase()===selectedLow));
+      return `<option value="${esc(uid)}" ${isSelected?'selected':''}>${esc(label)}</option>`;
     }).join('')
   : `<option value="">Pilih atau isi User ID / Username di bawah</option>`;
 
  shell('Reset PIN Warga / Pengurus',`<div class="card">
   <div class="field"><label>Pilih Akun Pengguna</label><select id="reset_uid">${optionsHtml}</select></div>
-  <div class="field"><label>Atau Ketik User ID / Username Manual (opsional)</label><input id="reset_uid_manual" value="${esc(state.selectedResetUserId||'')}" placeholder="Contoh: jojo_118 atau USR-9690E10F"></div>
+  <div class="field"><label>Atau Ketik User ID / Username / Nama / ID Warga Manual (opsional)</label><input id="reset_uid_manual" value="${esc(state.selectedResetUserId||'')}" placeholder="Contoh: jojo_118 atau USR-9690E10F"></div>
   ${pinField('reset_new_pin','PIN Baru','Ketik PIN baru untuk akun ini','new-password','Tekan <b>Lihat</b> untuk memastikan PIN baru sudah tepat sebelum disimpan.')}
   ${pinSetupNotice()}
   <button class="btn green full" style="margin-top:10px" onclick="submitResetUserPin()">Simpan PIN Baru</button>
@@ -640,12 +643,13 @@ function submitResetUserPin(){
  if(!targetVal){notify('Pilih akun atau masukkan username / User ID / ID Warga target.','err');return;}
  if(!new_pin){notify('PIN baru wajib diisi.','err');return;}
 
+ const low=targetVal.toLowerCase();
  const users=state.data?.users||[];
  const matchedUser=users.find(u=>{
-  const low=targetVal.toLowerCase();
   return String(u.user_id||'').trim().toLowerCase()===low
     || String(u.username||'').trim().toLowerCase()===low
-    || (u.resident_id && String(u.resident_id||'').trim().toLowerCase()===low);
+    || (u.resident_id && String(u.resident_id||'').trim().toLowerCase()===low)
+    || String(u.name||'').trim().toLowerCase()===low;
  });
  const user_id=matchedUser?.user_id || targetVal;
 
@@ -887,14 +891,15 @@ function findLinkedUserForResident(resident, users){
 
 function pageWarga(){
  const admin=isAdmin()||state.user.role==='sekretaris';
- const canReset=['master_admin','ketua_rt'].includes(state.user?.role);
+ const canReset=['master_admin','ketua_rt'].includes(String(state.user?.role||'').trim());
  const list=state.data?.residents||[];
  const users=state.data?.users||[];
  const withToken=list.filter(x=>String(x.qr_token||'').trim());
+
  shell('Data Warga',`${admin?'<div class="actions no-print"><button class="btn green" onclick="go(\'buatWarga\')">+ Tambah warga</button>'+(withToken.length?'<button class="btn light" onclick="go(\'cetakSemuaQr\')">🖨️ Cetak Semua QR ('+withToken.length+')</button>':'')+'</div>':''}${canReset?'<div class="actions no-print" style="margin-top:8px"><button class="btn light full" onclick="openResetPinForUser(\'\')">🔑 Reset PIN Warga / Pengurus</button></div>':''}<div class="card">${list.map(x=>{
   const hasQr=String(x.qr_token||'').trim();
   const linkedUser=findLinkedUserForResident(x,users);
-  const resetTarget=linkedUser?.user_id || linkedUser?.username || x.resident_id || '';
+  const resetTarget=linkedUser?.user_id || linkedUser?.username || x.resident_id || x.name || '';
   return `<div class="listitem"><b>${esc(x.name)}</b> <span class="pill">${esc(x.status)}</span><div class="small">Rumah ${esc(x.house_no)} · ${esc(x.address)} · Keluarga: ${esc(x.family_id||'-')}</div>${linkedUser?`<div class="small">Akun: <b>${esc(linkedUser.username)}</b> (${esc(linkedUser.user_id)})</div>`:`<div class="small">ID Warga: <b>${esc(x.resident_id||'-')}</b></div>`}${hasQr?`<div class="small">Token QR: <b>${esc(x.qr_token)}</b></div>`:'<div class="small">Token QR belum tersedia.</div>'}<div class="actions no-print" style="margin-top:8px">${hasQr?`<button class="btn light" onclick="openQrWarga('${esc(x.resident_id)}')">Lihat & Cetak QR</button>`:''}${canReset?`<button class="btn light" onclick="openResetPinForUser('${esc(resetTarget)}')">🔑 Reset PIN</button>`:''}</div></div>`;
  }).join('')||'<div class="empty">Data warga belum tersedia atau akses terbatas.</div>'}</div>`);
 }
