@@ -1,4 +1,4 @@
-const CACHE = 'gpm-smart-rt-v1.8.1';
+const CACHE = 'gpm-smart-rt-v1.8.8';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
